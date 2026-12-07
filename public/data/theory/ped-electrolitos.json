@@ -1,0 +1,78 @@
+{
+  "topicId": "ped-electrolitos",
+  "areaId": "pediatria",
+  "title": "Trastornos Electrolíticos, Ácido-Básicos y Terapia de Líquidos",
+  "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Caps. 68 y 69",
+  "estimatedMinutes": 65,
+  "learningObjectives": [
+    "Calcular con exactitud los requerimientos basales de líquidos y electrolitos mediante el método de Holliday-Segar.",
+    "Justificar el uso de soluciones isotónicas de mantenimiento (SSN 0.9% + D5%) frente a hipotónicas para prevenir la hiponatremia iatrogénica.",
+    "Clasificar y corregir de forma segura la hiponatremia e hipernatremia, evitando complicaciones neurológicas (mielinólisis osmótica y edema cerebral).",
+    "Diagnosticar y tratar urgencias por potasio (hiperkalemia e hipokalemia) y trastornos ácido-básicos mediante brecha aniónica y fórmula de Winter."
+  ],
+  "sections": [
+    {
+      "id": "ped-elec-holliday",
+      "heading": "1. Terapia de Mantenimiento: Regla de Holliday-Segar (Cap. 69)",
+      "contentMarkdown": "El cálculo de líquidos de mantenimiento reemplaza las pérdidas insensibles (piel y respiración ~35-45%) y urinarias/fecales (~55-65%) basadas en el gasto calórico.\n\n### Fórmula de Holliday-Segar\n- **Primeros 10 kg**: **100 mL/kg/día** (**4 mL/kg/h**)\n- **De 11 a 20 kg**: **50 mL/kg/día** por cada kg adicional (**2 mL/kg/h**)\n- **> 20 kg**: **20 mL/kg/día** por cada kg adicional (**1 mL/kg/h**)\n*(Ejemplo: niño de 25 kg = 1,000 + 500 + 100 = 1,600 mL/día, o 40 + 20 + 5 = 65 mL/h).* El volumen máximo habitual de mantenimiento rara vez excede 2,400 mL/día.\n\n### Cambio de Paradigma: Líquidos Isotónicos de Mantenimiento\nHistóricamente se usaban soluciones hipotónicas (ej. NaCl 0.2% o 0.45%), pero la liberación no osmótica de **hormona antidiurética (ADH)** en niños hospitalizados (por dolor, náuseas, estrés, infección pulmonar o SNC) provocaba **hiponatremia hospitalaria grave y edema cerebral mortal**. Actualmente, **Nelson 21ª Ed. y la AAP** recomiendan **soluciones isotónicas (Dextrosa al 5% en SSN 0.9% + KCl 20 mEq/L)** como mantenimiento estándar en pacientes >28 días a 18 años.",
+      "clinicalPearls": [
+        "No añadir potasio (KCl) a los líquidos intravenosos hasta comprobar que el paciente tiene diuresis presente y función renal conservada.",
+        "En niños con SIADH, meningitis o ventilación mecánica, restringir los líquidos de mantenimiento al 60-75% del cálculo de Holliday-Segar."
+      ]
+    },
+    {
+      "id": "ped-elec-sodio",
+      "heading": "2. Trastornos del Sodio: Hiponatremia e Hipernatremia (Cap. 68)",
+      "contentMarkdown": "El sodio sérico normal es **135-145 mEq/L** y es el principal determinante de la osmolaridad extracelular.\n\n### Hiponatremia (Na+ < 135 mEq/L)\n- **Sintomática grave** (convulsiones, letargia profunda, apnea): Emergencia neurológica. Administrar **Solución Salina Hipertónica al 3% (513 mEq/L)** a **2-5 mL/kg IV en 10-20 minutos** (máx 100-150 mL), buscando elevar el Na+ sérico 4-6 mEq/L para detener la hernia/edema cerebral. Cada 1 mL/kg de SSN 3% eleva el Na+ aproximadamente ~1 mEq/L.\n- **Corrección crónica**: No exceder **8-10 mEq/L en 24 horas** (límite seguro <= 0.5 mEq/L/h) para evitar el **síndrome de desmielinización osmótica (mielinólisis pontina central)**.\n\n### Hipernatremia (Na+ > 145 mEq/L)\n- Causada por pérdida de agua libre > sodio (diarrea, diabetes insípida, lactancia insuficiente) o exceso de sodio. Produce deshidratación intracelular neuronal (irritabilidad, tono 'pastoso' de la piel, riesgo de hemorragia intracraneal).\n- **Regla de Oro de Corrección**: Corregir lentamente a un ritmo **<= 0.5 mEq/L/hora (máximo 10-12 mEq/L en 24 horas)** durante 48-72 horas. Una corrección rápida provoca **edema cerebral** por entrada brusca de agua a las neuronas que habían generado osmoles idiogénicos.",
+      "redFlags": [
+        "En deshidratación hipernatrémica, si el paciente está en choque, primero se reanima con bolos de SSN 0.9% (20 mL/kg) para restaurar la perfusión; nunca usar agua libre ni soluciones hipotónicas en bolo."
+      ]
+    },
+    {
+      "id": "ped-elec-potasio",
+      "heading": "3. Trastornos del Potasio: Hiperkalemia e Hipokalemia",
+      "contentMarkdown": "El potasio sérico normal es **3.5-5.0 mEq/L** (hasta 5.5 mEq/L en neonatos). Es el principal catión intracelular.\n\n### Hiperkalemia (K+ > 5.5 mEq/L)\nCambios secuenciales en ECG: **ondas T picudas y simétricas** -> prolongación del PR y aplanamiento de P -> **ensanchamiento del QRS** -> patrón sinusoidal -> fibrilación ventricular/asistolia.\n**Manejo escalonado de urgencia (si K+ >= 6.5 mEq/L o cambios en ECG)**:\n1. **Estabilizar membrana cardíaca (inicio 1-3 min, NO baja el K+)**: **Gluconato de calcio al 10% 0.5-1 mL/kg** (50-100 mg/kg, máx 1-2 g) IV lento en 5-10 min bajo monitor ECG.\n2. **Redistribución intracelular (inicio 15-30 min)**:\n   - **Insulina regular 0.1 UI/kg IV + Dextrosa 0.5-1 g/kg** (ej. D10% 5 mL/kg o D25% 2 mL/kg) para prevenir hipoglucemia.\n   - **Salbutamol nebulizado** (2.5 mg si <25 kg; 5 mg si >=25 kg).\n   - **Bicarbonato de sodio** 1-2 mEq/kg IV solo si coexiste acidosis metabólica.\n3. **Eliminación corporal**: Furosemida IV (1 mg/kg si hay función renal), resinas intercambiadoras o **hemodiálisis** en casos refractarios/IRA anúrica.\n\n### Hipokalemia (K+ < 3.5 mEq/L)\nProduce debilidad muscular, íleo paralítico, ondas T aplanadas, depresión del ST y aparición de **ondas U**. Reposición vía oral preferida si es leve. Si es grave (<2.5 mEq/L o sintomática): KCl IV a concentración máxima periférica **40 mEq/L** (central hasta 60-80 mEq/L) y velocidad máxima **0.5-1 mEq/kg/h** con monitorización continua."
+    },
+    {
+      "id": "ped-elec-acidobase",
+      "heading": "4. Trastornos Ácido-Básicos y Fórmula de Winter",
+      "contentMarkdown": "Valores arteriales normales: **pH 7.35-7.45**, **PaCO2 35-45 mmHg**, **HCO3- 22-26 mEq/L**.\n\n### Acidosis Metabólica (pH < 7.35, HCO3- < 22)\n1. **Calcular Brecha Aniónica (Anión Gap)**: `AG = Na+ - (Cl- + HCO3-)` (normal **8-12 mEq/L**).\n   - **AG Elevado (>12)**: Cetoacidosis diabética, acidosis láctica (choque, hipoxia), insuficiencia renal, intoxicaciones (salicilatos, metanol, etilenglicol) -> regla **MUDPILES**.\n   - **AG Normal (Hiperclorémica)**: Diarrea (pérdida fecal de HCO3-), acidosis tubular renal (ATR), exceso de SSN 0.9%.\n2. **Compensación Respiratoria (Fórmula de Winter)**: `PaCO2 esperada = (1.5 x HCO3-) + 8 +/- 2`. Si la PaCO2 medida es mayor que la esperada, existe **acidosis respiratoria concomitante**.",
+      "tables": [
+        {
+          "headers": [
+            "Trastorno Primario",
+            "pH",
+            "Alteración Primaria",
+            "Respuesta Compensatoria Esperada"
+          ],
+          "rows": [
+            [
+              "Acidosis metabólica",
+              "< 7.35",
+              "HCO3- bajo",
+              "Disminución de PaCO2 (Winter: 1.5 x HCO3- + 8 +/- 2)"
+            ],
+            [
+              "Alcalosis metabólica",
+              "> 7.45",
+              "HCO3- alto",
+              "Aumento de PaCO2 (+0.7 mmHg por cada 1 mEq/L de HCO3-)"
+            ],
+            [
+              "Acidosis respiratoria",
+              "< 7.35",
+              "PaCO2 alto",
+              "Aumento de HCO3- (+1 mEq/L aguda; +3.5 crónica por c/10 mmHg PaCO2)"
+            ],
+            [
+              "Alcalosis respiratoria",
+              "> 7.45",
+              "PaCO2 bajo",
+              "Disminución de HCO3- (-2 mEq/L aguda; -5 crónica por c/10 mmHg PaCO2)"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

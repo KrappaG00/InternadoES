@@ -1,0 +1,94 @@
+{
+  "topicId": "cir-trauma",
+  "areaId": "cirugia",
+  "title": "Valoración Inicial y Reanimación del Paciente Lesionado",
+  "bibliography": "Schwartz Principios de Cirugía, 11ª Ed., Cap. 7: Traumatismos, Valoración Inicial y Reanimación del Paciente Lesionado, págs. 183-205",
+  "estimatedMinutes": 60,
+  "learningObjectives": [
+    "Ejecutar la evaluación primaria sistemática (ABCDE) del paciente politraumatizado según Schwartz Cap. 7 y principios ATLS.",
+    "Identificar y tratar de inmediato las lesiones que amenazan la vida en la revisión primaria (obstrucción de vía aérea, neumotórax a tensión, neumotórax abierto, hemotórax masivo, taponamiento cardíaco).",
+    "Clasificar el choque hemorrágico en grados I–IV y aplicar la estrategia de reanimación hemostática y transfusión masiva (1:1:1).",
+    "Utilizar adecuadamente las herramientas diagnósticas adjuntas (eFAST, lavado peritoneal diagnóstico, radiografías, TC) según estabilidad hemodinámica.",
+    "Aplicar los principios de cirugía de control de daños (tríada letal) y revisión secundaria."
+  ],
+  "sections": [
+    {
+      "id": "evaluacion-primaria-abcde",
+      "heading": "1. Evaluación Primaria: Secuencia ABCDE",
+      "contentMarkdown": "La atención inicial del paciente traumatizado sigue un orden prioritario estricto para tratar primero lo que mata más rápido (**ABCDE**):\n- **A (Airway / Vía Aérea con control cervical):** Evaluar permeabilidad pidiendo al paciente que hable. Aspirar secreciones/sangre, maniobra de tracción mandibular (nunca hiperextender el cuello). Indicaciones de **vía aérea definitiva** (tubo endotraqueal con balón insuflado): apnea, Glasgow <= 8, incapacidad para mantener oxigenación, riesgo de aspiración, hematoma cervical expansivo o lesión inhalatoria. Mantener collarín cervical rígido hasta descartar lesión.\n- **B (Breathing / Respiración y Ventilación):** Exponer cuello y tórax, inspeccionar, palpar, percutir y auscultar. Administrar O2 de alto flujo.\n- **C (Circulation / Circulación y Control de Hemorragia):** Controlar hemorragia externa por **compresión directa** (o torniquete en hemorragia exanguinante de extremidades). Dos vías venosas periféricas gruesas (14G–16G), toma de muestras (tipo/cruce, lactato, Hb) e inicio de reanimación.\n- **D (Disability / Déficit Neurológico):** Escala de Coma de Glasgow (ocular 4 + verbal 5 + motora 6 = 15; <= 8 trauma craneoencefálico grave), tamaño y reactividad pupilar, glucemia capilar.\n- **E (Exposure / Exposición y Control Ambiental):** Desvestir completamente al paciente para buscar lesiones ocultas (espalda, periné) y **prevenir hipotermia** (mantas térmicas, soluciones tibias a 39°C).",
+      "clinicalPearls": [
+        "Si un paciente responde verbalmente con voz clara y coherente, su vía aérea está permeable, ventila adecuadamente y tiene perfusión cerebral suficiente."
+      ]
+    },
+    {
+      "id": "lesiones-toracicas-letales",
+      "heading": "2. Lesiones Torácicas Amenazantes de la Vida en la Revisión Primaria",
+      "contentMarkdown": "Deben diagnosticarse **clínicamente** en la evaluación primaria, sin esperar radiografía de tórax:\n1. **Neumotórax a Tensión:** Mecanismo de válvula unidireccional. Clínica: disnea severa, taquicardia, **hipotensión**, ingurgitación yugular, **abolición del murmullo vesicular**, **timpanismo** y desviación traqueal contralateral. Tratamiento inmediato: **descompresión con aguja/catéter grueso** (4°–5° espacio intercostal línea axilar anterior en adultos o 2° EIC línea medioclavicular) seguida de **toracostomía con tubo pleural** (4°–5° EIC línea axilar media).\n2. **Neumotórax Abierto (Herida succionante):** Defecto > 2/3 del diámetro traqueal. Tratamiento inicial: **apósito estéril fijado en 3 lados** (válvula unidireccional) + tubo pleural en sitio distante.\n3. **Hemotórax Masivo:** Acumulación >= **1,500 mL de sangre** (o > 200 mL/h por 2–4 horas). Clínica: shock hipovolémico, murmullo abolido, **matidez a la percusión** y venas del cuello colapsadas. Tratamiento: reposición de volumen/sangre + tubo de tórax grueso (28–32 Fr) y **toracotomía urgente** si cumple criterios de volumen.\n4. **Taponamiento Cardíaco:** Frecuente en trauma penetrante precordial. **Tríada de Beck:** hipotensión, ingurgitación yugular y ruidos cardíacos velados (más pulso paradójico). Confirmación rápida con **eFAST**; manejo temporal con pericardiocentesis subxifoidea y definitivo con toracotomía/esternotomía.",
+      "tables": [
+        {
+          "headers": ["Entidad", "Percusión", "Venas Yugulares", "Tratamiento Inmediato"],
+          "rows": [
+            ["Neumotórax a tensión", "Timpanismo", "Ingurgitadas", "Descompresión inmediata + Tubo pleural"],
+            ["Hemotórax masivo", "Matidez", "Colapsadas (hipovolemia)", "Reanimación + Tubo pleural; Toracotomía si >= 1,500 mL"],
+            ["Taponamiento cardíaco", "Normal", "Ingurgitadas (signo Kussmaul)", "Pericardiocentesis / Ventana pericárdica y cirugía"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choque-hemorragico",
+      "heading": "3. Clasificación del Choque Hemorrágico y Reanimación",
+      "contentMarkdown": "La causa más frecuente de choque en el paciente traumatizado es la **hemorragia**. La pérdida sanguínea se clasifica en 4 clases (en un adulto de 70 kg, volumen sanguíneo ~5 L):\n- **Clase I (< 15%, < 750 mL):** Signos vitales normales, ansiedad leve.\n- **Clase II (15–30%, 750–1,500 mL):** Taquicardia (> 100 lpm), taquipnea, **disminución de la presión de pulso**, ansiedad. La PAS aún se mantiene normal.\n- **Clase III (30–40%, 1,500–2,000 mL):** **Caída de la PAS (< 90 mmHg)**, FC > 120 lpm, taquipnea marcada, oliguria, confusión.\n- **Clase IV (> 40%, > 2,000 mL):** Hipotensión severa, FC > 140 lpm, anuria, letargia/coma.\n\n**Reanimación moderna (Schwartz Cap. 7):** Evitar la sobrecarga excesiva de cristaloides (diluye factores de coagulación e induce hipotermia y edema). Administrar bolo inicial limitado (1 L de cristaloides isotónicos tibios en adultos, 20 mL/kg en niños) y pasar precozmente a **reanimación hemostática** con hemocomponentes en proporción **1:1:1** (concentrado eritrocitario : plasma fresco congelado : plaquetas) más **ácido tranexámico** (1 g IV en 10 min dentro de las primeras 3 horas del trauma, seguido de 1 g en 8 h).",
+      "redFlags": [
+        "En trauma penetrante sin TCE grave, se aplica hipotensión permisiva (PAS meta 80–90 mmHg) hasta lograr el control quirúrgico definitivo del sangrado; en TCE grave, mantener PAS >= 100–110 mmHg para asegurar perfusión cerebral."
+      ]
+    },
+    {
+      "id": "anatomia-hemorragia-oculta",
+      "heading": "4. Los 5 Sitios de Hemorragia Oculta y Control",
+      "contentMarkdown": "Ante un paciente traumatizado en choque sin sangrado externo evidente, recordar la regla de oro de los **5 compartimentos** ('sangre en el piso y cuatro lugares más'):\n1. **Tórax** (hemotórax).\n2. **Abdomen / Peritoneo** (hígado, bazo, mesenterio).\n3. **Pelvis y Retroperitoneo** (fractura pélvica en libro abierto -> colocar faja/sábana pélvica a nivel de trocánteres mayores).\n4. **Huesos largos / Muslos** (fractura de fémur puede secuestrar 1–1.5 L).\n5. **Exterior** (escena o cuero cabelludo).",
+      "clinicalPearls": [
+        "El estabilizador pélvico (faja o sábana) debe colocarse centrado sobre los trocánteres mayores del fémur, nunca sobre las crestas ilíacas."
+      ]
+    },
+    {
+      "id": "adjuntos-diagnosticos",
+      "heading": "5. Estudios Adjuntos: eFAST, LPD y Tomografía",
+      "contentMarkdown": "- **eFAST (Extended Focused Assessment with Sonography for Trauma):** Evalúa 4 ventanas abdominales/cardíacas (pericárdica, hepatorrenal/Morison, esplenorrenal y pélvica/Douglas) más ventanas torácicas (neumotórax/hemotórax). Es rápido, portátil y repetible.\n- **Conducta en trauma abdominal cerrado según estabilidad:**\n  - **Inestable con eFAST positivo:** **Laparotomía exploradora inmediata** (no llevar al tomógrafo).\n  - **Inestable con eFAST negativo/dudoso:** Lavado Peritoneal Diagnóstico (LPD: positivo si > 10 mL sangre macroscópica, > 100,000 eritrocitos/mm3 o > 500 leucocitos/mm3) o buscar fuente extraabdominal (pelvis, tórax).\n  - **Estable:** **TC abdominal con contraste IV** (estudio más sensible para lesiones de órgano sólido y retroperitoneo).",
+      "redFlags": [
+        "Nunca enviar a tomografía a un paciente politraumatizado hemodinámicamente inestable ('el túnel de la muerte')."
+      ]
+    },
+    {
+      "id": "control-danos-triada",
+      "heading": "6. Cirugía de Control de Daños y Tríada Letal",
+      "contentMarkdown": "La **tríada letal del trauma** consiste en **Hipotermia, Acidosis Metabólica y Coagulopatía**, un círculo vicioso fatal en pacientes exanguinados. Para romperlo se aplica la **Cirugía de Control de Daños** en 3 fases:\n1. **Fase I (Quirófano breve < 60–90 min):** Control rápido de hemorragia (empaquetamiento hepático, ligaduras) y contaminación (grapas intestinales sin anastomosis), con cierre temporal abdominal.\n2. **Fase II (UCI):** Corrección fisiológica de hipotermia, acidosis, lactato y coagulopatía.\n3. **Fase III (24–72 h después):** Reexploración planificada, retiro de compresas, reconstrucción definitiva y cierre abdominal.",
+      "clinicalPearls": [
+        "La tríada letal (hipotermia + acidosis + coagulopatía) es indicación absoluta de abreviar la laparotomía mediante empaquetamiento y cierre temporal."
+      ]
+    },
+    {
+      "id": "tce-trauma-raquimedular",
+      "heading": "7. Traumatismo Craneoencefálico (TCE) y Raquimedular",
+      "contentMarkdown": "El objetivo en el TCE es prevenir la **lesión cerebral secundaria** causada por **hipoxia (SpO2 < 90%) e hipotensión (PAS < 90–100 mmHg)**.\n- **Hematoma Epidural:** Ruptura de arteria meníngea media (fractura temporal), lente **biconvexa** en TC que no cruza suturas; clásico intervalo lúcido seguido de deterioro rápido.\n- **Hematoma Subdural:** Ruptura de venas puente corticales (ancianos, alcohólicos), imagen en **semiluna** que sí cruza suturas.\n- **Choque Neurogénico:** Lesión medular alta (T6 o superior) por pérdida de tono simpático -> **hipotensión + bradicardia** (a diferencia del choque hipovolémico que cursa con taquicardia) + piel caliente y seca.",
+      "tables": [
+        {
+          "headers": ["Tipo de Choque en Trauma", "Presión Arterial", "Frecuencia Cardíaca", "Piel / Extremidades"],
+          "rows": [
+            ["Hipovolémico", "Baja", "Taquicardia", "Fría, pálida, diaforética"],
+            ["Obstructivo (Neumotórax / Taponamiento)", "Baja", "Taquicardia", "Fría, venas yugulares ingurgitadas"],
+            ["Neurogénico (Lesión medular >= T6)", "Baja", "Bradicardia", "Caliente, rosada (vasodilatación)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "revision-secundaria-referencia",
+      "heading": "8. Revisión Secundaria, Sondas y Criterios de Transferencia",
+      "contentMarkdown": "La **revisión secundaria** ('de cabeza a pies') solo se inicia cuando la revisión primaria ha finalizado y el paciente responde a la reanimación. Incluye historia **AMPLE** (Alergias, Medicamentos, Patologías previas/Embarazo, Libación/Última comida, Eventos/Ambiente del trauma) y examen físico exhaustivo incluyendo rotación en bloque (*log-roll*) para palpar columna.\n\n**Contraindicaciones de sondas:**\n- **Sonda vesical (Foley):** Contraindicada si hay signos de lesión uretral (sangre en meato uretral, equimosis escrotal/perineal o próstata elevada al tacto rectal) -> realizar uretrografía retrógrada primero.\n- **Sonda nasogástrica:** Contraindicada ante sospecha de fractura de base de cráneo (ojos de mapache, signo de Battle, rinorraquia/otorraquia) -> usar sonda **orogástrica**.",
+      "redFlags": [
+        "No colocar sonda nasogástrica si hay signos de fractura de base de cráneo por riesgo de penetración intracraneal; usar vía orogástrica."
+      ]
+    }
+  ]
+}

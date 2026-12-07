@@ -1,0 +1,148 @@
+{
+  "topicId": "tg-febril",
+  "areaId": "temas-generales",
+  "title": "Enfermedad Febril Eruptiva",
+  "bibliography": "Lineamientos técnicos para la prevención y control del sarampión, rubéola, síndrome de rubéola congénita y parotiditis, MINSAL, disponible en: https://asp.salud.gob.sv/regulacion/pdf/lineamientos/lineamientostecnicosparalaprevencionycontroldelsarampionrubeolasindromederubeolacongenitayparotiditis-Acuerdo-Ejecutivo-1610-09062025_v2.pdf",
+  "estimatedMinutes": 50,
+  "learningObjectives": [
+    "Aplicar la definición operativa de caso sospechoso de Enfermedad Febril Eruptiva (EFE) y los plazos de notificación obligatoria en VIGEPES.",
+    "Diferenciar clínicamente el sarampión, la rubéola, el síndrome de rubéola congénita (SRC) y la parotiditis.",
+    "Indicar las muestras biológicas obligatorias (suero para IgM, hisopado nasofaríngeo y orina para RT-PCR) en el primer contacto.",
+    "Prescribir el manejo clínico adecuado incluyendo suplementación con vitamina A en sarampión y medidas de aislamiento aéreo/gotitas.",
+    "Ejecutar acciones de respuesta rápida ante brotes: bloqueo vacunal en las primeras 72 horas y búsqueda activa institucional/comunitaria."
+  ],
+  "sections": [
+    {
+      "id": "febril-1-vigilancia",
+      "heading": "1. Definición de Caso Sospechoso de EFE y Vigilancia Epidemiológica",
+      "contentMarkdown": "El Salvador mantiene certificación de eliminación de sarampión, rubéola y síndrome de rubéola congénita (SRC); por ello, todo caso sospechoso constituye una **emergencia epidemiológica** de notificación **inmediata (< 24 horas)** en el sistema VIGEPES.\n\n### Definición operativa de caso sospechoso de EFE (MINSAL AE-1610-09062025_v2)\nToda persona de **cualquier edad** que presente **fiebre** y **exantema maculopapular** (no vesicular), **O** cualquier persona en quien un trabajador de salud sospeche sarampión o rubéola.\n\n### Acciones obligatorias en el primer contacto\n1. **Notificación inmediata** al nivel correspondiente y llenado de ficha epidemiológica.\n2. **Aislamiento respiratorio** del paciente (aéreo para sarampión; gotitas para rubéola/parotiditis).\n3. **Toma de muestras** en el primer contacto:\n   - **Suero** (para detección de IgM específica).\n   - **Hisopado nasofaríngeo y muestra de orina** (para detección viral por RT-PCR y genotipificación).\n4. **Investigación de campo y bloqueo vacunal** dentro de las primeras **48–72 horas** alrededor del caso.",
+      "clinicalPearls": [
+        "La definición de caso sospechoso de EFE es deliberadamente sensible (fiebre + exantema maculopapular no vesicular) para no perder ningún caso importado.",
+        "Nunca descarte un caso sospechoso sin haber tomado la muestra de suero y respiratoria/orina."
+      ],
+      "redFlags": [
+        "Demorar la notificación o el aislamiento mientras se esperan resultados de laboratorio facilita brotes intrahospitalarios masivos."
+      ]
+    },
+    {
+      "id": "febril-2-sarampion",
+      "heading": "2. Sarampión: Clínica, Manchas de Koplik y Complicaciones",
+      "contentMarkdown": "El sarampión es causado por un virus ARN de la familia *Paramyxoviridae*, género *Morbillivirus*. Es una de las enfermedades más contagiosas conocidas (**R0 de 12 a 18**), transmitida por **aerosoles** (núcleos goticulares que permanecen suspendidos en el aire hasta 2 horas).\n\n### Evolución clínica\n- **Incubación**: 10 a 14 días (rango 7–21 días).\n- **Fase prodrómica o catarral (2–4 días)**: Fiebre elevada (39–40 °C), malestar general y la tríada clásica de **\"triple catarro\"**: **tos, coriza y conjuntivitis** (con fotofobia). En esta fase aparecen las **manchas de Koplik** (pápulas blanco-azuladas de 1–2 mm sobre base eritematosa en la mucosa yugal frente a los segundos molares superiores), consideradas **patognomónicas** del sarampión; aparecen 1–2 días antes del exantema y desaparecen rápidamente al brotar este.\n- **Fase exantemática**: Exantema **maculopapular eritematoso morbiliforme**, con tendencia a confluir, de progresión **cefalocaudal** (inicia en línea de implantación del cabello y región retroauricular -> cara -> cuello -> tronco -> extremidades). Dura 4–7 días y desaparece en el mismo orden dejando descamación furfurácea fina.\n- **Contagiosidad**: Desde **4 días antes hasta 4 días después** de la aparición del exantema.\n\n### Complicaciones\nOtitis media aguda (más frecuente), neumonía viral primaria o sobreinfección bacteriana (**principal causa de muerte**), laringotraqueobronquitis (crup), diarrea grave, queratoconjuntivitis (ceguera en déficit de vitamina A), encefalitis aguda (1/1,000) y **panencefalitis esclerosante subaguda (PEES)** años después.",
+      "clinicalPearls": [
+        "En el sarampión, la fiebre alcanza su pico máximo justo cuando aparece el exantema; si la fiebre persiste tras el 3.º-4.º día de exantema, sospeche complicación (neumonía u otitis)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Característica",
+            "Sarampión",
+            "Rubéola"
+          ],
+          "rows": [
+            [
+              "Agente",
+              "Morbillivirus (Paramyxoviridae)",
+              "Rubivirus (Matonaviridae)"
+            ],
+            [
+              "Transmisión",
+              "Aérea (aerosoles) — altísima contagiosidad",
+              "Gotitas respiratorias"
+            ],
+            [
+              "Incubación",
+              "10–14 días",
+              "14–21 días"
+            ],
+            [
+              "Pródromo",
+              "Intenso: fiebre alta, tos, coriza, conjuntivitis",
+              "Leve o ausente; adenopatía retroauricular/occipital"
+            ],
+            [
+              "Enantema",
+              "Manchas de Koplik (mucosa yugal)",
+              "Manchas de Forchheimer (paladar blando, inespecíficas)"
+            ],
+            [
+              "Exantema",
+              "Maculopapular confluente, cefalocaudal, dura 4–7 días",
+              "Maculopapular rosado tenue, no confluente, cefalocaudal, dura 3 días"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "febril-3-rubeola",
+      "heading": "3. Rubéola Posnatal y Síndrome de Rubéola Congénita (SRC)",
+      "contentMarkdown": "La rubéola es causada por un virus ARN de la familia *Matonaviridae*, género *Rubivirus*, transmitido por gotitas respiratorias (incubación **14 a 21 días**, contagiosidad desde 7 días antes hasta 7 días después del exantema).\n\n### Rubéola posnatal\nSuele ser leve o subclínica (hasta 50%). Presenta febrícula, **linfadenopatía dolorosa retroauricular, occipital y cervical posterior** (precede al exantema hasta 5–10 días), **manchas de Forchheimer** (petequias en paladar blando) y un exantema maculopapular rosado tenue de progresión cefalocaudal rápida que desaparece en **3 días** (\"sarampión de los 3 días\"). En mujeres adolescentes y adultas son frecuentes las **artralgias/artritis** simétricas.\n\n### Síndrome de Rubéola Congénita (SRC)\nSu importancia de salud pública radica en la infección materna durante el **primer trimestre del embarazo** (riesgo de defectos congénitos > 80% antes de las 12 semanas).\n- **Tríada clásica de Gregg**: **Cardiopatía congénita** (persistencia del conducto arterioso y estenosis de la arteria pulmonar), **cataratas** (u otras anomalías oculares como microftalmia/glaucoma) y **sordera neurosensorial**.\n- Otros hallazgos: restricción del crecimiento intrauterino, microcefalia, hepatoesplenomegalia, trombocitopenia y lesiones purpúricas (\"*blueberry muffin*\").\n- **Vigilancia de SRC**: Todo menor de 1 año con al menos una manifestación compatible o hijo de madre con rubéola confirmada durante la gestación. Los lactantes con SRC excretan virus en orina y secreciones nasofaríngeas hasta por **1 año** (requieren aislamiento de contacto y gotitas).",
+      "redFlags": [
+        "La vacuna SPR está CONTRAINDICADA en embarazadas por contener virus vivos atenuados; se debe evitar el embarazo durante al menos 1 mes tras la vacunación."
+      ]
+    },
+    {
+      "id": "febril-4-parotiditis",
+      "heading": "4. Parotiditis Infecciosa (Paperas)",
+      "contentMarkdown": "La parotiditis es causada por un *Paramyxovirus* transmitido por gotitas respiratorias o contacto directo con saliva (incubación **16 a 18 días**, rango 12–25 días). La contagiosidad va desde 2 días antes hasta 5 días después del inicio de la tumefacción parotídea.\n\n### Cuadro clínico\nPródromo con fiebre moderada, mialgias, cefalea y anorexia, seguido de **tumefacción dolorosa unilateral o bilateral (70%) de las glándulas parótidas**, que **borra el ángulo de la mandíbula** y **eleva el lóbulo auricular** hacia arriba y afuera, con dolor al masticar o ingerir alimentos ácidos y eritema del orificio del conducto de Stenon.\n\n### Complicaciones\n- **Orquitis / epididimitis** (en 20–30% de varones pospuberales; generalmente unilateral, rara vez causa esterilidad).\n- **Meningitis aséptica** (1–10%, habitualmente benigna y autolimitada).\n- **Ooforitis**, **pancreatitis** y **sordera neurosensorial unilateral** permanente.",
+      "clinicalPearls": [
+        "La parotiditis puede cursar con elevación de amilasa sérica de origen salival incluso sin pancreatitis; para confirmar pancreatitis se requiere lipasa sérica."
+      ]
+    },
+    {
+      "id": "febril-5-diagnostico-lab",
+      "heading": "5. Diagnóstico de Laboratorio y Diagnóstico Diferencial de Exantemas",
+      "contentMarkdown": "Para confirmar o descartar EFE (sarampión/rubéola):\n- **Serología IgM (suero)**: Tomar 3–5 mL de sangre en el primer contacto. En sarampión, la IgM es detectable desde el inicio del exantema (sensibilidad máxima entre los días 4 y 28); si se toma en los primeros 3 días y resulta negativa, puede requerirse segunda muestra.\n- **RT-PCR (hisopado nasofaríngeo y orina)**: Máxima sensibilidad en los primeros **5 días** tras el inicio del exantema (hasta 7–10 días en orina). Permite identificar el genotipo viral y diferenciar infección salvaje de reacción vacunal.\n- **Parotiditis**: IgM específica y RT-PCR en hisopado bucal (masajeando la glándula parótida cerca del conducto de Stenon) u orina.\n\n### Diagnóstico diferencial clave\n- **Dengue / Zika / Chikungunya**: Contexto epidemiológico, artralgias marcadas (CHIKV), conjuntivitis no purulenta sin tos (Zika), trombocitopenia/hemoconcentración (Dengue).\n- **Exantema súbito (roséola, HHV-6)**: Lactante con fiebre alta 3–4 días que **desaparece bruscamente al brotar el exantema** en tronco.\n- **Eritema infeccioso (Parvovirus B19)**: Signo de la \"mejilla abofeteada\" y exantema en encaje.\n- **Escarlatina**: Faringoamigdalitis estreptocócica, lengua en frambuesa, exantema micropapular en \"papel de lija\".",
+      "clinicalPearls": [
+        "En el sarampión la fiebre sube con el exantema; en el exantema súbito (roséola) la fiebre desaparece cuando brota el exantema."
+      ]
+    },
+    {
+      "id": "febril-6-tratamiento",
+      "heading": "6. Manejo Clínico y Suplementación con Vitamina A en Sarampión",
+      "contentMarkdown": "No existe tratamiento antiviral específico para sarampión, rubéola o parotiditis; el manejo es de soporte (hidratación, antipiréticos como paracetamol y vigilancia de complicaciones).\n\n### Suplementación obligatoria con Vitamina A en Sarampión (OMS / MINSAL)\nTodo caso sospechoso o confirmado de sarampión debe recibir **dos dosis de vitamina A** por vía oral (día 1 y día 2) para reducir drásticamente la mortalidad y prevenir complicaciones oculares (xeroftalmia/ceguera) y neumonía grave:\n- **Menores de 6 meses**: **50,000 UI** VO al día por 2 días.\n- **6 a 11 meses**: **100,000 UI** VO al día por 2 días.\n- **12 meses o más (incluidos adultos)**: **200,000 UI** VO al día por 2 días.\n(Si existen signos oculares de deficiencia de vitamina A, repetir una tercera dosis a las 2–4 semanas).\n\nEn **parotiditis**: reposo, analgésicos/antipiréticos, dieta blanda evitando cítricos; en orquitis: reposo en cama, soporte escrotal y compresas frías.",
+      "tables": [
+        {
+          "headers": [
+            "Grupo de edad",
+            "Dosis de Vitamina A (Día 1)",
+            "Dosis de Vitamina A (Día 2)"
+          ],
+          "rows": [
+            [
+              "< 6 meses",
+              "50,000 UI VO",
+              "50,000 UI VO"
+            ],
+            [
+              "6 a 11 meses",
+              "100,000 UI VO",
+              "100,000 UI VO"
+            ],
+            [
+              ">= 12 meses",
+              "200,000 UI VO",
+              "200,000 UI VO"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "febril-7-vacunacion-control",
+      "heading": "7. Vacunación (SPR), Bloqueo Vacunal y Bioseguridad",
+      "contentMarkdown": "### Esquema de vacunación PAI El Salvador\n- Vacuna triple viral **SPR** (Sarampión, Paperas, Rubéola — virus vivos atenuados): **1.ª dosis a los 12 meses** de edad y **2.ª dosis / refuerzo a los 18 meses** (o según esquema nacional vigente).\n\n### Respuesta ante caso sospechoso / brote\n- **Bloqueo vacunal**: Aplicar vacuna SPR/SR a contactos susceptibles en un radio geográfico definido alrededor del caso dentro de las **primeras 72 horas** (la vacunación contra sarampión dentro de las primeras 72 horas postexposición puede prevenir o atenuar la enfermedad).\n- **Inmunoglobulina humana normal**: Indicada en contactos susceptibles con contraindicación para la vacuna (embarazadas, inmunocomprometidos graves, lactantes < 6 meses) dentro de los primeros **6 días** postexposición.\n- **Aislamiento hospitalario**: Sarampión requiere **aislamiento aéreo** (habitación con presión negativa o individual con puerta cerrada y respirador N95) durante 4 días después del inicio del exantema. Rubéola y parotiditis requieren **aislamiento por gotitas** (mascarilla quirúrgica) por 7 y 5 días respectivamente.",
+      "redFlags": [
+        "Los niños con sarampión no deben asistir a guarderías ni escuelas hasta completar al menos 4 días desde la aparición del exantema."
+      ]
+    },
+    {
+      "id": "febril-8-perlas",
+      "heading": "8. Perlas de Examen ENAI — Enfermedad Febril Eruptiva",
+      "contentMarkdown": "### Resumen de alto rendimiento para ENAI\n1. **Caso sospechoso de EFE**: Fiebre + exantema maculopapular no vesicular -> notificar < 24 h + tomar suero (IgM) + hisopado nasofaríngeo y orina (RT-PCR).\n2. **Manchas de Koplik** = patognomónicas de sarampión; **manchas de Forchheimer** + adenopatías retroauriculares = características de rubéola.\n3. **Tríada de Gregg (SRC)**: Cardiopatía congénita (PCA), cataratas y sordera neurosensorial.\n4. **Vitamina A**: 50,000 UI (<6m), 100,000 UI (6–11m), 200,000 UI (>=12m) por 2 días en todo caso de sarampión.\n5. **Aislamiento**: Sarampión = **aéreo (N95)**; Rubéola y Parotiditis = **gotitas**.",
+      "clinicalPearls": [
+        "La inmunidad posvacunal con 2 dosis de SPR supera el 97% para sarampión y el 95% para rubéola."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "topicId": "mi-ci",
+  "areaId": "medicina-interna",
+  "title": "Cardiopatía Isquémica",
+  "bibliography": "Harrison Medicina interna. Loscalzo-Fauci, 21ª. Ed. McGrawHill, 2022. cap. 273",
+  "estimatedMinutes": 55,
+  "learningObjectives": [
+    "Comprender la fisiopatología del desequilibrio entre aporte y demanda miocárdica de oxígeno y la ruptura de placa aterosclerótica.",
+    "Diferenciar clínicamente la angina estable crónica de los síndromes coronarios agudos (SCASEST e IAMCEST).",
+    "Interpretar los hallazgos electrocardiográficos locales (caras del corazón) y la cinética de biomarcadores cardíacos (troponinas de alta sensibilidad).",
+    "Aplicar el algoritmo de reperfusión urgente en IAMCEST (ICP primaria vs. fibrinólisis) y la terapia antiisquémica/antitrombótica inicial.",
+    "Reconocer y manejar oportunamente las complicaciones mecánicas y eléctricas post-infarto agudo de miocardio."
+  ],
+  "sections": [
+    {
+      "id": "definicion-fisiopatologia",
+      "heading": "1. Definición, Epidemiología y Fisiopatología",
+      "contentMarkdown": "La **cardiopatía isquémica (CI)** es un trastorno en el cual parte del miocardio recibe una cantidad insuficiente de sangre y oxígeno respecto a sus requerimientos metabólicos. La causa abrumadoramente más frecuente (>90%) es la **aterosclerosis coronaria**.\n\nEn la **angina estable crónica**, una placa aterosclerótica fija con estenosis >= 70% de la luz arterial (o >= 50% en el tronco coronario izquierdo) limita la reserva de flujo coronario durante el esfuerzo o estrés. Por el contrario, en los **síndromes coronarios agudos (SCA)** ocurre la ruptura o erosión súbita de una placa vulnerable rica en lípidos con capa fibrosa delgada, desencadenando adhesión plaquetaria y trombosis intracoronaria (parcial en SCASEST o oclusiva total en IAMCEST).",
+      "clinicalPearls": [
+        "El miocardio extrae el 75–80% del oxígeno arterial ya en reposo; por ello, ante aumentos de demanda (ejercicio, taquicardia), la única forma de incrementar el aporte es aumentando el flujo sanguíneo coronario.",
+        "La perfusión del ventrículo izquierdo ocurre predominantemente durante la diástole; la taquicardia acorta la diástole y agrava la isquemia."
+      ]
+    },
+    {
+      "id": "manifestaciones-clinicas",
+      "heading": "2. Presentación Clínica y Clasificación de Angina",
+      "contentMarkdown": "La **angina típica** cumple tres características: 1) malestar retroesternal opresivo (signo de Levine: puño sobre el esternón) irradiado a cuello, mandíbula, hombro o brazo izquierdo; 2) desencadenado por esfuerzo físico o estrés emocional; y 3) alivio en 2–5 minutos con reposo o nitroglicerina sublingual. Si cumple 2 criterios es angina atípica; 0–1 criterio es dolor torácico no anginoso.\n\nEn pacientes ancianos, mujeres y diabéticos son frecuentes los **equivalentes anginosos**: disnea súbita, diaforesis profusa, náuseas, síncope o fatiga extrema sin dolor torácico típico. La **Clasificación Funcional de la CCS** gradúa la angina desde Clase I (solo esfuerzos extenuantes) hasta Clase IV (incapacidad para realizar cualquier actividad o angina en reposo).",
+      "redFlags": [
+        "Un dolor torácico opresivo > 20 minutos en reposo acompañado de diaforesis, náuseas o disnea debe asumirse como Síndrome Coronario Agudo hasta demostrar lo contrario con ECG en < 10 minutos."
+      ]
+    },
+    {
+      "id": "diagnostico-ecg-biomarcadores",
+      "heading": "3. Diagnóstico: ECG de 12 Derivaciones y Biomarcadores",
+      "contentMarkdown": "Todo paciente con sospecha de SCA debe tener un **ECG de 12 derivaciones interpretado en <= 10 minutos** desde el primer contacto médico:\n- **IAMCEST (IAM con elevación del ST):** Elevación persistente del punto J >= 1 mm en >= 2 derivaciones contiguas (en V2–V3: >= 2 mm en hombres >= 40 años, >= 2.5 mm en < 40 años, >= 1.5 mm en mujeres), o bloqueo de rama izquierda nuevo/presuntamente nuevo con criterios de Sgarbossa.\n- **SCASEST (Angina Inestable / IAMSEST):** Depresión del segmento ST, inversión simétrica de ondas T o ECG normal. La diferencia entre angina inestable e IAMSEST radica en la elevación de **troponinas cardíacas (cTnI o cTnT)** por encima del percentil 99 del límite superior de referencia (con patrón de ascenso/descenso).",
+      "tables": [
+        {
+          "headers": ["Territorio Miocárdico", "Derivaciones con Cambios", "Arteria Coronaria Relacionada"],
+          "rows": [
+            ["Septal", "V1 – V2", "Descendente Anterior (DA) proximal"],
+            ["Anterior", "V3 – V4", "Descendente Anterior (DA)"],
+            ["Lateral bajo / alto", "V5 – V6 / DI, aVL", "Circunfleja (Cx) o Diagonal"],
+            ["Anterior extenso", "V1 – V6, DI, aVL", "Tronco coronario izquierdo o DA proximal"],
+            ["Inferior", "DII, DIII, aVF", "Coronaria Derecha (85%) o Cx (15%)"],
+            ["Ventrículo Derecho", "V3R, V4R (pedir si IAM inferior)", "Coronaria Derecha proximal"]
+          ]
+        }
+      ],
+      "clinicalPearls": [
+        "En todo IAM de cara inferior (DII, DIII, aVF) se deben solicitar derivaciones derechas (V3R, V4R) antes de administrar nitratos o morfina, pues el infarto de VD es dependiente de precarga y los nitratos causan hipotensión severa."
+      ]
+    },
+    {
+      "id": "manejo-angina-estable",
+      "heading": "4. Manejo de la Cardiopatía Isquémica Estable",
+      "contentMarkdown": "El tratamiento persigue dos objetivos: **aliviar síntomas** y **prevenir eventos cardiovasculares**.\n- **Prevención secundaria (mejoran supervivencia):** Aspirina 75–100 mg/día (o clopidogrel 75 mg si alergia), **estatina de alta intensidad** (atorvastatina 40–80 mg o rosuvastatina 20–40 mg/día con meta LDL < 55–70 mg/dL), IECA/ARA-II (especialmente si HTA, DM o FEVI <= 40%) y betabloqueantes (si post-IAM o IC-FEr).\n- **Antianginosos:** Betabloqueantes de primera línea (reducen FC y demanda), calcioantagonistas (amlodipina, o diltiazem/verapamilo si betabloqueante contraindicado) y nitratos de acción prolongada (mononitrato de isosorbide, respetando intervalo libre de nitratos de 8–12 h para evitar tolerancia) más nitroglicerina SL a demanda.",
+      "clinicalPearls": [
+        "Nunca combinar nitratos con inhibidores de la fosfodiesterasa-5 (sildenafil, tadalafil) en un lapso de 24–48 horas por riesgo de hipotensión refractaria letal."
+      ]
+    },
+    {
+      "id": "manejo-sca-reperfusion",
+      "heading": "5. Manejo Agudo del SCA y Estrategia de Reperfusión",
+      "contentMarkdown": "**Medidas iniciales inmediatas (primeros minutos):**\n- Oxígeno suplementario **solo si SpO2 < 90%** o disnea/hipoxemia.\n- **Doble antiagregación plaquetaria (DAPT):** Aspirina dosis de carga **162–325 mg** masticada + inhibidor P2Y12 (ticagrelor 180 mg, prasugrel 60 mg si va a ICP y sin antecedente de ictus, o clopidogrel 300–600 mg; en fibrinólisis usar clopidogrel 300 mg, o 75 mg si >75 años).\n- **Anticoagulación parenteral:** Heparina no fraccionada o enoxaparina (1 mg/kg SC c/12 h en SCASEST).\n- Nitroglicerina SL/IV para dolor persistente (contraindicada si PAS < 90 mmHg, bradicardia < 50 lpm, infarto de VD o uso reciente de sildenafil).\n- Estatina de alta intensidad precoz.\n\n**Reperfusión en IAMCEST (¡El tiempo es miocardio!):**\n- **Intervención Coronaria Percutánea (ICP) primaria:** Estrategia preferida si puede realizarse en **<= 120 minutos** desde el primer contacto médico (meta puerta-balón <= 90 min).\n- **Fibrinólisis (alteplasa, tenecteplasa, estreptoquinasa):** Indicada dentro de las primeras 12 horas si no hay disponibilidad de ICP oportuna (meta puerta-aguja **<= 30 minutos**).",
+      "redFlags": [
+        "Contraindicaciones absolutas de fibrinólisis: hemorragia intracraneal previa en cualquier momento, EVC isquémico < 3 meses, neoplasia o MAV intracraneal, sospecha de disección aórtica, sangrado activo o traumatismo craneofacial severo < 3 meses."
+      ]
+    },
+    {
+      "id": "complicaciones-post-iam",
+      "heading": "6. Complicaciones Mecánicas, Eléctricas y Clasificación de Killip",
+      "contentMarkdown": "La clasificación clínica de **Killip-Kimball** estratifica el pronóstico en el IAM agudo según insuficiencia cardíaca:\n- **Killip I:** Sin estertores ni S3 (mortalidad ~6%).\n- **Killip II:** Estertores en < 50% de campos pulmonares, S3 o ingurgitación yugular (~17%).\n- **Killip III:** Edema pulmonar agudo, estertores > 50% (~38%).\n- **Killip IV:** Shock cardiogénico: PAS < 90 mmHg con hipoperfusión (~81%).\n\n**Complicaciones mecánicas** (aparecen típicamente entre el día 2 y 7 post-IAM; producen soplo holosistólico nuevo o colapso hemodinámico súbito):\n1. **Ruptura del músculo papilar** -> insuficiencia mitral aguda severa y edema pulmonar.\n2. **Ruptura del septum interventricular (CIV post-IAM)** -> soplo holosistólico paraesternal con frémito y salto oximétrico en cavidades derechas.\n3. **Ruptura de pared libre del VI** -> taponamiento cardíaco y disociación electromecánica.\n\n**Complicaciones eléctricas:** Fibrilación ventricular (principal causa de muerte prehospitalaria), taquicardia ventricular, bradicardia sinusal/bloqueo AV (frecuente en IAM inferior, suele responder a atropina) y bloqueo AV completo infrahisiano (en IAM anterior, requiere marcapaso).",
+      "tables": [
+        {
+          "headers": ["Complicación", "Momento Típico", "Hallazgo Clave", "Manejo Urgente"],
+          "rows": [
+            ["Fibrilación ventricular", "Primeras 24–48 h", "Paro sin pulso, trazado caótico", "Desfibrilación inmediata + RCP"],
+            ["Ruptura de septum (CIV)", "Días 3 – 5", "Soplo holosistólico rudo + frémito + shock", "Balón de contrapulsación + cirugía urgente"],
+            ["Ruptura músculo papilar", "Días 2 – 7", "Edema pulmonar súbito + soplo IM", "Vasodilatadores IV + cirugía valvular"],
+            ["Pericarditis post-IAM (Dressler)", "2 – 10 semanas", "Dolor pleurítico + fiebre + roce", "AINEs (aspirina dosis altas) + colchicina"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnostico-diferencial",
+      "heading": "7. Diagnóstico Diferencial del Dolor Torácico Agudo",
+      "contentMarkdown": "Ante un dolor torácico agudo en emergencias deben descartarse las 'grandes causas letales':\n1. **Síndrome Coronario Agudo:** Opresivo retroesternal, cambios del ST/T, troponinas.\n2. **Disección Aórtica Aguda:** Dolor súbito 'desgarrador' máximo desde el inicio, irradiado a región interescapular, déficit de pulsos, ensanchamiento mediastínico.\n3. **Tromboembolismo Pulmonar (TEP):** Dolor pleurítico, disnea súbita, taquicardia, hipoxemia, factores de riesgo trombótico.\n4. **Neumotórax a Tensión:** Disnea severa, abolición de murmullo vesicular, timpanismo, desviación traqueal e hipotensión.\n5. **Pericarditis Aguda:** Dolor pleurítico que mejora al inclinarse hacia adelante, elevación cóncava difusa del ST y descenso del PR.\n6. **Ruptura Esofágica (Síndrome de Boerhaave):** Dolor tras vómitos intensos, enfisema subcutáneo, neumomediastino.",
+      "clinicalPearls": [
+        "La elevación difusa del ST con concavidad superior y descenso del segmento PR orienta a pericarditis aguda, no a IAMCEST localizado."
+      ]
+    },
+    {
+      "id": "prevencion-referencia",
+      "heading": "8. Rehabilitación Cardíaca y Criterios de Referencia",
+      "contentMarkdown": "Tras el egreso, todos los pacientes deben recibir DAPT (12 meses en SCA salvo alto riesgo hemorrágico), estatina de alta intensidad de por vida, betabloqueante e IECA/ARA-II si FEVI reducida, HTA o DM. Se debe promover rehabilitación cardíaca supervisada y cesación absoluta del tabaco.\n\n**Referencia inmediata a tercer nivel (Hospital Nacional Rosales / hospitales con hemodinamia):** Todo IAMCEST o SCASEST de alto riesgo (troponina elevada, cambios dinámicos del ST, inestabilidad hemodinámica, arritmias malignas o score GRACE > 140).",
+      "clinicalPearls": [
+        "El uso combinado de aspirina, estatina, betabloqueante e IECA post-IAM reduce significativamente la mortalidad a largo plazo."
+      ]
+    }
+  ]
+}

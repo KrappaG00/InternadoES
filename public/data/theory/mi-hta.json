@@ -1,0 +1,117 @@
+{
+  "topicId": "mi-hta",
+  "areaId": "medicina-interna",
+  "title": "Hipertensión Arterial",
+  "bibliography": "Harrison Medicina interna. Fauci, 21ª. Ed. McGrawHill, 2022. Cap. 277",
+  "estimatedMinutes": 55,
+  "learningObjectives": [
+    "Clasificar la presión arterial según las guías ACC/AHA y ESC/ESH integrando la fisiopatología descrita en Harrison 21ª Ed. Cap. 277.",
+    "Diferenciar entre hipertensión arterial primaria (esencial) y causas secundarias identificables mediante clínica y tamizaje dirigido.",
+    "Evaluar el daño a órgano blanco (corazón, cerebro, riñón, retina y vasculatura periférica) en el paciente hipertenso salvadoreño.",
+    "Seleccionar el esquema antihipertensivo de primera línea y metas terapéuticas según comorbilidades (diabetes, ERC, cardiopatía isquémica, embarazo).",
+    "Distinguir y manejar adecuadamente una urgencia hipertensiva frente a una emergencia hipertensiva con metas de descenso tensional seguras."
+  ],
+  "sections": [
+    {
+      "id": "epidemiologia-contexto",
+      "heading": "1. Definición, Epidemiología y Contexto en El Salvador",
+      "contentMarkdown": "La **hipertensión arterial (HTA)** es el principal factor de riesgo modificable para enfermedad cardiovascular y mortalidad prematura a nivel mundial. Fisiológicamente, la presión arterial (PA) resulta del producto del gasto cardíaco (GC) por la resistencia vascular periférica total (RVP): `PA = GC × RVP`. En el adulto, más del 90–95% de los casos corresponden a **HTA primaria o esencial**, de origen poligénico y multifactorial, mientras que el 5–10% restante corresponde a **HTA secundaria**.\n\nEn **El Salvador**, la Encuesta Nacional de Enfermedades Crónicas No Transmisibles (ENECA-ELS) reporta una prevalencia cercana al **37% en población adulta**, con una importante proporción de pacientes sin diagnóstico o sin control metabólico óptimo, especialmente asociada a obesidad central, dieta alta en sodio, sedentarismo y enfermedad renal crónica de causas tradicionales y no tradicionales (ERCnt).",
+      "clinicalPearls": [
+        "Para confirmar el diagnóstico de HTA en consultorio se requieren al menos 2 a 3 mediciones elevadas en visitas separadas, usando manguito adecuado (la cámara debe cubrir ≥80% de la circunferencia del brazo) tras 5 minutos de reposo.",
+        "El monitoreo ambulatorio de la presión arterial (MAPA 24 h) es el estándar de oro para confirmar HTA de bata blanca o HTA enmascarada."
+      ],
+      "tables": [
+        {
+          "headers": ["Categoría (ACC/AHA)", "PAS (mmHg)", "Relación", "PAD (mmHg)"],
+          "rows": [
+            ["Normal", "< 120", "y", "< 80"],
+            ["Elevada", "120 – 129", "y", "< 80"],
+            ["HTA Estadio 1", "130 – 139", "o", "80 – 89"],
+            ["HTA Estadio 2", ">= 140", "o", ">= 90"],
+            ["Crisis Hipertensiva", "> 180", "y/o", "> 120"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisiopatologia",
+      "heading": "2. Fisiopatología y Mecanismos Reguladores",
+      "contentMarkdown": "La regulación de la PA depende de cuatro sistemas integrados:\n\n1. **Sistema Nervioso Simpático (SNS):** Modula la frecuencia cardíaca, la contractilidad y la vasoconstricción arteriolar (receptores alfa-1) y liberación de renina (receptores beta-1 yuxtaglomerulares).\n2. **Sistema Renina-Angiotensina-Aldosterona (SRAA):** La renina convierte el angiotensinógeno hepático en angiotensina I; la ECA pulmonar la transforma en **angiotensina II**, potente vasoconstrictor arteriolar que estimula la secreción de aldosterona (retención de Na+ y agua en túbulo colector con excreción de K+ y H+), remodelado vascular e hipertrofia miocárdica.\n3. **Riñón y Natriuresis por Presión:** La alteración en la curva de natriuresis por presión perpetúa la HTA crónica al requerir presiones de perfusión más altas para excretar la carga diaria de sodio.\n4. **Endotelio Vascular:** El desequilibrio entre vasodilatadores (óxido nítrico, prostaciclina) y vasoconstrictores (endotelina-1, tromboxano A2) genera rigidez arterial y disfunción endotelial.",
+      "clinicalPearls": [
+        "En adultos mayores predomina la HTA sistólica aislada por pérdida de elasticidad aórtica y aumento de la presión de pulso (PAS - PAD >= 60 mmHg).",
+        "La hiperactivación crónica del SRAA explica por qué los IECA y ARA-II ofrecen protección nefrocardiovascular más allá del simple descenso tensional."
+      ]
+    },
+    {
+      "id": "hta-secundaria",
+      "heading": "3. Hipertensión Arterial Secundaria: Sospecha y Tamizaje",
+      "contentMarkdown": "Debe sospecharse HTA secundaria ante: inicio antes de los 30 años sin antecedentes familiares, HTA resistente (PA >= 140/90 mmHg pese a 3 fármacos a dosis máximas toleradas incluyendo un diurético), inicio súbito o empeoramiento brusco en un paciente previamente controlado, o hipokalemia espontánea.\n\nLas principales causas incluyen:\n- **Enfermedad renal parenquimatosa** (causa más frecuente en general): elevación de creatinina, proteinuria, sedimento activo.\n- **Hipertensión renovascular** (estenosis de arteria renal por aterosclerosis en mayores o displasia fibromuscular en mujeres jóvenes): soplo abdominal sistodiastólico, deterioro agudo de TFG al iniciar IECA/ARA-II, edema pulmonar flash.\n- **Hiperaldosteronismo primario**: HTA + hipokalemia (aunque >50% son normokalémicos); tamizaje con relación aldosterona plasmática / actividad de renina plasmática (ARR > 20–30).\n- **Feocromocitoma**: tríada clásica de cefalea, diaforesis y palpitaciones paroxísticas; tamizaje con metanefrinas fraccionadas en plasma u orina de 24 h.\n- **Síndrome de Cushing, Coartación de aorta** (pulsos femorales débiles y retrasados, diferencial PA brazo-pierna > 20 mmHg) y **Apnea obstructiva del sueño (SAOS)**.",
+      "redFlags": [
+        "Nunca iniciar betabloqueantes antes de lograr un bloqueo alfa-adrenérgico adecuado (fenoxibenzamina o prazosina) en sospecha de feocromocitoma: la vasocontricción alfa sin oposición desencadena crisis hipertensiva letal.",
+        "Suspender IECA/ARA-II ante elevación de creatinina > 30% tras su inicio por sospecha de estenosis bilateral de arteria renal."
+      ],
+      "tables": [
+        {
+          "headers": ["Causa Secundaria", "Clave Clínica", "Prueba de Tamizaje Inicial"],
+          "rows": [
+            ["Hiperaldosteronismo primario", "HTA resistente + hipokalemia", "Relación Aldosterona / Renina (ARR)"],
+            ["Estenosis arteria renal", "Soplo abdominal, deterioro renal con IECA", "Eco Doppler renal / Angio-TC renal"],
+            ["Feocromocitoma", "Cefalea, diaforesis, palpitaciones en paroxismos", "Metanefrinas plasmáticas o en orina 24 h"],
+            ["Síndrome de Cushing", "Fascies de luna llena, estrías violáceas, obesidad central", "Cortisol libre urinario 24 h o supresión con dexametasona 1 mg"],
+            ["Coartación de aorta", "Pulsos femorales disminuidos, HTA en MS", "Ecocardiograma / Angio-TC torácica"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dano-organo-blanco",
+      "heading": "4. Evaluación del Daño a Órgano Blanco",
+      "contentMarkdown": "Todo paciente con diagnóstico reciente de HTA requiere evaluación basal para estratificar riesgo cardiovascular y detectar daño subclínico:\n- **Corazón:** Hipertrofia ventricular izquierda (HVI) en ECG (criterios de Sokolow-Lyon: SV1 + RV5/V6 >= 35 mm; Cornell) o ecocardiograma, cardiopatía isquémica e insuficiencia cardíaca (FEp o FEr).\n- **Riñón:** Creatinina sérica con cálculo de TFGe (CKD-EPI) y relación albúmina/creatinina en orina (RAC >= 30 mg/g).\n- **Retina (Clasificación de Keith-Wagener-Barker):** Grado I (estrechamiento arteriolar), Grado II (cruces arteriovenosos), Grado III (hemorragias y exudados algodonosos), Grado IV (edema de papila — define emergencia hipertensiva maligna).\n- **Cerebro:** Ictus isquémico, hemorragia intracerebral, infartos lacunares, demencia vascular.",
+      "clinicalPearls": [
+        "Los exámenes básicos iniciales en todo hipertenso incluyen: hemograma, creatinina/TFGe, electrolitos (Na+, K+), glucemia en ayunas, perfil lipídico, ácido úrico, examen general de orina con albuminuria y ECG de 12 derivaciones."
+      ]
+    },
+    {
+      "id": "tratamiento-no-farmacologico",
+      "heading": "5. Manejo No Farmacológico y Metas Terapéuticas",
+      "contentMarkdown": "Las modificaciones del estilo de vida son el pilar inicial en todos los pacientes y potencian el efecto de los fármacos:\n- **Restricción de sodio:** < 2 g/día de sodio (< 5 g/día de sal común), reduce PAS en 4–6 mmHg.\n- **Dieta DASH:** rica en frutas, verduras, lácteos descremados y potasio dietético (si no hay ERC avanzada).\n- **Reducción de peso:** IMC meta 18.5–24.9 kg/m2 (cada 10 kg perdidos reducen ~5–20 mmHg).\n- **Actividad física aeróbica:** 150 min/semana de intensidad moderada.\n- **Moderación de alcohol y cesación tabáquica.**\n\n**Metas de PA:** En la mayoría de adultos con HTA y alto riesgo CV, diabetes o ERC, la meta general es **< 130/80 mmHg** (ACC/AHA) o al menos **< 140/90 mmHg** con objetivo óptimo 120–129/70–79 mmHg si es bien tolerada (ESC). En adultos mayores frágiles, individualizar evitando hipotensión ortostática (PAS < 140 mmHg).",
+      "clinicalPearls": [
+        "La reducción de peso y la dieta DASH son las intervenciones no farmacológicas con mayor impacto aislado sobre la PAS."
+      ]
+    },
+    {
+      "id": "farmacoterapia",
+      "heading": "6. Farmacoterapia Antihipertensiva de Primera Línea",
+      "contentMarkdown": "Los cuatro grupos farmacológicos de primera línea con beneficio demostrado en morbimortalidad cardiovascular son:\n1. **IECA** (enalapril 5–40 mg/día, lisinopril 10–40 mg/día): primera elección en diabetes con albuminuria, ERC, IC-FEr y post-IAM. Efecto adverso típico: tos seca por bradicininas, hiperkalemia y angioedema.\n2. **ARA-II** (losartán 50–100 mg/día, irbesartán, valsartán): indicaciones idénticas al IECA sin inducir tos; útiles en intolerancia a IECA. Nunca combinar IECA + ARA-II (aumenta riesgo de hiperkalemia e IRA).\n3. **Calcioantagonistas dihidropiridínicos** (amlodipina 5–10 mg/día, nifedipina liberación prolongada): excelente eficacia en adultos mayores y pacientes afrodescendientes; efecto adverso frecuente: edema maleolar (por vasodilatación arteriolar preferencial).\n4. **Diuréticos tiazídicos o tipo tiazida** (hidroclorotiazida 12.5–25 mg/día, clortalidona 12.5–25 mg/día, indapamida): altamente eficaces, especialmente en HTA sistólica aislada y sobrecarga de volumen; vigilar hipokalemia, hiponatremia, hiperuricemia (gota) e hiperglucemia.\n\n**Betabloqueantes** (carvedilol, bisoprolol, metoprolol succinato): indicados cuando existe cardiopatía isquémica, IC-FEr o fibrilación auricular. En el embarazo, las opciones seguras son **labetalol, nifedipina de liberación prolongada y alfametildopa** (IECA y ARA-II están absolutamente contraindicados por teratogenicidad fetal).",
+      "tables": [
+        {
+          "headers": ["Clase Farmacológica", "Fármacos y Dosis Usual", "Indicación Preferente", "Contraindicación Absoluta"],
+          "rows": [
+            ["IECA", "Enalapril 5–40 mg/d; Lisinopril 10–40 mg/d", "DM + albuminuria, ERC, IC-FEr", "Embarazo, angioedema previo, estenosis bilateral AR"],
+            ["ARA-II", "Losartán 50–100 mg/d; Valsartán 80–320 mg/d", "Intolerancia a IECA (tos), DM, ERC", "Embarazo, hiperkalemia severa, estenosis bilateral AR"],
+            ["BCC Dihidropiridínico", "Amlodipina 5–10 mg/d", "Adulto mayor, HTA sistólica aislada, embarazo (nifedipina)", "Shock cardiogénico, estenosis aórtica severa"],
+            ["Tiazida / Tiazida-like", "HCTZ 12.5–25 mg/d; Clortalidona 12.5–25 mg/d", "HTA volumen-dependiente, prevención ictus", "Gota activa (relativa), hiponatremia/hipokalemia severa"],
+            ["Betabloqueante", "Carvedilol 12.5–50 mg/d; Bisoprolol 2.5–10 mg/d", "Post-IAM, angina, IC-FEr, embarazo (labetalol)", "Asma bronquial, bloqueo AV 2°/3° grado, bradicardia severa"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crisis-hipertensivas",
+      "heading": "7. Crisis Hipertensivas: Urgencia vs. Emergencia",
+      "contentMarkdown": "Una crisis hipertensiva se define por PA > 180/120 mmHg y su manejo depende estrictamente de la presencia o ausencia de daño agudo a órgano blanco:\n\n- **Urgencia Hipertensiva:** PA > 180/120 mmHg **SIN** daño agudo a órgano blanco. Manejo ambulatorio u observación con antihipertensivos **orales** (captopril, losartán, amlodipina, clonidina). Meta: reducir la PA gradualmente en **24 a 48 horas**. Nunca usar nifedipina sublingual de acción rápida por riesgo de isquemia cerebral o miocárdica por descenso brusco.\n- **Emergencia Hipertensiva:** PA > 180/120 mmHg **CON** daño agudo a órgano blanco (encefalopatía hipertensiva, disección aórtica, síndrome coronario agudo, edema pulmonar agudo cardiogénico, eclampsia, insuficiencia renal aguda, retinopatía grado IV). Requiere ingreso a UCI y antihipertensivos **intravenosos titulables** (labetalol, nicardipino, nitroprusiato de sodio, nitroglicerina, esmolol).\n\n**Regla de oro del descenso:** Reducir la PAM no más del **20–25% en la primera hora**, luego alcanzar ~160/100 mmHg en las siguientes 2–6 horas, excepto en **disección aórtica aguda** donde se debe bajar la PAS rápidamente a **< 120 mmHg (y FC < 60 lpm) en 20 minutos** usando primero un betabloqueante IV (esmolol o labetalol).",
+      "redFlags": [
+        "Disección aórtica aguda: dolor torácico desgarrador irradiado a espalda + asimetría de pulsos. Meta: FC < 60 lpm y PAS < 120 mmHg en < 20 minutos.",
+        "En el ictus isquémico agudo NO candidato a trombólisis, solo se trata la PA si supera 220/120 mmHg (bajar 15% en 24 h); si es candidato a alteplasa, mantener < 185/110 mmHg."
+      ]
+    },
+    {
+      "id": "seguimiento-referencia",
+      "heading": "8. Seguimiento, Adherencia y Criterios de Referencia",
+      "contentMarkdown": "En el primer nivel de atención del MINSAL, el seguimiento tras iniciar o ajustar terapia debe realizarse cada **2 a 4 semanas** hasta alcanzar la meta tensional, y posteriormente cada **3 a 6 meses** con control anual de creatinina, potasio y albuminuria. La terapia combinada en una sola píldora (p. ej., IECA/ARA-II + BCC o tiazida) mejora drásticamente la adherencia desde el estadio 2.\n\n**Criterios de referencia a segundo/tercer nivel:** Sospecha de HTA secundaria, HTA resistente verdadera (>= 3 fármacos incluido diurético), emergencia hipertensiva, HTA en el embarazo con criterios de severidad (preeclampsia grave) y progresión acelerada de enfermedad renal crónica.",
+      "clinicalPearls": [
+        "Antes de catalogar una HTA como resistente, descartar pseudoresistencia por mala técnica de medición, falta de adherencia terapéutica y efecto de bata blanca."
+      ]
+    }
+  ]
+}

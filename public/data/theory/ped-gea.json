@@ -1,0 +1,158 @@
+{
+  "topicId": "ped-gea",
+  "areaId": "pediatria",
+  "title": "Gastroenteritis Aguda en Pediatría",
+  "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Cap. 366",
+  "estimatedMinutes": 55,
+  "learningObjectives": [
+    "Definir gastroenteritis aguda (GEA) y diferenciar sus principales mecanismos fisiopatológicos (osmótico, secretor e invasivo).",
+    "Identificar los agentes etiológicos más frecuentes por grupo etario en El Salvador y el impacto de la vacunación contra rotavirus.",
+    "Clasificar clínicamente el grado de deshidratación (<5%, 5-10%, >10%) y seleccionar el plan de hidratación OMS/MINSAL correspondiente (Plan A, B o C).",
+    "Calcular con precisión la reposición hídrica oral (SRO de osmolaridad reducida) e intravenosa (bolos de 20 mL/kg) y la suplementación con zinc.",
+    "Reconocer las indicaciones estrictas de antibioticoterapia empírica y los signos de alarma que obligan a hospitalización."
+  ],
+  "sections": [
+    {
+      "id": "ped-gea-def-epi",
+      "heading": "1. Definición, Epidemiología y Contexto en El Salvador",
+      "contentMarkdown": "La **gastroenteritis aguda (GEA)** se define clínicamente como la disminución en la consistencia de las evacuaciones (líquidas o semilíquidas) y/o el incremento en su frecuencia (**>= 3 evacuaciones en 24 horas**), con o sin fiebre, vómitos o dolor abdominal, con una duración habitual **menor de 14 días** (si persiste >= 14 días se denomina diarrea persistente, y > 30 días diarrea crónica).\n\nSegún **Nelson 21ª Ed. (Cap. 366)**, las enfermedades diarreicas continúan siendo una de las principales causas de morbimortalidad en menores de 5 años a nivel mundial, particularmente en países de ingresos bajos y medios. En **El Salvador**, la introducción universal de la vacuna oral contra rotavirus en el esquema nacional del MINSAL redujo drásticamente las hospitalizaciones y defunciones por diarrea grave en lactantes; sin embargo, la GEA sigue siendo motivo frecuente de consulta en Unidades Comunitarias de Salud Familiar (UCSF) y servicios de urgencias pediátricas, con picos estacionales asociados a transición climática (época seca/lluviosa) y brotes por norovirus o enteropatógenos bacterianos.",
+      "clinicalPearls": [
+        "En lactantes alimentados exclusivamente con leche materna, las evacuaciones blandas frecuentes (hasta 6-8/día) son fisiológicas; el diagnóstico de GEA exige un cambio agudo respecto al patrón habitual del niño.",
+        "La principal causa de mortalidad inmediata en GEA no es la infección per se, sino el choque hipovolémico y las alteraciones electrolíticas secundarias a la deshidratación."
+      ]
+    },
+    {
+      "id": "ped-gea-etiologia-fisiopat",
+      "heading": "2. Etiología y Fisiopatología",
+      "contentMarkdown": "La mayoría de los episodios de GEA en pediatría tienen **etiología viral (70-80%)**, seguidos de bacterias (10-20%) y parásitos (<10%).\n\n### Mecanismos Fisiopatológicos Fundamentales\n1. **Diarrea Osmótica (ej. Rotavirus, Norovirus, déficit transitorio de lactasa):** El virus invade y destruye los enterocitos maduros del ápice de las vellosidades del intestino delgado. Esto reduce la superficie absortiva y la actividad de disacaridasas (especialmente lactasa), dejando solutos osmóticamente activos en la luz intestinal que atraen agua. Cede con el ayuno y presenta **brecha osmótica fecal elevada (>100 mOsm/kg)** y pH fecal ácido (<5.5) con sustancias reductoras positivas.\n2. **Diarrea Secretora (ej. *Vibrio cholerae*, *E. coli* enterotoxigénica - ECET):** Las enterotoxinas activan la adenilato ciclasa o guanilato ciclasa, aumentando el AMPc o GMPc intracelular. Esto estimula la secreción activa de Cl- (vía canal CFTR) e inhibe la absorción acoplada de Na+/Cl-. Produce evacuaciones acuosas voluminosas ('agua de arroz'), **persiste a pesar del ayuno** y tiene brecha osmótica fecal baja (<50 mOsm/kg).\n3. **Diarrea Invasiva / Inflamatoria (ej. *Shigella*, *Salmonella* no tifoidea, *Campylobacter jejuni*, *E. coli* enteroinvasiva, *Entamoeba histolytica*):** Invasión directa de la mucosa colónica e ileal con necrosis epitelial, microabscesos y respuesta inflamatoria intensa. Se manifiesta como **síndrome disentérico** (heces con moco, sangre visible, pujo, tenesmo y fiebre alta).",
+      "tables": [
+        {
+          "headers": [
+            "Agente Etiológico",
+            "Grupo Etario / Contexto",
+            "Mecanismo",
+            "Cuadro Clínico Característico"
+          ],
+          "rows": [
+            [
+              "Rotavirus",
+              "6-24 meses (no vacunados)",
+              "Osmótico + toxina NSP4",
+              "Vómitos iniciales, fiebre, diarrea acuosa abundante, alto riesgo de deshidratación"
+            ],
+            [
+              "Norovirus",
+              "Todas las edades / brotes",
+              "Osmótico / vellosidades",
+              "Inicio súbito con vómitos predominantes, diarrea acuosa autolimitada 24-72 h"
+            ],
+            [
+              "E. coli enterotoxigénica (ECET)",
+              "Lactantes / diarrea del viajero",
+              "Secretor (toxinas LT/ST)",
+              "Diarrea acuosa profusa sin sangre ni fiebre alta"
+            ],
+            [
+              "Shigella spp.",
+              "1-5 años",
+              "Invasivo (toxina Shiga)",
+              "Disentería (sangre y moco), fiebre alta, dolor cólico, convulsiones febriles"
+            ],
+            [
+              "Campylobacter jejuni",
+              "Lactantes y escolares",
+              "Invasivo",
+              "Diarrea sanguinolenta, fiebre, dolor abdominal intenso (pseudapendicitis), riesgo de SGB"
+            ],
+            [
+              "Giardia lamblia / Cryptosporidium",
+              "Guarderías / inmunocompromiso",
+              "Malabsorción / lesión vellosa",
+              "Diarrea prolongada (>7-14 d), esteatorrea, distensión abdominal, pérdida de peso"
+            ]
+          ]
+        }
+      ],
+      "redFlags": [
+        "La infección por E. coli productora de toxina Shiga (STEC O157:H7) cursa con colitis hemorrágica afebril; el uso de antibióticos o antidiarreicos aumenta el riesgo de Síndrome Urémico Hemolítico (SUH)."
+      ]
+    },
+    {
+      "id": "ped-gea-evaluacion",
+      "heading": "3. Evaluación Clínica y Clasificación de la Deshidratación",
+      "contentMarkdown": "Todo paciente pediátrico con GEA debe ser evaluado inmediatamente para determinar su **estado de hidratación** y descartar compromiso hemodinámico. Nelson 21ª Ed. clasifica la deshidratación según el porcentaje de pérdida de peso corporal en **Leve (<5% en lactantes / <3% en niños mayores)**, **Moderada (5-10% / 3-6%)** y **Grave (>10% / >6%)**.\n\nLos tres signos clínicos individuales con mayor sensibilidad y especificidad para detectar deshidratación >=5% son: **llenado capilar prolongado (>2 s)**, **turgencia cutánea disminuida (signo del pliegue)** y **patrón respiratorio anormal (taquipnea/respiración profunda por acidosis metabólica)**.",
+      "tables": [
+        {
+          "headers": [
+            "Parámetro Clínico",
+            "Sin Deshidratación (<3-5%)",
+            "Deshidratación Leve-Moderada (5-10%)",
+            "Deshidratación Grave (>10%)"
+          ],
+          "rows": [
+            [
+              "Estado general / Neurológico",
+              "Alerta, activo",
+              "Inquieto, irritable",
+              "Letárgico, somnoliento o inconsciente"
+            ],
+            [
+              "Sed",
+              "Bebe normal, sin sed",
+              "Sediento, bebe con avidez",
+              "Bebe mal o incapaz de beber"
+            ],
+            [
+              "Ojos",
+              "Normales",
+              "Ligeramente hundidos",
+              "Muy hundidos y secos"
+            ],
+            [
+              "Lágrimas",
+              "Presentes",
+              "Disminuidas",
+              "Ausentes"
+            ],
+            [
+              "Mucosa oral",
+              "Húmeda",
+              "Seca",
+              "Muy seca / apergaminada"
+            ],
+            [
+              "Signo del pliegue cutáneo",
+              "Desaparece inmediatamente",
+              "Desaparece lentamente (<2 s)",
+              "Desaparece muy lentamente (>= 2 s)"
+            ],
+            [
+              "Llenado capilar",
+              "Normal (<2 s)",
+              "Ligeramente prolongado (2-3 s)",
+              "Muy prolongado (>3 s), extremidades frías/moteadas"
+            ],
+            [
+              "Pulso y PA",
+              "Normales",
+              "Taquicardia leve, PA normal",
+              "Taquicardia marcada, pulso filiforme, hipotensión (choque)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ped-gea-tratamiento",
+      "heading": "4. Manejo Terapéutico: Planes A, B y C, Zinc y Fármacos",
+      "contentMarkdown": "El pilar del tratamiento de la GEA es la **rehidratación temprana** y el **mantenimiento de la nutrición**.\n\n### Plan A (Sin deshidratación — Manejo ambulatorio)\n- Aumentar ingesta de líquidos caseros y continuar lactancia materna o dieta habitual sin restricciones (evitar bebidas azucaradas, gaseosas o jugos hiperosmolares).\n- **SRO de osmolaridad reducida OMS (Na+ 75 mEq/L, Glucosa 75 mmol/L, K+ 20 mEq/L, Cl- 65 mEq/L, Citrato 10 mmol/L; osmolaridad total 245 mOsm/L)**: reponer pérdidas tras cada evacuación líquida: **50-100 mL** en <2 años y **100-200 mL** en >=2 años (o **10 mL/kg** por cada deposición líquida y **2 mL/kg** por cada vómito).\n\n### Plan B (Deshidratación Leve a Moderada — Terapia de Rehidratación Oral supervisada)\n- Administrar **SRO 50-100 mL/kg durante 4 horas** en pequeñas alícuotas con cucharita o jeringa (ej. 5 mL cada 1-2 minutos si hay vómitos).\n- Reevaluar cada hora. Si el paciente tolera y se hidrata, pasar a Plan A. Si fracasa la vía oral (vómitos incoercibles, íleo, rechazo absoluto, pérdidas fecales >10 mL/kg/h), pasar a sonda nasogástrica o Plan C.\n\n### Plan C (Deshidratación Grave / Choque Hipovolémico — Urgencia IV)\n- Acceso IV o intraóseo inmediato. Administrar bolos rápidos de **cristaloide isotónico (Lactato de Ringer o SSN 0.9%) a 20 mL/kg** en 5-15 minutos. Repetir bolos de 20 mL/kg hasta restablecer perfusión (pulso, llenado capilar <2 s, sensorio).\n- Una vez revertido el choque, reponer el déficit restante (100 mL/kg según esquema OMS por edad: en <12 meses dar 30 mL/kg en 1 h y 70 mL/kg en 5 h; en >=12 meses dar 30 mL/kg en 30 min y 70 mL/kg en 2.5 h) + mantenimiento.\n\n### Coadyuvantes y Antibióticos\n- **Zinc oral por 10-14 días**: **10 mg/día** en <6 meses y **20 mg/día** en >=6 meses. Reduce la duración, gravedad y recurrencia de diarrea en los siguientes 2-3 meses.\n- **Ondansetrón**: Útil en dosis única (0.15 mg/kg IV/VO, máx 4-8 mg) cuando los vómitos impiden la TRO en mayores de 6 meses.\n- **Contraindicados**: Loperamida, difenoxilato y subsalicilato de bismuto en niños (riesgo de íleo paralítico, depresión del SNC y síndrome de Reye).\n- **Antibióticos**: NO se indican de rutina. Solo en disentería febril (sospecha de *Shigella*: ceftriaxona o azitromicina/ciprofloxacino según sensibilidad), cólera grave, lactantes <3 meses con fiebre o inmunocomprometidos.",
+      "clinicalPearls": [
+        "La SRO de osmolaridad reducida (245 mOsm/L) frente a la antigua fórmula (311 mOsm/L) disminuye en ~20% el volumen de heces, ~30% los vómitos y ~33% la necesidad de hidratación IV.",
+        "La realimentación precoz (lactancia materna continua y dieta blanda compleja) acelera la regeneración del enterocito y acorta la duración de la diarrea."
+      ],
+      "redFlags": [
+        "Signos de alarma para regreso inmediato o ingreso: vómitos persistentes que impiden vía oral, letargia o irritabilidad extrema, sangre abundante en heces, ausencia de diuresis >6-8 horas, fiebre alta persistente o distensión abdominal marcada."
+      ]
+    }
+  ]
+}

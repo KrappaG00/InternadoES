@@ -1,0 +1,108 @@
+{
+  "topicId": "mi-neu",
+  "areaId": "medicina-interna",
+  "title": "Neumonías",
+  "bibliography": "Harrison Medicina interna. Loscalzo-Fauci, 21ª. Ed. McGrawHill, 2022. Cap. 126",
+  "estimatedMinutes": 55,
+  "learningObjectives": [
+    "Clasificar las neumonías según el ámbito de adquisición (NAC, NIH, NAV) y su espectro microbiológico característico.",
+    "Aplicar las escalas de gravedad clínica (CURB-65 y PSI/Fine) y los criterios ATS/IDSA de ingreso a UCI.",
+    "Seleccionar el esquema antibiótico empírico adecuado para NAC ambulatoria, hospitalizada en sala general y en UCI.",
+    "Identificar patógenos especiales mediante claves epidemiológicas (Streptococcus pneumoniae, Legionella, Mycoplasma, S. aureus, Pseudomonas, anaerobios).",
+    "Diagnosticar y manejar complicaciones como derrame paraneumónico, empiema, absceso pulmonar y falta de respuesta al tratamiento."
+  ],
+  "sections": [
+    {
+      "id": "clasificacion-etiologia",
+      "heading": "1. Definición, Clasificación y Microbiología",
+      "contentMarkdown": "La **neumonía** es la infección aguda del parénquima pulmonar causada por bacterias, virus, hongos o parásitos. Según Harrison 21ª Ed. Cap. 126, se clasifica operativamente en:\n- **Neumonía Adquirida en la Comunidad (NAC):** Se desarrolla fuera del hospital o dentro de las primeras 48 horas del ingreso.\n- **Neumonía Intrahospitalaria (NIH):** Ocurre >= 48 horas después del ingreso hospitalario.\n- **Neumonía Asociada a Ventilación Mecánica (NAV):** Aparece >= 48 horas tras la intubación endotraqueal.\n\nEn la NAC, el patógeno bacteriano más frecuente en todos los grupos (ambulatorios, hospitalizados y UCI) es ***Streptococcus pneumoniae*** (neumococo). Los gérmenes 'atípicos' (*Mycoplasma pneumoniae*, *Chlamydophila pneumoniae*, *Legionella pneumophila*) carecen de pared celular o son intracelulares, por lo que son intrínsecamente resistentes a betalactámicos. En NIH/NAV predominan bacilos gramnegativos (*Pseudomonas aeruginosa*, *Klebsiella*, *E. coli*, *Acinetobacter*) y *Staphylococcus aureus* (incluido SARM).",
+      "clinicalPearls": [
+        "La ausencia de pared celular en Mycoplasma pneumoniae explica la falta de respuesta a amoxicilina o ceftriaxona y la necesidad de macrólidos, doxiciclina o fluoroquinolonas respiratorias.",
+        "La neumonía post-influenza sobreinfectada con cavitación rápida o neumatoceles es clásica de Staphylococcus aureus."
+      ],
+      "tables": [
+        {
+          "headers": ["Patógeno", "Factor de Riesgo / Clave Clínica", "Tratamiento Dirigido"],
+          "rows": [
+            ["Streptococcus pneumoniae", "Causa más frecuente de NAC; inicio agudo, esputo herrumbroso, herpes labial", "Amoxicilina, Ceftriaxona, Levofloxacina"],
+            ["Mycoplasma pneumoniae", "Jóvenes, miringitis bullosa, anemia hemolítica por crioaglutininas", "Azitromicina o Doxiciclina"],
+            ["Legionella pneumophila", "Aires acondicionados/torres de agua, diarrea, hiponatremia, bradicardia relativa", "Levofloxacina o Azitromicina"],
+            ["Klebsiella pneumoniae", "Alcohólicos crónicos, esputo en 'jalea de grosella', abombamiento de cisura", "Ceftriaxona, Cefepime o Carbapenémico"],
+            ["Pseudomonas aeruginosa", "Bronquiectasias, FQ, EPOC grave con corticoides, NIH/NAV", "Piperacilina-tazobactam, Cefepime o Meropenem"],
+            ["Anaerobios orales", "Broncoaspiración, alcoholismo, mala higiene dental, absceso fétido", "Ampicilina-sulbactam, Amoxicilina-clavulanato o Clindamicina"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisiopatologia-clinica",
+      "heading": "2. Fisiopatología y Manifestaciones Clínicas",
+      "contentMarkdown": "La vía de acceso más común es la **microaspiración de secreciones orofaríngeas** colonizadas (también inhalación de aerosoles, diseminación hematógena como en endocarditis tricuspídea por *S. aureus*, o contigüidad). La proliferación alveolar desencadena respuesta inflamatoria con exudado de fibrina y neutrófilos (hepatización roja y gris), produciendo **alteración ventilación/perfusión (shunt intrapulmonar)** e hipoxemia.\n\n**Cuadro clínico típico:** Fiebre, escalofríos, tos productiva purulenta o herrumbrosa, dolor torácico pleurítico y disnea. Al examen físico: taquipnea (signo más sensible en ancianos), matidez a la percusión, aumento de frémito vocal, estertores crepitantes y soplo tubárico. En ancianos puede debutar atípicamente como **delirium**, caídas o descompensación de comorbilidades sin fiebre.",
+      "redFlags": [
+        "La taquipnea (FR >= 30 rpm), hipotensión (PAS < 90 mmHg) y confusión aguda son indicadores tempranos de gravedad y sepsis pulmonar."
+      ]
+    },
+    {
+      "id": "diagnostico-imagen",
+      "heading": "3. Diagnóstico Radiológico y Microbiológico",
+      "contentMarkdown": "El diagnóstico de certeza clínica requiere la demostración de un **infiltrado pulmonar nuevo en la radiografía de tórax** (consolidación lobar, bronconeumonía en parches o patrón intersticial) junto a clínica compatible. En deshidratación severa o neutropenia la placa inicial puede ser falsamente negativa.\n\n**Estudios microbiológicos:**\n- En pacientes **ambulatorios** sanos no se requieren cultivos de rutina.\n- En **hospitalizados** con NAC grave, UCI, falla terapéutica o sospecha de SARM/*Pseudomonas*: solicitar **2 hemocultivos**, tinción de Gram y cultivo de esputo (muestra válida: > 25 PMN y < 10 células epiteliales por campo de bajo aumento) y **antígenos urinarios** para *S. pneumoniae* y *Legionella pneumophila* serogrupo 1.",
+      "clinicalPearls": [
+        "La procalcitonina sérica ayuda a distinguir infección bacteriana de viral y a guiar la suspensión segura de antibióticos, pero nunca debe retrasar el inicio del tratamiento en sepsis."
+      ]
+    },
+    {
+      "id": "estratificacion-gravedad",
+      "heading": "4. Estratificación de Gravedad: CURB-65 y Criterios de UCI",
+      "contentMarkdown": "Para decidir el sitio de manejo (ambulatorio, sala general o UCI) se utiliza la escala **CURB-65** (1 punto cada uno):\n- **C**onfusión mental de reciente inicio.\n- **U**rea > 42 mg/dL (o BUN > 19–20 mg/dL).\n- **R**espiración: FR >= 30 rpm.\n- **B**lood pressure: PAS < 90 mmHg o PAD <= 60 mmHg.\n- **65** años o más.\n\n**Interpretación:** 0–1 punto = manejo ambulatorio (mortalidad < 3%); 2 puntos = hospitalización en sala general; >= 3 puntos = neumonía grave, valorar ingreso a UCI.\n\n**Criterios ATS/IDSA para ingreso directo a UCI:** 1 criterio mayor (**choque séptico con vasopresores** o **insuficiencia respiratoria con ventilación mecánica**) o >= 3 criterios menores (FR >= 30, PaO2/FiO2 <= 250, infiltrados multilobares, confusión, BUN >= 20, leucopenia < 4,000, trombocitopenia < 100,000, hipotermia < 36°C, hipotensión que requiere fluidos agresivos).",
+      "tables": [
+        {
+          "headers": ["Puntaje CURB-65", "Mortalidad Estimada", "Conducta Recomendada"],
+          "rows": [
+            ["0 – 1", "0.6% – 2.7%", "Tratamiento ambulatorio (si red de apoyo y tolerancia oral)"],
+            ["2", "6.8% – 9.2%", "Hospitalización en medicina interna / observación estrecha"],
+            ["3 – 5", "14% – 57%", "Neumonía grave: considerar UCI (especialmente con 4–5 puntos)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tratamiento-nac",
+      "heading": "5. Tratamiento Antibiótico Empírico de la NAC",
+      "contentMarkdown": "El antibiótico debe iniciarse **lo antes posible** (idealmente en las primeras 4 horas en hospitalizados o < 1 hora si hay sepsis/choque séptico):\n\n1. **Ambulatorio SIN comorbilidades ni uso reciente de antibióticos:**\n   - **Amoxicilina 1 g VO c/8 h** (primera elección), o Doxiciclina 100 mg VO c/12 h, o Macrólido (azitromicina 500 mg día 1, luego 250 mg/día) solo si resistencia local a neumococo < 25%.\n2. **Ambulatorio CON comorbilidades (EPOC, DM, insuficiencia cardíaca, renal, hepática, alcoholismo):**\n   - Terapia combinada: **Amoxicilina-clavulanato** (875/125 mg c/12 h) o cefuroxima + **Macrólido o Doxiciclina**; O monoterapia con **fluoroquinolona respiratoria** (levofloxacina 750 mg/día o moxifloxacina 400 mg/día).\n3. **Hospitalizado en Sala General (no UCI):**\n   - **Betalactámico IV** (ceftriaxona 1–2 g/día o ampicilina-sulbactam) + **Macrólido** (azitromicina 500 mg/día) o doxiciclina; O monoterapia con **levofloxacina 750 mg IV/VO c/24 h**.\n4. **Hospitalizado en UCI:**\n   - **Betalactámico IV** (ceftriaxona 2 g/día o ampicilina-sulbactam) + **Macrólido o Fluoroquinolona respiratoria** (nunca monoterapia con quinolona en UCI).\n   - Si hay riesgo de *Pseudomonas*: usar betalactámico antipseudomónico (piperacilina-tazobactam, cefepime, meropenem). Si hay riesgo de SARM: agregar **vancomicina** o **linezolid**.",
+      "clinicalPearls": [
+        "En pacientes con sospecha de neumonía por SARM (especialmente post-influenza o cavitación), el linezolid o la vancomicina cubren SARM; la daptomicina NO sirve en neumonía porque es inactivada por el surfactante pulmonar."
+      ]
+    },
+    {
+      "id": "tratamiento-nih-nav",
+      "heading": "6. Neumonía Intrahospitalaria (NIH) y Asociada a Ventilación (NAV)",
+      "contentMarkdown": "En NIH y NAV se requiere cobertura empírica contra **bacilos gramnegativos (incluida *Pseudomonas*)** y **SARM** según factores de riesgo de multirresistencia (uso previo de antibióticos IV en los últimos 90 días, choque séptico, SDRA, hospitalización >= 5 días, diálisis aguda).\n\n- **Esquema típico de alto riesgo:** Betalactámico antipseudomónico (piperacilina-tazobactam 4.5 g c/6 h, cefepime 2 g c/8 h o meropenem 1 g c/8 h) + Vancomicina (15–20 mg/kg c/8–12 h) o Linezolid 600 mg c/12 h. Desescalar a las 48–72 h según resultados de cultivos.",
+      "redFlags": [
+        "Nunca usar daptomicina para tratar neumonías por SARM debido a su inactivación por el surfactante alveolar."
+      ]
+    },
+    {
+      "id": "complicaciones-derrame",
+      "heading": "7. Complicaciones: Derrame Paraneumónico, Empiema y Absceso",
+      "contentMarkdown": "La falta de mejoría clínica tras 48–72 horas de antibióticos obliga a descartar resistencia antimicrobiana, patógeno no cubierto (TB, hongos), obstrucción bronquial o complicaciones supurativas:\n- **Derrame paraneumónico complicado y Empiema:** Realizar **toracocentesis diagnóstica** en todo derrame > 10 mm en decúbito lateral o ecografía. Criterios de drenaje urgente con **tubo de tórax**: **pus franco**, Gram/cultivo positivo, **pH < 7.20**, **glucosa < 40–60 mg/dL** o LDH > 1,000 UI/L.\n- **Absceso pulmonar:** Cavidad con nivel hidroaéreo (frecuente en segmento posterior de lóbulo superior derecho o apical de lóbulo inferior por aspiración). Tratamiento prolongado con ampicilina-sulbactam o clindamicina.",
+      "tables": [
+        {
+          "headers": ["Tipo de Derrame", "Aspecto", "pH", "Glucosa", "Conducta"],
+          "rows": [
+            ["Paraneumónico simple", "Cetrino claro", ">= 7.20", "> 60 mg/dL", "Solo antibióticos"],
+            ["Paraneumónico complicado", "Turbio", "< 7.20", "< 40–60 mg/dL", "Antibióticos + Drenaje con tubo pleural"],
+            ["Empiema", "Purulento franco / Gram+", "< 7.20", "< 40 mg/dL", "Antibióticos + Tubo pleural +/- fibrinolíticos o decorticación"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prevencion-referencia",
+      "heading": "8. Duración, Prevención (Vacunación) y Criterios de Referencia",
+      "contentMarkdown": "La duración estándar en NAC no complicada es de **5 a 7 días**, siempre que el paciente lleve al menos 48–72 horas afebril y con estabilidad clínica. La resolución radiológica tarda 4 a 12 semanas (no repetir radiografía antes de 6 semanas si evoluciona bien).\n\n**Prevención:** Vacunación antineumocócica (PCV13/PCV15/PCV20 y PPSV23) y vacunación anual contra influenza en >= 65 años y pacientes con enfermedades crónicas.\n**Referencia hospitalaria:** CURB-65 >= 2, hipoxemia (SpO2 < 90–92%), derrame pleural significativo, intolerancia a la vía oral o falta de respuesta tras 72 horas de terapia ambulatoria.",
+      "clinicalPearls": [
+        "La radiografía de tórax tarda mucho más en resolverse que el cuadro clínico; repetirla prematuramente en un paciente que mejora induce cambios innecesarios de antibiótico."
+      ]
+    }
+  ]
+}

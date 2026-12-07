@@ -1,0 +1,132 @@
+{
+  "topicId": "tg-rcp",
+  "areaId": "temas-generales",
+  "title": "RCP (Soporte Vital Básico AHA 2020)",
+  "bibliography": "Soporte Vital Básico, SVB, AHA 2020",
+  "estimatedMinutes": 50,
+  "learningObjectives": [
+    "Describir los seis eslabones de las cadenas de supervivencia intrahospitalaria y extrahospitalaria según las Guías AHA 2020.",
+    "Ejecutar la evaluación inicial rápida (seguridad, respuesta, activación del SEM/DEA y verificación simultánea de respiración y pulso en <= 10 segundos).",
+    "Aplicar los parámetros de RCP de alta calidad en adultos, niños y lactantes (frecuencia, profundidad, expansión torácica y fracción de compresión).",
+    "Operar un Desfibrilador Externo Automático (DEA) de forma segura y sin demorar el reinicio de las compresiones torácicas.",
+    "Manejar situaciones especiales del SVB AHA 2020: OVACE, sobredosis de opioides con naloxona y paro cardíaco en la mujer embarazada."
+  ],
+  "sections": [
+    {
+      "id": "rcp-1-cadenas",
+      "heading": "1. Cadenas de Supervivencia AHA 2020 (Adultos y Pediátricos)",
+      "contentMarkdown": "Las Guías de la American Heart Association (AHA) 2020 incorporan un **sexto eslabón —Recuperación—** tanto en la cadena de supervivencia intrahospitalaria (PCIH) como extrahospitalaria (PCEH), reconociendo la importancia de la rehabilitación física, cognitiva y psicosocial tras el retorno a la circulación espontánea (RCE).\n\n### Cadena de Supervivencia Extrahospitalaria en Adultos (PCEH)\n1. Activación de la respuesta a emergencias.\n2. RCP de alta calidad inmediata.\n3. Desfibrilación rápida.\n4. Soporte vital avanzado (SVA) y traslado.\n5. Cuidados posparo cardíaco.\n6. **Recuperación**.\n\n### Cadena de Supervivencia Intrahospitalaria en Adultos (PCIH)\n1. Reconocimiento y prevención tempranos.\n2. Activación de la respuesta a emergencias.\n3. RCP de alta calidad.\n4. Desfibrilación.\n5. Cuidados posparo cardíaco.\n6. **Recuperación**.\n\nEn **pediatría**, el primer eslabón enfatiza la **prevención** del paro (dado que la mayoría de los paros pediátricos son de origen hipóxico/respiratorio y no arrítmico primario).",
+      "clinicalPearls": [
+        "La actualización AHA 2020 añadió el 6.º eslabón (Recuperación) a todas las cadenas de supervivencia.",
+        "En adultos, la mayoría de los paros extrahospitalarios presenciados se deben a fibrilación ventricular (FV) o taquicardia ventricular sin pulso (TVsp); en niños, predominan las causas respiratorias y el choque."
+      ]
+    },
+    {
+      "id": "rcp-2-evaluacion",
+      "heading": "2. Reconocimiento del Paro y Secuencia Inicial (C-A-B)",
+      "contentMarkdown": "Ante una víctima aparentemente inconsciente, el reanimador debe seguir una secuencia estricta:\n\n1. **Verificar la seguridad de la escena** (para el reanimador y la víctima).\n2. **Comprobar la capacidad de respuesta**: Tocar los hombros y preguntar en voz alta \"¿Se encuentra bien?\".\n3. **Activar el sistema de emergencias médicas (SEM)** y solicitar un **DEA** (si está solo con teléfono móvil, activar altavoz y pedir DEA si está cercano; en lactantes/niños sin testigo, dar 2 minutos de RCP antes de ir por ayuda si no tiene móvil).\n4. **Evaluar respiración y pulso simultáneamente durante máximo 10 segundos**:\n   - En **adultos y niños**: palpar pulso **carotídeo** (o femoral en niños).\n   - En **lactantes (< 1 año)**: palpar pulso **braquial** (cara interna del brazo).\n   - **Boqueo o jadeo agónico (*gasping*) NO es respiración normal**: indica paro cardíaco.\n\n### Tres escenarios tras la evaluación (<= 10 seg)\n- **Respira normalmente y tiene pulso**: Vigilar hasta que llegue ayuda.\n- **No respira normalmente, pero SÍ tiene pulso (paro respiratorio)**: Administrar ventilación de rescate (adultos: 1 cada **6 segundos** [10/min]; niños/lactantes AHA 2020: 1 cada **2–3 segundos** [20–30/min]). Reevaluar pulso cada 2 minutos.\n- **No respira (o solo boquea) y NO tiene pulso (o hay duda)**: Iniciar **RCP inmediatamente** siguiendo la secuencia **C-A-B** (Compresiones, Vía aérea, Buena ventilación).",
+      "redFlags": [
+        "Nunca tarde más de 10 segundos en buscar el pulso; si duda si hay pulso, inicie compresiones torácicas de inmediato.",
+        "Confundir las respiraciones agónicas (boqueo) con respiración normal retrasa fatalmente el inicio de la RCP."
+      ]
+    },
+    {
+      "id": "rcp-3-alta-calidad",
+      "heading": "3. Parámetros de RCP de Alta Calidad (Adultos, Niños y Lactantes)",
+      "contentMarkdown": "La calidad de las compresiones torácicas determina la presión de perfusión coronaria y cerebral y es el principal determinante de supervivencia.\n\n### Adultos y adolescentes\n- **Ubicación**: Mitad inferior del esternón, talón de una mano y la otra encima con dedos entrelazados.\n- **Frecuencia**: **100 a 120 compresiones por minuto**.\n- **Profundidad**: **Al menos 5 cm (2 pulgadas)**, sin exceder **6 cm (2.4 pulgadas)**.\n- **Expansión torácica**: Permitir reexpansión completa tras cada compresión (no apoyarse sobre el tórax).\n- **Minimizar interrupciones**: Pausas < 10 segundos; **Fracción de compresión torácica (FCT) >= 60%** (ideal >= 80%).\n- **Relación compresión-ventilación**: **30:2** (con 1 o 2 reanimadores sin vía aérea avanzada).\n- **Con vía aérea avanzada**: Compresiones continuas (100–120/min) + **1 ventilación cada 6 segundos** (10/min), evitando hiperventilación.\n\n### Niños (1 año hasta pubertad) y Lactantes (< 1 año)\n- **Profundidad**: Al menos **1/3 del diámetro anteroposterior** del tórax (~**5 cm** en niños; ~**4 cm** en lactantes).\n- **Técnica en lactantes**: 1 reanimador: técnica de **2 dedos** o **2 pulgares rodeando el tórax** (AHA 2020 avala también los 2 pulgares si logra buena profundidad); 2 reanimadores: técnica de **2 pulgares rodeando el tórax**.\n- **Relación compresión-ventilación**: **30:2** con 1 reanimador; **15:2** con 2 reanimadores.\n- **Con vía aérea avanzada o ventilación de rescate (AHA 2020)**: **1 ventilación cada 2–3 segundos (20–30 ventilaciones/min)** — actualización clave de AHA 2020 (antes era 1 cada 3–5 s).",
+      "clinicalPearls": [
+        "Cambiar al reanimador que realiza compresiones cada 2 minutos (o cada 5 ciclos de 30:2) en < 5 segundos previene la fatiga y mantiene la profundidad adecuada.",
+        "La hiperventilación aumenta la presión intratorácica, reduce el retorno venoso y empeora el gasto cardíaco durante la RCP."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Parámetro",
+            "Adulto",
+            "Niño (1 año–pubertad)",
+            "Lactante (< 1 año)"
+          ],
+          "rows": [
+            [
+              "Pulso a evaluar",
+              "Carotídeo",
+              "Carotídeo o femoral",
+              "Braquial"
+            ],
+            [
+              "Frecuencia compresiones",
+              "100–120/min",
+              "100–120/min",
+              "100–120/min"
+            ],
+            [
+              "Profundidad",
+              "5 a 6 cm",
+              "1/3 AP (~5 cm)",
+              "1/3 AP (~4 cm)"
+            ],
+            [
+              "Relación C:V (1 reanimador)",
+              "30:2",
+              "30:2",
+              "30:2"
+            ],
+            [
+              "Relación C:V (2 reanimadores)",
+              "30:2",
+              "15:2",
+              "15:2"
+            ],
+            [
+              "Ventilación con vía aérea avanzada",
+              "1 cada 6 s (10/min)",
+              "1 cada 2–3 s (20–30/min)",
+              "1 cada 2–3 s (20–30/min)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rcp-4-via-aerea",
+      "heading": "4. Manejo Básico de la Vía Aérea y Ventilación",
+      "contentMarkdown": "Para abrir la vía aérea existen dos maniobras básicas:\n- **Inclinación de la cabeza y elevación del mentón (frente-mentón)**: De elección en pacientes **sin sospecha de trauma cervical**.\n- **Tracción mandibular**: De elección cuando existe **sospecha de traumatismo cervical** (desplaza la mandíbula hacia adelante sin extender el cuello).\n\n### Ventilación efectiva\nCada ventilación de rescate debe durar **1 segundo** y administrar el volumen suficiente para producir una **elevación visible del tórax** (~500–600 mL en adultos). En dispositivos bolsa-mascarilla (BVM), utilizar la técnica de sujeción **C-E** (con dos operadores si es posible para asegurar sellado hermético).",
+      "redFlags": [
+        "Ventilar con fuerza excesiva o demasiado rápido provoca distensión gástrica, regurgitación y broncoaspiración."
+      ]
+    },
+    {
+      "id": "rcp-5-dea",
+      "heading": "5. Desfibrilación Externa Automática (DEA)",
+      "contentMarkdown": "La desfibrilación temprana es crucial ante ritmos desfibrilables (**Fibrilación Ventricular** y **Taquicardia Ventricular sin pulso**). Por cada minuto sin desfibrilación en FV, la supervivencia cae 7–10%.\n\n### Pasos universales del DEA\n1. **Encender** el DEA y seguir las indicaciones visuales/auditivas.\n2. **Colocar los parches** sobre el tórax desnudo y seco:\n   - Adultos/niños >= 8 años: **anterolateral** (parche derecho debajo de la clavícula derecha; parche izquierdo en la línea axilar media izquierda debajo de la axila).\n   - Niños < 8 años / lactantes: usar parches pediátricos o atenuador de dosis si están disponibles (si no, usar parches de adulto). Si los parches corren riesgo de tocarse, colocar en posición **anteroposterior** (uno en centro del pecho, otro en la espalda interescapular).\n3. **Analizar el ritmo**: Indicar en voz alta *\"¡Nadie toque al paciente!\"* mientras el DEA analiza.\n4. **Administrar la descarga** (si el DEA lo indica): Verificar visualmente que nadie toque al paciente ni fuentes de oxígeno abiertas y pulsar el botón de descarga.\n5. **Reanudar RCP inmediatamente** comenzando con compresiones torácicas durante **2 minutos** antes de permitir que el DEA vuelva a analizar. Si no indica descarga, reanudar RCP de inmediato.",
+      "clinicalPearls": [
+        "Si el tórax está mojado, secarlo antes de pegar los parches. Si hay vello abundante que impida la adhesión, rasurar rápidamente o usar un segundo juego de parches para depilar.",
+        "Si el paciente tiene marcapasos o desfibrilador implantado visible bajo la piel, colocar el parche al menos a 2.5 cm (1 pulgada) de distancia, nunca directamente encima."
+      ]
+    },
+    {
+      "id": "rcp-6-especiales",
+      "heading": "6. Situaciones Especiales AHA 2020: Opioides y Embarazo",
+      "contentMarkdown": "### Sobredosis de opioides (AHA 2020)\nAnte una víctima inconsciente con sospecha de sobredosis de opioides (pupilas mióticas, bradipnea, contexto):\n- Si **no respira pero tiene pulso**: administrar **naloxona** (intranasal o IM) junto con **ventilaciones de rescate**, activando el SEM.\n- Si **no tiene pulso (paro cardíaco)**: la prioridad absoluta es **RCP de alta calidad**; la naloxona puede administrarse si no retrasa las compresiones ni la desfibrilación.\n\n### Paro cardíaco en la mujer embarazada (AHA 2020)\n- Si el fondo uterino se encuentra a nivel o por encima del ombligo (>= 20 semanas), la compresión aortocava impide el retorno venoso. Se debe realizar **desplazamiento uterino lateral izquierdo manual** continuo durante toda la RCP.\n- La posición de los electrodos del DEA y la profundidad/frecuencia de las compresiones son idénticas a las del adulto no gestante.\n- En el ámbito hospitalario, activar el equipo de obstetricia y neonatología desde el minuto 0 para eventual **cesárea perimortem** (histerotomía de resucitación) si no hay RCE en **4–5 minutos**.",
+      "redFlags": [
+        "En embarazadas con útero grávido, no realizar RCP en decúbito supino estricto sin desplazamiento uterino izquierdo manual."
+      ]
+    },
+    {
+      "id": "rcp-7-ovace",
+      "heading": "7. Obstrucción de la Vía Aérea por Cuerpo Extraño (OVACE)",
+      "contentMarkdown": "Se distingue obstrucción **leve** (tos efectiva, puede hablar/respirar -> animar a toser, no golpear la espalda) de obstrucción **grave** (signo universal de asfixia —manos al cuello—, incapacidad para toser, hablar o respirar, estridor o cianosis).\n\n### Manejo de OVACE grave\n- **Adultos y niños >= 1 año conscientes**: Realizar **compresiones abdominales rápidas (maniobra de Heimlich)** hacia adentro y arriba por encima del ombligo y debajo del apéndice xifoides, hasta expulsar el objeto o que pierda el conocimiento. (En embarazadas avanzadas u obesos: usar **compresiones torácicas** en mitad del esternón).\n- **Lactantes (< 1 año) conscientes**: Alternar ciclos de **5 golpes interescapulares** (boca abajo sobre el antebrazo, cabeza más baja que el tronco) y **5 compresiones torácicas** (boca arriba, con 2 dedos en mitad inferior del esternón). **Nunca** realizar compresiones abdominales en lactantes por riesgo de rotura hepática.\n- **Víctima que pierde el conocimiento**: Bajarla suavemente al suelo, activar el SEM, iniciar **RCP** (30:2) sin buscar pulso primero; cada vez que abra la vía aérea para ventilar, **inspeccionar la boca** y retirar el cuerpo extraño solo si es visible (nunca hacer barrido digital a ciegas).",
+      "clinicalPearls": [
+        "El barrido digital a ciegas está contraindicado porque puede empujar el cuerpo extraño más profundamente en la laringe."
+      ]
+    },
+    {
+      "id": "rcp-8-perlas",
+      "heading": "8. Perlas de Examen ENAI — RCP SVB AHA 2020",
+      "contentMarkdown": "### Puntos clave evaluados frecuentemente en ENAI\n- Verificación simultánea de respiración y pulso: **máximo 10 segundos**.\n- Frecuencia de compresiones en todas las edades: **100–120/min**.\n- Profundidad adulto: **5–6 cm**; niño: **~5 cm (1/3 AP)**; lactante: **~4 cm (1/3 AP)**.\n- Relación C:V sin vía aérea avanzada: **30:2** en adultos (1 o 2 reanimadores) y **15:2** en niños/lactantes con 2 reanimadores.\n- **Actualización AHA 2020 pediátrica**: ventilación con vía aérea avanzada o ventilación de rescate cada **2–3 segundos (20–30/min)**; en adultos sigue siendo cada **6 segundos (10/min)**.\n- Tras la descarga del DEA: **reanudar compresiones inmediatamente** por 2 minutos antes de reevaluar ritmo.",
+      "clinicalPearls": [
+        "Si el paciente está en una superficie blanda, colocar tabla rígida o trasladar al suelo si no retrasa las compresiones, y comprimir con los brazos rectos."
+      ]
+    }
+  ]
+}

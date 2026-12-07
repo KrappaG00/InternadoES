@@ -1,0 +1,78 @@
+{
+  "topicId": "ped-crisis",
+  "areaId": "pediatria",
+  "title": "Crisis Epilépticas y Estado Epiléptico en la Infancia",
+  "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Cap. 611",
+  "estimatedMinutes": 60,
+  "learningObjectives": [
+    "Clasificar las crisis epilépticas pediátricas según ILAE (focales, generalizadas, inicio desconocido) y distinguir crisis provocadas de epilepsia.",
+    "Diferenciar crisis febriles simples y complejas y aplicar los criterios de punción lumbar en niños febriles con convulsiones.",
+    "Reconocer los principales síndromes epilépticos pediátricos (espasmos infantiles/West, ausencias, Lennox-Gastaut, epilepsia rolándica) y su fármaco de elección.",
+    "Ejecutar el protocolo cronológico del Estado Epiléptico Convulsivo (0-5, 5-20, 20-40, >40 min) con dosis exactas por kg."
+  ],
+  "sections": [
+    {
+      "id": "ped-crisis-clasificacion",
+      "heading": "1. Definiciones y Clasificación ILAE (Cap. 611)",
+      "contentMarkdown": "Una **crisis epiléptica** es la aparición transitoria de signos o síntomas debidos a una actividad neuronal cortical anormal excesiva o sincrónica. La **epilepsia** se diagnostica ante: (1) >= 2 crisis no provocadas con >24 h de diferencia; (2) 1 crisis no provocada con riesgo de recurrencia >=60% en 10 años; o (3) diagnóstico de un síndrome epiléptico.\n\nSegún la **ILAE**, se dividen por su inicio en:\n- **Inicio Focal**: Originadas en redes limitadas a un hemisferio (con o sin alteración de la conciencia; motoras o no motoras; pueden evolucionar a tónico-clónicas bilaterales).\n- **Inicio Generalizado**: Afectan rápidamente redes distribuidas en ambos hemisferios (tónico-clónicas, ausencias, mioclónicas, tónicas, atónicas).\n- **Inicio Desconocido**: Incluye espasmos epilépticos cuando no se determina el origen."
+    },
+    {
+      "id": "ped-crisis-febriles",
+      "heading": "2. Crisis Febriles: Simples vs Complejas",
+      "contentMarkdown": "Ocurren en el 2-5% de los niños entre **6 meses y 5 años** (pico 12-18 meses), asociadas a fiebre (>38 °C) **sin infección del SNC**, desequilibrio metabólico ni antecedente de crisis afebriles.\n\n### Criterios de Punción Lumbar (PL) en Crisis Febriles\n- **Obligatoria**: Signos meníngeos (rigidez de nuca, Kernig, Brudzinski) o sospecha clínica de meningitis/encefalitis a cualquier edad.\n- **Fuertemente recomendada**: Lactantes **6-12 meses** sin vacunación completa contra Hib y *S. pneumoniae* (o estado vacunal desconocido), y niños que ya reciben antibióticos (pueden enmascarar meningitis).\n- **NO indicada** de rutina en crisis febril simple con recuperación neurológica completa y vacunación al día.\n\nNo requieren tratamiento antiepiléptico profiláctico continuo (los antipiréticos alivian el confort pero no previenen la recurrencia de crisis febriles).",
+      "tables": [
+        {
+          "headers": [
+            "Característica",
+            "Crisis Febril Simple (70-80%)",
+            "Crisis Febril Compleja (20-30%)"
+          ],
+          "rows": [
+            [
+              "Semiología",
+              "Generalizada (tónico-clónica)",
+              "Focal (o lateralizada)"
+            ],
+            [
+              "Duración",
+              "< 15 minutos",
+              ">= 15 minutos"
+            ],
+            [
+              "Recurrencia en 24 h",
+              "Única (no se repite en 24 h)",
+              "Múltiple (>= 2 episodios en 24 h)"
+            ],
+            [
+              "Recuperación posictal",
+              "Completa, sin déficit focal",
+              "Puede haber paresia de Todd transitoria"
+            ],
+            [
+              "Riesgo de epilepsia futura",
+              "1-2% (similar a población general)",
+              "4-10% (según número de criterios complejos)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ped-crisis-sindromes",
+      "heading": "3. Síndromes Epilépticos Pediátricos Clave",
+      "contentMarkdown": "- **Síndrome de West (Espasmos Infantiles)**: Inicio 3-12 meses. Tríada clásica: **espasmos epilépticos en salvas** (flexión/extensión súbita al despertar), **detención o regresión psicomotora** y **hipsarritmia** en el EEG. Tratamiento de elección: **ACTH (hormona adrenocorticotropa) o prednisolona a dosis altas**; **Vigabatrina** es de primera línea en esclerosis tuberosa.\n- **Epilepsia de Ausencias de la Infancia**: Inicio 4-10 años. Episodios breves (5-15 s) de desconexión súbita sin caída ni posictal, provocados por **hiperventilación**. EEG: descargas generalizadas de **punta-onda a 3 Hz**. Primera línea: **Etosuximida** (o ácido valproico si hay crisis tónico-clónicas asociadas).\n- **Epilepsia Rolándica Benigna (con puntas centrotemporales)**: Inicio 3-13 años. Crisis focales nocturnas hemifaciales/orofaríngeas con sialorrea e imposibilidad para hablar sin pérdida de conciencia. Excelente pronóstico, remite en la adolescencia.\n- **Síndrome de Lennox-Gastaut**: Encefalopatía epiléptica grave (1-8 años) con múltiples tipos de crisis (tónicas nocturnas, atónicas con caídas), discapacidad intelectual y punta-onda lenta (<2.5 Hz) en EEG.",
+      "clinicalPearls": [
+        "Carbamazepina, oxcarbazepina y fenitoína pueden EMPEORAR las crisis de ausencia y las crisis mioclónicas.",
+        "El ácido valproico debe evitarse en mujeres adolescentes en edad fértil (teratogenicidad) y en menores de 2 años con sospecha de enfermedad mitocondrial/POLG (hepatotoxicidad fulminante)."
+      ]
+    },
+    {
+      "id": "ped-crisis-estado",
+      "heading": "4. Algoritmo de Manejo del Estado Epiléptico Convulsivo",
+      "contentMarkdown": "El **estado epiléptico (EE)** se define operativamente como una crisis convulsiva continua **>= 5 minutos** (t1, momento de iniciar tratamiento urgente) o crisis repetidas sin recuperación de conciencia entre ellas. Pasados **30 minutos** (t2) existe alto riesgo de daño neuronal irreversible.\n\n1. **Minutos 0-5 (Estabilización)**: Vía aérea, O2, monitorización, acceso IV/IO y **glucemia capilar inmediata** (si hipoglucemia <60 mg/dL, administrar dextrosa al 10% 2-5 mL/kg IV).\n2. **Minutos 5-20 (Primera Línea — Benzodiacepinas)**:\n   - Con acceso IV: **Lorazepam 0.1 mg/kg IV** (máx 4 mg) o **Diazepam 0.2-0.3 mg/kg IV** (máx 10 mg) o **Midazolam 0.1-0.2 mg/kg IV**.\n   - Sin acceso IV: **Midazolam IM (0.2 mg/kg, máx 10 mg)**, intranasal/bucal (0.2-0.5 mg/kg), o **Diazepam rectal (0.5 mg/kg en 2-5 a; 0.3 mg/kg 6-11 a; 0.2 mg/kg >=12 a)**.\n   - Si persiste a los 5 min, repetir una segunda dosis de benzodiacepina.\n3. **Minutos 20-40 (Segunda Línea — Antiepiléptico de acción prolongada)**:\n   - **Levetiracetam 60 mg/kg IV** (máx 4,500 mg) en 10-15 min, O\n   - **Fosfenitoína 20 mg PE/kg IV** (o **Fenitoína 20 mg/kg IV** lento <= 1 mg/kg/min, máx 50 mg/min en SSN, monitorizando ECG por arritmias/hipotensión), O\n   - **Ácido valproico 40 mg/kg IV** (máx 3,000 mg).\n   - **En neonatos (<28 días)**: **Fenobarbital 20 mg/kg IV** es el fármaco de primera línea.\n4. **> 40 Minutos (EE Refractario — UCIP)**: Intubación e infusión continua de **Midazolam**, **Propofol** (evitar infusión prolongada en niños por síndrome de infusión), **Ketamina** o **Pentobarbital** bajo monitoreo EEG continuo.",
+      "redFlags": [
+        "La fenitoína NUNCA debe diluirse en soluciones glucosadas porque precipita; debe administrarse en SSN 0.9% y con infusión lenta por riesgo de bloqueo AV, bradicardia e hipotensión."
+      ]
+    }
+  ]
+}

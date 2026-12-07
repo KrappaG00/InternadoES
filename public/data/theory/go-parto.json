@@ -1,0 +1,59 @@
+{
+  "topicId": "go-parto",
+  "areaId": "ginecologia-obstetricia",
+  "title": "Trabajo de Parto Normal y Atención del Parto",
+  "bibliography": "Obstetricia de Williams. 26a. Ed. McGrawHill, 2022 Cap. 22",
+  "estimatedMinutes": 65,
+  "learningObjectives": [
+    "Describir la estática fetal (situación, presentación, actitud, posición y variedad de posición) y las maniobras de Leopold.",
+    "Enumerar en orden exacto los siete movimientos cardinales del mecanismo del parto en presentación cefálica de vértice.",
+    "Diferenciar las tres etapas clínicas del trabajo de parto normal, la fase latente vs activa (>=6 cm) y los signos de desprendimiento placentario.",
+    "Interpretar el monitoreo fetal electrónico intraparto (Categorías I, II y III) y ejecutar el manejo activo del tercer período."
+  ],
+  "sections": [
+    {
+      "id": "go-parto-estatica",
+      "heading": "1. Estática Fetal y Pelvis Obstétrica (Williams 26ª Ed. Cap. 22)",
+      "contentMarkdown": "La relación espacial del feto con el canal del parto se evalúa mediante las **4 Maniobras de Leopold** y el tacto vaginal:\n- **Situación**: Relación entre el eje longitudinal del feto y el de la madre (**longitudinal** >99% en término, transversa u oblicua).\n- **Presentación**: Parte fetal más avanzada sobre el estrecho superior (**cefálica** 96%, pélvica 3-4%). En la cefálica de **vértice** (occipucio), el diámetro que se presenta es el **suboccipitobregmático (9.5 cm)**.\n- **Actitud o postura**: Flexión completa (mentón sobre el tórax; la deflexión da presentaciones de sincipucio, frente o cara).\n- **Posición**: Relación del punto de reparo fetal (occipucio en vértice, sacro en pélvica, mentón en cara) con el lado **izquierdo o derecho** de la pelvis materna. La variedad más frecuente es **occípito-ilíaca izquierda anterior (OIIA / LOA)**."
+    },
+    {
+      "id": "go-parto-cardinales",
+      "heading": "2. Los 7 Movimientos Cardinales del Trabajo de Parto",
+      "contentMarkdown": "En la presentación cefálica de vértice, el feto realiza siete movimientos secuenciales y superpuestos para atravesar el canal pélvico:\n1. **Encajamiento**: El diámetro biparietal (DBP) desciende por debajo del plano del estrecho superior de la pelvis (estación 0 de De Lee / espinas ciáticas).\n2. **Descenso**: Progresión hacia abajo impulsada por presión del líquido amniótico, contracciones uterinas, pujo materno y extensión fetal.\n3. **Flexión**: Al encontrar resistencia del piso pélvico, el mentón se acerca al tórax sustituyendo el diámetro occipitofrontal por el **suboccipitobregmático (9.5 cm)**.\n4. **Rotación Interna**: Giro de la cabeza para alinear la sutura sagital con el diámetro anteroposterior del estrecho inferior (occipucio hacia el pubis en >95%, o hacia el sacro).\n5. **Extensión**: El occipucio hace bisagra bajo la sínfisis del pubis y nacen sucesivamente bregma, frente, nariz, boca y mentón.\n6. **Rotación Externa (Restitución)**: La cabeza gira 45° hacia su posición original mientras los hombros (diámetro biacromial) rotan al diámetro anteroposterior.\n7. **Expulsión**: Nace primero el **hombro anterior** bajo la sínfisis del pubis, seguido del **hombro posterior** y el resto del cuerpo."
+    },
+    {
+      "id": "go-parto-etapas",
+      "heading": "3. Etapas Clínicas del Trabajo de Parto y Alumbramiento",
+      "contentMarkdown": "El diagnóstico de trabajo de parto verdadero requiere **contracciones uterinas regulares y dolorosas** acompañadas de **borramiento y dilatación cervical progresiva**.\n\n- **Primera Etapa (Dilatación y Borramiento)**:\n  - **Fase Latente**: Desde el inicio de contracciones regulares hasta los **6 cm de dilatación** (consenso ACOG/Williams 26ª Ed.; antes 4 cm). Progresa lentamente.\n  - **Fase Activa**: Desde los **6 cm hasta la dilatación completa (10 cm)**. Velocidad mínima normal >= 0.5-1 cm/h en nulíparas y >= 1-1.5 cm/h en multíparas.\n- **Segunda Etapa (Expulsivo)**: Desde los **10 cm de dilatación hasta el nacimiento del feto**. Duración media: ~50 min en nulíparas (límite sin epidural ~2-3 h; con epidural +1 h) y ~20 min en multíparas (límite ~1-2 h).\n- **Tercera Etapa (Alumbramiento)**: Desde el nacimiento del feto hasta la expulsión de la placenta y membranas (habitualmente < 30 minutos).\n  - **Signos de desprendimiento placentario**: Ascenso del fondo uterino y cambio a forma globosa, borbotón súbito de sangre, alargamiento del cordón umbilical (signo de Ahlfeld). Mecanismos: **Schultze** (80%, cara fetal brillante primero, hematoma retroplacentario) y **Duncan** (20%, cara materna primero, sangrado continuo).\n  - **Manejo Activo del Tercer Período (MATEP)**: **Oxitocina 10 UI IM** (al salir el hombro anterior o inmediatamente tras el nacimiento), tracción controlada del cordón con contratracción suprapúbica (maniobra de Brandt-Andrews) y evaluación del tono uterino.",
+      "tables": [
+        {
+          "headers": [
+            "Categoría FCF (ACOG / Williams)",
+            "Características",
+            "Significado e Interpretación"
+          ],
+          "rows": [
+            [
+              "Categoría I (Normal)",
+              "Basal 110-160 lpm, variabilidad moderada (6-25 lpm), ausencia de desaceleraciones tardías o variables",
+              "Predictivo de equilibrio ácido-base fetal normal; vigilancia de rutina"
+            ],
+            [
+              "Categoría II (Indeterminada)",
+              "Bradicardia sin ausencia de variabilidad, taquicardia (>160), variabilidad mínima/ausente sin desaceleraciones recurrentes, desaceleraciones variables/tardías aisladas",
+              "Requiere evaluación, reanimación intrauterina (decúbito lateral, O2, hidratación, suspender oxitocina) y vigilancia estrecha"
+            ],
+            [
+              "Categoría III (Anormal)",
+              "Variabilidad ausente + desaceleraciones tardías recurrentes, variables recurrentes o bradicardia; o patrón sinusoidal",
+              "Predictivo de acidemia fetal; reanimación intrauterina inmediata y nacimiento urgente"
+            ]
+          ]
+        }
+      ],
+      "clinicalPearls": [
+        "Las desaceleraciones tempranas (en espejo con la contracción) se deben a compresión cefálica fetal (reflejo vagal) y son benignas; las tardías se deben a insuficiencia uteroplacentaria y las variables a compresión del cordón umbilical."
+      ]
+    }
+  ]
+}

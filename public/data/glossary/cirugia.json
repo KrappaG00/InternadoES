@@ -1,0 +1,202 @@
+[
+  {
+    "id": "glos-cir-signo-blumberg",
+    "term": "Signo de Blumberg (Dolor de Rebote)",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-abdomen"],
+    "category": "Signo Semiológico",
+    "meaning": "Dolor agudo e intenso desencadenado al retirar bruscamente la mano que comprime la pared abdominal, mayor que el dolor durante la compresión lenta.",
+    "pathophysiology": "La descompresión rápida estira súbitamente el peritoneo parietal inflamado (fibras somáticas A-delta), provocando un estímulo nociceptivo agudo localizado o difuso.",
+    "appearance": "El paciente hace una mueca de dolor, contrae involuntariamente la musculatura abdominal o retira la mano del examinador al soltar la presión en la fosa ilíaca derecha o en el abdomen."
+  },
+  {
+    "id": "glos-cir-signo-rovsing",
+    "term": "Signo de Rovsing",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-abdomen"],
+    "category": "Signo Semiológico",
+    "meaning": "Aparición de dolor en la fosa ilíaca derecha (FID) al realizar palpación profunda en la fosa ilíaca izquierda (FII).",
+    "pathophysiology": "La compresión del colon descendente y sigmoide desplaza retrógradamente el gas intraluminal hacia el ciego y el apéndice inflamado, distendiendo sus paredes e irritando el peritoneo derecho.",
+    "appearance": "Al presionar el cuadrante inferior izquierdo, el paciente señala dolor agudo en el cuadrante inferior derecho, altamente sugestivo de apendicitis aguda."
+  },
+  {
+    "id": "glos-cir-signo-murphy",
+    "term": "Signo de Murphy",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-abdomen"],
+    "category": "Signo Semiológico",
+    "meaning": "Interrupción súbita y dolorosa de la inspiración profunda mientras el examinador palpa debajo del reborde costal derecho (punto cístico).",
+    "pathophysiology": "Durante la inspiración, el descenso del diafragma empuja el hígado y la vesícula biliar inflamada contra los dedos del examinador, generando irritación peritoneal parietal localizada.",
+    "appearance": "El paciente corta bruscamente la respiración con gesto de dolor al momento en que la vesícula desciende y contacta la mano en el hipocondrio derecho; es típico de colecistitis aguda."
+  },
+  {
+    "id": "glos-cir-signo-jobert",
+    "term": "Signo de Jobert",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-abdomen"],
+    "category": "Signo Semiológico",
+    "meaning": "Desaparición de la matidez hepática fisiológica a la percusión sobre el hipocondrio derecho, reemplazada por timpanismo.",
+    "pathophysiology": "El aire libre intraperitoneal (neumoperitoneo) secundario a la perforación de una víscera hueca asciende por gravedad y se interpone entre la cara anterior del hígado y la pared abdominal.",
+    "appearance": "Al percutir el área hepática en un paciente con abdomen en tabla, se escucha un sonido timpánico en lugar de mate, confirmándose neumoperitoneo subdiafragmático en la radiografía."
+  },
+  {
+    "id": "glos-cir-triada-charcot",
+    "term": "Tríada de Charcot y Péntada de Reynolds",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-abdomen"],
+    "category": "Síndrome Clínico",
+    "meaning": "Conjunto de signos clínicos que definen la colangitis aguda (Charcot) y su forma supurativa grave con sepsis (Reynolds).",
+    "pathophysiology": "La obstrucción biliar (usualmente por coledocolitiasis) genera estasis e infección bacteriana ascendente con paso de bacterias y endotoxinas a la circulación sistémica (colangiovenosa).",
+    "appearance": "La tríada de Charcot incluye fiebre con escalofríos, ictericia y dolor en hipocondrio derecho; al agregarse hipotensión y alteración del estado mental conforma la péntada de Reynolds."
+  },
+  {
+    "id": "glos-cir-triada-beck",
+    "term": "Tríada de Beck",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-trauma"],
+    "category": "Síndrome Clínico",
+    "meaning": "Tríada semiológica clásica del taponamiento cardíaco agudo.",
+    "pathophysiology": "La acumulación rápida de sangre en el saco pericárdico rígido comprime las cavidades cardíacas derechas, impidiendo el llenado diastólico (bajo gasto e hipotensión), elevando la presión venosa central y amortiguando la transmisión acústica.",
+    "appearance": "Se presenta como hipotensión arterial, ingurgitación venosa yugular y ruidos cardíacos velados o apagados a la auscultación, frecuentemente tras herida penetrante precordial."
+  },
+  {
+    "id": "glos-cir-triada-letal",
+    "term": "Tríada Letal del Trauma",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-trauma"],
+    "category": "Fisiopatología del Trauma",
+    "meaning": "Círculo vicioso fisiopatológico potencialmente fatal en el paciente traumatizado grave compuesto por hipotermia, acidosis metabólica y coagulopatía.",
+    "pathophysiology": "La hipoperfusión tisular genera acidosis láctica, la pérdida sanguínea y soluciones frías causan hipotermia (< 35°C), y ambas inhiben las enzimas de la cascada de coagulación y la función plaquetaria, perpetuando la hemorragia.",
+    "appearance": "Paciente politraumatizado exanguinado con temperatura < 35°C, lactato elevado/pH < 7.2 y sangrado en napa incoercible; indica cirugía abreviada de control de daños."
+  },
+  {
+    "id": "glos-cir-choque-neurogenico",
+    "term": "Choque Neurogénico",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-trauma"],
+    "category": "Choque Distributivo",
+    "meaning": "Choque distributivo causado por lesión aguda de la médula espinal cervical o torácica alta (>= T6) con pérdida súbita del tono simpático vasomotor.",
+    "pathophysiology": "La interrupción de las vías simpáticas descendentes produce vasodilatación arteriolar y venosa masiva con predominio vagal sin oposición sobre el nodo sinusal.",
+    "appearance": "A diferencia del choque hemorrágico, cursa con hipotensión acompañada de bradicardia paradójica y piel caliente y seca en las extremidades por debajo del nivel medular lesionado."
+  },
+  {
+    "id": "glos-cir-efast",
+    "term": "Protocolo eFAST (Extended FAST)",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-trauma"],
+    "category": "Procedimiento Diagnóstico",
+    "meaning": "Evaluación ecográfica enfocada y extendida al pie de la cama del paciente traumatizado para detectar líquido libre (sangre) o aire en cavidades.",
+    "pathophysiology": "Utiliza ventanas acústicas estandarizadas para identificar hemopericardio, hemoperitoneo (espacios de Morison, esplenorrenal y Douglas) y neumotórax/hemotórax en menos de 3 minutos.",
+    "appearance": "En pantalla ecográfica el líquido libre aparece como una colección anecoica (negra) en zonas declives, y el neumotórax se identifica por ausencia de deslizamiento pleural ('signo del código de barras')."
+  },
+  {
+    "id": "glos-cir-asepsia-antisepsia",
+    "term": "Asepsia vs. Antisepsia",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-asepsia"],
+    "category": "Bioseguridad MINSAL",
+    "meaning": "Asepsia es la ausencia de microorganismos patógenos y las técnicas para mantener un medio estéril; antisepsia es la destrucción o inhibición de microorganismos sobre tejidos vivos.",
+    "pathophysiology": "La antisepsia reduce la flora transitoria y residente de la piel mediante agentes químicos seguros para el tejido (clorhexidina, yodopovidona), evitando su inoculación en tejidos profundos durante la incisión.",
+    "appearance": "En la práctica quirúrgica, la asepsia se ve en el uso de campos, batas, guantes e instrumental estéril; la antisepsia se ve en la preparación centrífuga de la piel del paciente con clorhexidina alcohólica."
+  },
+  {
+    "id": "glos-cir-clasificacion-spaulding",
+    "term": "Clasificación de Spaulding",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-asepsia"],
+    "category": "Bioseguridad MINSAL",
+    "meaning": "Sistema que divide los dispositivos médicos en críticos, semicríticos y no críticos según el riesgo de transmitir infecciones, determinando el nivel de reprocesamiento requerido.",
+    "pathophysiology": "Los tejidos estériles y el torrente sanguíneo carecen de barreras epiteliales protectoras frente a esporas y virus, exigiendo esterilización completa; las mucosas intactas toleran desinfección de alto nivel.",
+    "appearance": "Instrumental quirúrgico (crítico -> autoclave/esterilización), endoscopios y laringoscopios (semicrítico -> desinfección de alto nivel), estetoscopios y tensiómetros (no crítico -> desinfección de bajo/intermedio nivel)."
+  },
+  {
+    "id": "glos-cir-desinfeccion-alto-nivel",
+    "term": "Desinfección de Alto Nivel (DAN)",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-asepsia"],
+    "category": "Bioseguridad MINSAL",
+    "meaning": "Proceso químico o físico que elimina todos los microorganismos vegetativos, micobacterias, hongos y virus, excepto un número elevado de esporas bacterianas.",
+    "pathophysiology": "Agentes alquilantes o oxidantes (glutaraldehído al 2%, ortoftaldehído, ácido peracético) desnaturalizan proteínas y ácidos nucleicos microbianos sin dañar equipos termosensibles.",
+    "appearance": "Se aplica mediante inmersión controlada de endoscopios flexibles u hojas de laringoscopio previamente lavados y secados, con enjuague final en agua estéril."
+  },
+  {
+    "id": "glos-cir-sindrome-compartimental",
+    "term": "Síndrome Compartimental Agudo",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-fracturas"],
+    "category": "Emergencia Ortopédica",
+    "meaning": "Elevación crítica de la presión dentro de un compartimento osteofascial inextensible que compromete la perfusión microvascular y provoca necrosis muscular y nerviosa.",
+    "pathophysiology": "El edema o sangrado post-fractura (especialmente tibia o antebrazo) eleva la presión intracompartimental (>= 30 mmHg o delta P <= 30 mmHg), colapsando las vénulas y arteriolas antes que las arterias principales.",
+    "appearance": "Se presenta con dolor desproporcionado que no cede con opioides y empeora con el estiramiento pasivo de los dedos, compartimento tenso y parestesias; los pulsos suelen estar presentes al inicio."
+  },
+  {
+    "id": "glos-cir-gustilo-anderson",
+    "term": "Clasificación de Gustilo-Anderson",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-fracturas"],
+    "category": "Clasificación Ortopédica",
+    "meaning": "Sistema de gradación de las fracturas expuestas (Grados I, II, IIIA, IIIB y IIIC) basado en el tamaño de la herida, energía del trauma, contaminación y lesión vascular.",
+    "pathophysiology": "A mayor energía y desvitalización de partes blandas, mayor pérdida de aporte sanguíneo perióstico y mayor riesgo de infección profunda (osteomielitis) y amputación.",
+    "appearance": "Grado I (< 1 cm limpia), Grado II (1–10 cm sin daño extenso), Grado IIIA (> 10 cm con cobertura ósea posible), IIIB (exposición ósea que requiere colgajo) y IIIC (lesión arterial que requiere reparación)."
+  },
+  {
+    "id": "glos-cir-fractura-colles",
+    "term": "Fractura de Colles",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-fracturas"],
+    "category": "Ortopedia / Trauma MS",
+    "meaning": "Fractura extraarticular de la metáfisis distal del radio con angulación y desplazamiento dorsal del fragmento distal.",
+    "pathophysiology": "Ocurre clásicamente tras caída con apoyo de la palma de la mano y la muñeca en hiperextensión (frecuente en mujeres postmenopáusicas con osteoporosis).",
+    "appearance": "Produce la deformidad característica 'en dorso de tenedor' en la proyección lateral y 'en bayoneta' en la anteroposterior, con dolor, edema e impotencia funcional de la muñeca."
+  },
+  {
+    "id": "glos-cir-embolia-grasa",
+    "term": "Síndrome de Embolia Grasa",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-fracturas"],
+    "category": "Complicación Sistémica",
+    "meaning": "Síndrome multisistémico grave que aparece 24–72 horas después de fracturas de huesos largos (fémur, tibia) o pelvis.",
+    "pathophysiology": "Glóbulos de grasa medular ingresan a los sinusoides venosos rotos, embolizan la microvasculatura pulmonar y sistémica y liberan ácidos grasos libres tóxicos que causan daño endotelial y neumonitis química.",
+    "appearance": "Tríada clínica clásica de insuficiencia respiratoria aguda (taquipnea, hipoxemia), deterioro neurológico (confusión/agitación) y exantema petequial en tórax anterior, axilas y conjuntivas."
+  },
+  {
+    "id": "glos-cir-sutura-monofilamento",
+    "term": "Sutura Monofilamento vs. Multifilamento",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-suturas"],
+    "category": "Material Quirúrgico",
+    "meaning": "Clasificación estructural de las suturas según estén constituidas por una sola hebra lisa (monofilamento) o múltiples fibras trenzadas/torcidas (multifilamento).",
+    "pathophysiology": "Los monofilamentos (nailon, Prolene, PDS) deslizan con mínima fricción y no permiten el ascenso bacteriano capilar ('efecto mecha'); los trenzados (seda, Vicryl) tienen mejor manejo pero albergan bacterias entre sus intersticios.",
+    "appearance": "El monofilamento luce liso, brillante y con mayor 'memoria' (requiere 4–6 seminudos); el multifilamento luce opaco, flexible y con nudos que asientan firmemente con 3 lazadas."
+  },
+  {
+    "id": "glos-cir-last",
+    "term": "Toxicidad Sistémica por Anestésicos Locales (LAST)",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-suturas"],
+    "category": "Urgencia Farmacológica",
+    "meaning": "Reacción sistémica potencialmente fatal secundaria a niveles plasmáticos tóxicos de anestésicos locales por inyección intravascular accidental o sobredosis.",
+    "pathophysiology": "El bloqueo excesivo de canales de sodio dependientes de voltaje en neuronas corticales inhibidoras desencadena excitación del SNC (convulsiones) seguida de depresión, y el bloqueo de canales cardíacos produce arritmias refractarias.",
+    "appearance": "Inicia con sabor metálico, parestesias peribucales, tinnitus y agitación, progresando a convulsiones tónico-clónicas y colapso cardiovascular; se trata con emulsión lipídica al 20% IV."
+  },
+  {
+    "id": "glos-cir-aminoester-aminoamida",
+    "term": "Anestésicos Locales: Aminoésteres vs. Aminoamidas",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-suturas"],
+    "category": "Farmacología Quirúrgica",
+    "meaning": "División química de los anestésicos locales según el enlace entre el anillo aromático lipofílico y el grupo amina terminal.",
+    "pathophysiology": "Los ésteres (procaína, tetracaína) se hidrolizan por pseudocolinesterasas plasmáticas liberando PABA (alergénico); las amidas (lidocaína, bupivacaína) se metabolizan en el hígado vía CYP450 con mínimo riesgo alérgico.",
+    "appearance": "Regla nemotécnica práctica: los nombres de las aminoamidas contienen una letra 'i' antes de '-caína' (lIdocaína, bupIvacaína, mepIvacaína, ropIvacaína), mientras que los ésteres no (procaína, tetracaína)."
+  },
+  {
+    "id": "glos-cir-punto-donati",
+    "term": "Punto Colchonero Vertical (Donati / Sarnoff)",
+    "areaIds": ["cirugia"],
+    "topicIds": ["cir-suturas"],
+    "category": "Técnica Quirúrgica",
+    "meaning": "Técnica de sutura interrumpida en dos planos ('lejos-lejos, cerca-cerca') diseñada para heridas sometidas a tensión moderada o con tendencia a inversión de bordes.",
+    "pathophysiology": "La pasada profunda elimina espacio muerto y distribuye la tensión en la dermis profunda, mientras que la pasada superficial alinea y evierte con precisión los bordes epidérmicos.",
+    "appearance": "Externamente se observan los cabos del nudo a un lado de la incisión con un asa paralela perpendicular a la herida, logrando bordes evertidos y buena hemostasia."
+  }
+]

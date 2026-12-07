@@ -1,0 +1,111 @@
+{
+  "topicId": "mi-dm",
+  "areaId": "medicina-interna",
+  "title": "Diabetes Mellitus",
+  "bibliography": "Harrison Medicina interna. Loscalzo-Fauci, 21ª. Ed. McGrawHill, 2022. Cap. 403, 404",
+  "estimatedMinutes": 60,
+  "learningObjectives": [
+    "Aplicar los criterios diagnósticos vigentes de diabetes mellitus y prediabetes según Harrison 21ª Ed. Caps. 403-404.",
+    "Diferenciar la fisiopatología de la DM tipo 1, DM tipo 2, LADA, MODY y diabetes gestacional.",
+    "Seleccionar el tratamiento farmacológico individualizado en DM2 priorizando protección cardiorrenal (iSGLT2, arGLP-1) y metformina.",
+    "Diagnosticar y manejar de forma protocolizada las crisis hiperglucémicas: Cetoacidosis Diabética (CAD) y Estado Hiperosmolar Hiperglucémico (EHH).",
+    "Implementar el tamizaje y prevención de complicaciones microvasculares (retinopatía, nefropatía, neuropatía) y macrovasculares."
+  ],
+  "sections": [
+    {
+      "id": "clasificacion-epidemiologia",
+      "heading": "1. Definición, Clasificación y Epidemiología en El Salvador",
+      "contentMarkdown": "La **diabetes mellitus (DM)** comprende un grupo de trastornos metabólicos caracterizados por hiperglucemia crónica resultante de defectos en la secreción de insulina, en su acción periférica o en ambas. En El Salvador, la prevalencia en adultos supera el **12.5%** (ENECA-ELS), siendo una de las primeras causas de consulta ambulatoria, enfermedad renal crónica terminal y amputaciones no traumáticas.\n\n- **DM Tipo 1 (5–10%):** Destrucción autoinmune de las células beta pancreáticas (anticuerpos anti-GAD65, anti-IA2, anti-insulina, anti-ZnT8) que lleva a deficiencia absoluta de insulina y tendencia a cetoacidosis.\n- **DM Tipo 2 (90–95%):** Combinación de resistencia periférica a la insulina (músculo, hígado, tejido adiposo) y disfunción progresiva secretora de la célula beta, estrechamente ligada a obesidad visceral.\n- **Otros tipos:** MODY (autosómica dominante por defecto monogénico en jóvenes sin obesidad ni autoinmunidad), LADA (autoinmune latente del adulto), diabetes pancreatopriva o inducida por fármacos (glucocorticoides, tacrolimus) y **Diabetes Gestacional**.",
+      "clinicalPearls": [
+        "El péptido C es el marcador más útil para evaluar la reserva endógena de insulina: está indetectable o muy bajo en DM1 y normal o elevado inicialmente en DM2."
+      ]
+    },
+    {
+      "id": "criterios-diagnosticos",
+      "heading": "2. Criterios Diagnósticos y Tamizaje",
+      "contentMarkdown": "El diagnóstico de DM se establece mediante cualquiera de los cuatro criterios (requiere confirmación con una segunda prueba, salvo en pacientes con síntomas clásicos de hiperglucemia o crisis hiperglucémica):\n1. **Glucemia en ayunas >= 126 mg/dL** (ayuno de al menos 8 horas).\n2. **Glucemia a las 2 horas >= 200 mg/dL** durante una Prueba de Tolerancia Oral a la Glucosa (PTOG) con 75 g de glucosa anhidra.\n3. **Hemoglobina glucosilada (HbA1c) >= 6.5%** (método estandarizado NGSP).\n4. **Glucemia plasmática al azar >= 200 mg/dL** en un paciente con síntomas clásicos (poliuria, polidipsia, pérdida de peso inexplicable).\n\nEl tamizaje en adultos asintomáticos debe iniciarse a los **35 años** (o antes si IMC >= 25 kg/m2 con factores de riesgo como HTA, dislipidemia, SOP, antecedente familiar de primer grado o diabetes gestacional previa).",
+      "tables": [
+        {
+          "headers": ["Parámetro", "Normal", "Prediabetes", "Diabetes Mellitus"],
+          "rows": [
+            ["Glucemia en ayunas (mg/dL)", "< 100", "100 – 125 (GAA)", ">= 126"],
+            ["Glucemia 2 h post-PTOG 75 g (mg/dL)", "< 140", "140 – 199 (ITG)", ">= 200"],
+            ["HbA1c (%)", "< 5.7%", "5.7% – 6.4%", ">= 6.5%"],
+            ["Glucemia al azar + síntomas", "N/A", "N/A", ">= 200 mg/dL"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisiopatologia",
+      "heading": "3. Fisiopatología e Insulinorresistencia",
+      "contentMarkdown": "En la DM2, la resistencia a la insulina provoca incapacidad del músculo esquelético para captar glucosa vía GLUT-4 y pérdida de la supresión de la gluconeogénesis hepática en ayunas. Inicialmente, la célula beta compensa con hiperinsulinemia; con el tiempo, la glucotoxicidad, lipotoxicidad y depósito de amiloide insulares reducen la masa funcional de células beta.\n\nAdicionalmente, existe alteración del **efecto incretina** (menor respuesta a GLP-1 y GIP), hiperglucagonemia paradójica, lipólisis acelerada con aumento de ácidos grasos libres y mayor reabsorción renal de glucosa mediada por sobreexpresión de cotransportadores **SGLT2** en el túbulo contorneado proximal.",
+      "clinicalPearls": [
+        "El fenómeno del alba consiste en hiperglucemia matutina fisiológica por pico nocturno de hormona de crecimiento y cortisol; el efecto Somogyi es hiperglucemia de rebote tras una hipoglucemia nocturna inadvertida."
+      ]
+    },
+    {
+      "id": "manejo-ambulatorio",
+      "heading": "4. Metas Glucémicas y Tratamiento Farmacológico en DM2",
+      "contentMarkdown": "La meta general de **HbA1c es < 7.0%** (glucemia preprandial 80–130 mg/dL; postprandial < 180 mg/dL). En pacientes jóvenes sin comorbilidades puede buscarse < 6.5%, mientras que en adultos mayores frágiles o con expectativa de vida limitada se acepta < 8.0–8.5% para evitar hipoglucemias.\n\n**Terapia farmacológica:**\n- **Metformina** (500–2,000 mg/día): primera línea tradicional por eficacia, bajo costo, neutralidad ponderal y ausencia de hipoglucemia. Inhibe la gluconeogénesis hepática (activación de AMPK). **Contraindicada si TFGe < 30 mL/min/1.73 m2** por riesgo de acidosis láctica; reducir dosis si TFGe 30–44.\n- **Inhibidores de SGLT2** (empagliflozina, dapagliflozina): reducen la reabsorción tubular proximal de glucosa generando glucosuria. Demuestran reducción de mortalidad cardiovascular, hospitalización por insuficiencia cardíaca y progresión de ERC. Riesgo: infecciones micóticas genitales y CAD euglucémica.\n- **Agonistas del receptor GLP-1** (semaglutida, liraglutida, dulaglutida): estimulan secreción de insulina glucosa-dependiente, inhiben glucagón, retrasan vaciamiento gástrico y producen pérdida de peso significativa con beneficio cardiovascular aterosclerótico.\n- **Inhibidores DPP-4** (sitagliptina, linagliptina): peso neutro, sin hipoglucemia; linagliptina no requiere ajuste renal.\n- **Sulfonilureas** (glimepirida, glibenclamida): alto riesgo de hipoglucemia y ganancia de peso; evitar glibenclamida en adultos mayores y en ERC.\n- **Insulinoterapia:** Indicada de inicio si HbA1c >= 10%, glucemia >= 300 mg/dL con síntomas catabólicos o cetonuria, o falla a terapia oral. Se inicia con insulina basal (NPH o glargina 0.1–0.2 UI/kg/día o 10 UI/día).",
+      "tables": [
+        {
+          "headers": ["Grupo Farmacológico", "Mecanismo Principal", "Beneficio Cardiorrenal", "Efecto Adverso / Precaución Clave"],
+          "rows": [
+            ["Biguanidas (Metformina)", "Disminuye gluconeogénesis hepática", "Neutral / posible beneficio CV", "Síntomas GI, déficit B12, contraindicada si TFGe < 30"],
+            ["iSGLT2 (Empagliflozina)", "Bloquea reabsorción renal de glucosa", "Superior en IC y progresión de ERC", "Candidiasis genital, ITU, CAD euglucémica"],
+            ["arGLP-1 (Liraglutida, Semaglutida)", "Potencia secreción glucosa-dependiente", "Superior en ECV aterosclerótica", "Náuseas/vómitos, evitar si antecedente Ca medular tiroides"],
+            ["iDPP-4 (Sitagliptina, Linagliptina)", "Prolonga vida media de incretinas", "Neutral", "Bien tolerado; saxagliptina asociada a riesgo de IC"],
+            ["Sulfonilureas (Glimepirida)", "Cierra canales K-ATP en célula beta", "Neutral", "Hipoglucemia severa, ganancia de peso"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crisis-hiperglucemicas",
+      "heading": "5. Crisis Hiperglucémicas: CAD y EHH",
+      "contentMarkdown": "La **Cetoacidosis Diabética (CAD)** y el **Estado Hiperosmolar Hiperglucémico (EHH)** son emergencias endocrinas potencialmente mortales desencadenadas frecuentemente por infecciones (ITU, neumonía), omisión de insulina o debut diabético.\n\n**Pilares del manejo (en orden estricto de prioridad):**\n1. **Reposición de volumen (PRIORIDAD #1):** Solución salina 0.9% a 15–20 mL/kg/h (1–1.5 L en la primera hora). Luego ajustar según Na+ corregido y estado hemodinámico; cambiar a SSN 0.45% si Na+ corregido normal o elevado.\n2. **Potasio sérico (ANTES de insulina):** Si K+ < 3.3 mEq/L, **NO iniciar insulina**; reponer KCl 20–40 mEq/h hasta K+ >= 3.3. Si K+ 3.3–5.2 mEq/L, agregar 20–30 mEq KCl por cada litro de solución. Si K+ > 5.2 mEq/L, no suplementar y vigilar cada 2 horas.\n3. **Insulinoterapia IV:** Insulina regular (cristalina) en bolo 0.1 UI/kg seguido de infusión 0.1 UI/kg/h (o infusión directa 0.14 UI/kg/h). Cuando la glucemia baje a 200 mg/dL en CAD (o 300 mg/dL en EHH), agregar **dextrosa al 5%** y reducir infusión de insulina a 0.02–0.05 UI/kg/h hasta resolver la cetosis/brecha aniónica.\n4. **Bicarbonato:** Solo se considera si pH arterial **< 6.9**.",
+      "redFlags": [
+        "Iniciar insulina con K+ < 3.3 mEq/L precipita hipokalemia profunda y arritmias ventriculares fatales.",
+        "La corrección excesivamente rápida de la osmolaridad en EHH o CAD pediátrica conlleva riesgo de edema cerebral."
+      ],
+      "tables": [
+        {
+          "headers": ["Criterio", "CAD (Leve / Mod / Severa)", "EHH"],
+          "rows": [
+            ["Glucosa plasmática (mg/dL)", "> 250", "> 600"],
+            ["pH arterial", "< 7.30 (< 7.00 en severa)", "> 7.30"],
+            ["Bicarbonato sérico (mEq/L)", "< 18 (< 10 en severa)", "> 18"],
+            ["Cetonas (orina/suero)", "Positivas (+++)", "Ausentes o mínimas"],
+            ["Osmolaridad efectiva (mOsm/kg)", "Variable (usualmente < 320)", "> 320"],
+            ["Brecha aniónica (Anion Gap)", "> 10 – 12 mEq/L", "< 12 mEq/L"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hipoglucemia",
+      "heading": "6. Hipoglucemia: Reconocimiento y Manejo",
+      "contentMarkdown": "Se define clínicamente mediante la **tríada de Whipple**: síntomas autonómicos (temblor, diaforesis, palpitaciones) o neuroglucopénicos (confusión, convulsiones, coma), glucemia plasmática baja (**< 70 mg/dL**; clínicamente significativa < 54 mg/dL) y resolución tras corregir la glucemia.\n\n- **Paciente consciente (vía oral segura):** Regla del 15×15: administrar 15 g de carbohidratos de absorción rápida (120 mL de jugo o 3 cucharaditas de azúcar disueltas) y reevaluar glucemia capilar a los 15 minutos.\n- **Paciente inconsciente o sin vía oral:** Administrar **25 g de dextrosa al 50% IV** (50 mL) en bolo o **glucagón 1 mg IM/SC** si no hay acceso venoso.",
+      "clinicalPearls": [
+        "Los betabloqueantes no selectivos pueden enmascarar los síntomas adrenérgicos de alerta de la hipoglucemia (excepto la diaforesis)."
+      ]
+    },
+    {
+      "id": "complicaciones-cronicas",
+      "heading": "7. Complicaciones Microvasculares y Macrovasculares",
+      "contentMarkdown": "El control glucémico intensivo reduce drásticamente las complicaciones microvasculares:\n- **Retinopatía diabética:** Principal causa de ceguera prevenible en adultos. Fondo de ojo anual desde el diagnóstico en DM2 y a los 5 años en DM1. La presencia de neovascularización define retinopatía proliferativa (tratamiento con fotocoagulación panretiniana o anti-VEGF).\n- **Nefropatía diabética:** Tamizaje anual con **relación albúmina/creatinina (RAC)** en muestra aislada y TFGe. Confirmar albuminuria (>= 30 mg/g) en 2 de 3 muestras en 3–6 meses. Tratamiento: IECA o ARA-II + iSGLT2.\n- **Neuropatía diabética y Pie Diabético:** La polineuropatía simétrica distal en 'guante y calcetín' se evalúa anualmente con **monofilamento de Semmes-Weinstein de 10 g** y diapasón de 128 Hz. Manejo del dolor neuropático: pregabalina, duloxetina o gabapentina.\n- **Macrovasculares:** Enfermedad coronaria, EVC y enfermedad arterial periférica. Requiere control integral: estatinas (alta o moderada intensidad según riesgo), PA < 130/80 mmHg y antiagregación en prevención secundaria.",
+      "clinicalPearls": [
+        "Todo paciente con DM2 requiere evaluación anual del pie (inspección, pulsos pedios/tibiales posteriores y monofilamento de 10 g) para prevenir úlceras y amputaciones."
+      ]
+    },
+    {
+      "id": "educacion-referencia",
+      "heading": "8. Educación Terapéutica y Criterios de Referencia",
+      "contentMarkdown": "La educación en automonitoreo glucémico, técnica de aplicación y rotación de sitios de insulina (abdomen, muslos, brazos) y cuidado diario de los pies son esenciales en el primer nivel. \n\n**Referir a nivel hospitalario:** CAD o EHH, hipoglucemia severa refractaria o secundaria a sulfonilureas de vida media larga, pie diabético infectado moderado/severo o con isquemia crítica (clasificación Wagner >= 2–3), retinopatía proliferativa o ERC estadios 4–5.",
+      "redFlags": [
+        "Un paciente diabético con úlcera plantar profunda, crepitación, celulitis extensa o ausencia de pulsos distales requiere referencia urgente para desbridamiento quirúrgico y antibioticoterapia IV."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "topicId": "tg-influenza",
+  "areaId": "temas-generales",
+  "title": "Influenza",
+  "bibliography": "Lineamientos técnicos para la prevención y control de la influenza, MINSAL, disponibles en: https://asp.salud.gob.sv/regulacion/pdf/lineamientos/lineamientostecnicosparalaprevencionycontroldelainfluenza-AE-2179-25082025_v1.pdf",
+  "estimatedMinutes": 45,
+  "learningObjectives": [
+    "Diferenciar los tipos de virus influenza y los mecanismos de deriva antigénica (drift) y cambio antigénico (shift).",
+    "Aplicar las definiciones operativas vigentes del MINSAL para Enfermedad Tipo Influenza (ETI), Infección Respiratoria Aguda Grave (IRAG) e IRAG inusitada.",
+    "Identificar los grupos poblacionales con mayor riesgo de complicaciones graves y muerte por influenza.",
+    "Indicar correctamente la toma de muestra respiratoria (hisopado nasofaríngeo) y las pruebas diagnósticas (RT-PCR).",
+    "Prescribir tratamiento antiviral con oseltamivir en dosis terapéuticas y profilácticas, así como aplicar medidas de bioseguridad y vacunación."
+  ],
+  "sections": [
+    {
+      "id": "influenza-1-virologia",
+      "heading": "1. Virología, Clasificación y Variabilidad Antigénica",
+      "contentMarkdown": "La influenza es una infección respiratoria aguda altamente contagiosa causada por virus ARN segmentados de la familia *Orthomyxoviridae* (géneros A, B, C y D). Los tipos **A y B** son los responsables de las epidemias estacionales en humanos; el tipo A además posee reservorios animales (aves acuáticas, cerdos) y capacidad pandémica.\n\nEn la envoltura viral destacan dos glicoproteínas de superficie esenciales:\n- **Hemaglutinina (HA)**: Permite la unión del virus al ácido siálico de las células epiteliales respiratorias y su entrada celular.\n- **Neuraminidasa (NA)**: Escinde el ácido siálico para liberar los nuevos viriones desde la célula infectada (blanco terapéutico del oseltamivir y zanamivir).\n\n### Mecanismos de variación genética\n1. **Deriva antigénica (*Antigenic Drift*)**: Mutaciones puntuales graduales en los genes de HA y NA. Ocurre en **Influenza A y B** y origina las epidemias estacionales anuales, obligando a actualizar la vacuna cada año.\n2. **Cambio antigénico (*Antigenic Shift*)**: Reordenamiento genético abrupto de segmentos ARN cuando una célula es coinfectada por dos virus distintos (frecuente en cerdos). Ocurre **exclusivamente en Influenza A** y genera cepas nuevas con potencial pandémico (ej. A/H1N1pdm09).",
+      "clinicalPearls": [
+        "Los subtipos de Influenza A que circulan actualmente de forma estacional en humanos son A(H1N1)pdm09 y A(H3N2).",
+        "La vacuna anual es necesaria precisamente por la deriva antigénica continua de HA y NA."
+      ]
+    },
+    {
+      "id": "influenza-2-definiciones",
+      "heading": "2. Definiciones Operativas de Vigilancia MINSAL (ETI, IRAG e IRAG Inusitada)",
+      "contentMarkdown": "Los Lineamientos Técnicos del MINSAL (AE-2179-25082025_v1) establecen definiciones operativas estandarizadas para la vigilancia epidemiológica (VIGEPES) y el manejo clínico:\n\n- **Enfermedad Tipo Influenza (ETI)**: Infección respiratoria aguda con **fiebre medida >= 38 °C** y **tos**, con inicio de síntomas dentro de los **últimos 10 días** (sin otra causa que explique el cuadro), atendida de forma ambulatoria.\n- **Infección Respiratoria Aguda Grave (IRAG)**: Infección respiratoria aguda con antecedente de fiebre o **fiebre medida >= 38 °C** y **tos**, con inicio dentro de los **últimos 10 días**, que **requiere hospitalización**.\n- **IRAG Inusitada**: Todo caso de IRAG que presenta características epidemiológicas o clínicas atípicas, tales como: trabajador de salud que atendió casos de IRAG, persona de 5 a 59 años previamente sana con evolución rápida a insuficiencia respiratoria o muerte, conglomerado (clúster) de casos, o antecedente de contacto con aves o cerdos enfermos/muertos o viaje a zona con circulación de influenza aviar.",
+      "redFlags": [
+        "Todo caso de IRAG o IRAG inusitada requiere notificación inmediata y toma de muestra respiratoria antes o al iniciar el antiviral."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Categoría MINSAL",
+            "Criterios clínicos",
+            "Ámbito / Acción"
+          ],
+          "rows": [
+            [
+              "ETI",
+              "Fiebre >= 38 °C + tos, inicio <= 10 días",
+              "Manejo ambulatorio; vigilancia centinela"
+            ],
+            [
+              "IRAG",
+              "Fiebre o antecedente >= 38 °C + tos, inicio <= 10 días + requiere hospitalización",
+              "Hospitalización, toma de muestra y oseltamivir inmediato"
+            ],
+            [
+              "IRAG Inusitada",
+              "IRAG en personal de salud, joven sano grave, brote o contacto animal",
+              "Notificación inmediata (<24 h), aislamiento estricto y RT-PCR"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "influenza-3-clinica",
+      "heading": "3. Cuadro Clínico, Grupos de Riesgo y Signos de Alarma",
+      "contentMarkdown": "El periodo de incubación es corto, de **1 a 4 días** (promedio 2 días). La transmisibilidad inicia desde 1 día antes del inicio de síntomas hasta 5–7 días después (más prolongada en niños e inmunocomprometidos).\n\nEl cuadro clásico inicia de forma **súbita** con fiebre elevada, escalofríos, cefalea frontal/retroocular, mialgias intensas, postración marcada y síntomas respiratorios (tos seca, odinofagia, rinorrea). En niños pequeños puede presentarse con fiebre alta, otitis media, síntomas gastrointestinales (náuseas, vómitos, diarrea) o convulsiones febriles.\n\n### Grupos de alto riesgo de complicaciones\n- Embarazadas (en cualquier trimestre) y puérperas hasta las 2 semanas posparto.\n- Niños menores de 5 años (especialmente < 2 años).\n- Adultos mayores (>= 60–65 años).\n- Pacientes con enfermedades crónicas: neumopatías (asma, EPOC), cardiopatías, nefropatías, hepatopatías, diabetes mellitus, trastornos neurológicos, inmunosupresión (VIH, cáncer, esteroides) y obesidad mórbida (IMC >= 40 kg/m²).",
+      "redFlags": [
+        "Signos de alarma en adultos: disnea o dificultad respiratoria, taquipnea, SpO2 < 92%, dolor torácico persistente, confusión/mareo súbito, cianosis o fiebre persistente > 3 días.",
+        "Signos de alarma en niños: respiración rápida, tiraje subcostal/intercostal, aleteo nasal, cianosis, rechazo a la vía oral, letargo o irritabilidad extrema."
+      ]
+    },
+    {
+      "id": "influenza-4-diagnostico",
+      "heading": "4. Diagnóstico de Laboratorio y Toma de Muestras",
+      "contentMarkdown": "La confirmación diagnóstica de elección en los lineamientos MINSAL es la **RT-PCR en tiempo real** (reacción en cadena de la polimerasa con transcriptasa inversa), debido a su alta sensibilidad y especificidad para diferenciar tipos A/B y subtipos (H1N1, H3N2).\n\n### Técnica de recolección\n- Se toma **hisopado nasofaríngeo** (o combinado nasofaríngeo + orofaríngeo) con hisopo de dacrón o rayón (nunca algodón con tallo de madera, pues inactiva el virus e inhibe la PCR).\n- Idealmente dentro de las **primeras 72 horas** del inicio de los síntomas (aunque en IRAG puede tomarse hasta los 10 días).\n- Conservar en **medio de transporte viral (MTV)** refrigerado entre **2 °C y 8 °C** y enviar al Laboratorio Nacional de Salud Pública (LNSP) dentro de las primeras 48–72 horas.\n\nLas pruebas rápidas de detección de antígenos (RIDT) tienen sensibilidad moderada (50–70%): un resultado negativo NO descarta influenza en un paciente con cuadro clínico compatible o IRAG.",
+      "clinicalPearls": [
+        "Nunca utilice hisopos de alginato de calcio ni con mango de madera para RT-PCR de influenza.",
+        "Un resultado negativo en prueba rápida antigénica no debe suspender el tratamiento con oseltamivir en un paciente hospitalizado con IRAG."
+      ]
+    },
+    {
+      "id": "influenza-5-tratamiento",
+      "heading": "5. Manejo Antiviral (Oseltamivir) y Terapia de Soporte",
+      "contentMarkdown": "El fármaco antiviral de elección en El Salvador es el **oseltamivir** (inhibidor selectivo de la neuraminidasa, activo contra Influenza A y B). Los adamantanos (amantadina/rimantadina) NO se recomiendan por resistencia generalizada (>99%) de las cepas circulantes.\n\n### Indicaciones prioritarias de Oseltamivir\n1. Todo paciente hospitalizado por sospecha o confirmación de influenza (**IRAG**), independientemente del tiempo de evolución.\n2. Pacientes ambulatorios con ETI que pertenezcan a **grupos de alto riesgo** o presenten progresión clínica.\n3. Mayor beneficio clínico cuando se inicia en las **primeras 48 horas** desde el inicio de los síntomas, pero en pacientes graves, hospitalizados o embarazadas debe iniciarse **incluso después de 48 horas**.\n\n### Dosificación estándar (5 días)\n- **Adultos y adolescentes (>= 13 años o > 40 kg)**: **75 mg VO cada 12 horas por 5 días**.\n- **Niños >= 1 año (por peso)**:\n  - <= 15 kg: **30 mg VO c/12 h**\n  - > 15 a 23 kg: **45 mg VO c/12 h**\n  - > 23 a 40 kg: **60 mg VO c/12 h**\n  - > 40 kg: **75 mg VO c/12 h**\n- **Lactantes < 1 año**: **3 mg/kg/dosis VO c/12 h** por 5 días.\n- **Ajuste renal**: Si ClCr 30–60 mL/min, reducir a 30 mg c/12 h; si ClCr 10–30 mL/min, 30 mg c/24 h.\n- **Quimioprofilaxis postexposición** (solo contactos de muy alto riesgo no vacunados dentro de 48 h): **75 mg VO cada 24 horas por 10 días**.",
+      "redFlags": [
+        "Evitar el uso de ácido acetilsalicílico (aspirina) en niños y adolescentes con influenza por el riesgo de síndrome de Reye.",
+        "Los corticosteroides sistémicos de rutina NO están indicados en neumonía por influenza (aumentan la replicación viral y la mortalidad por sobreinfección), salvo indicación específica como crisis asmática o EPOC exacerbada."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Población / Peso",
+            "Dosis terapéutica (5 días)",
+            "Dosis profiláctica (10 días)"
+          ],
+          "rows": [
+            [
+              "Adultos y > 40 kg",
+              "75 mg VO c/12 h",
+              "75 mg VO c/24 h"
+            ],
+            [
+              "Niños > 23 a 40 kg",
+              "60 mg VO c/12 h",
+              "60 mg VO c/24 h"
+            ],
+            [
+              "Niños > 15 a 23 kg",
+              "45 mg VO c/12 h",
+              "45 mg VO c/24 h"
+            ],
+            [
+              "Niños <= 15 kg",
+              "30 mg VO c/12 h",
+              "30 mg VO c/24 h"
+            ],
+            [
+              "Lactantes < 1 año",
+              "3 mg/kg/dosis VO c/12 h",
+              "3 mg/kg/dosis VO c/24 h (de 3 a 11 meses)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "influenza-6-complicaciones",
+      "heading": "6. Complicaciones Pulmonares y Extrapulmonares",
+      "contentMarkdown": "La complicación más frecuente es la **neumonía**, que se presenta en dos formas clásicas:\n1. **Neumonía viral primaria por influenza**: Progresión rápida de fiebre, disnea, hipoxemia severa e infiltrados intersticiales/alveolares bilaterales desde los primeros 2–3 días; cursa con alta mortalidad.\n2. **Neumonía bacteriana secundaria**: Patrón **bifásico** característico: el paciente mejora inicialmente tras 4–5 días y luego recae súbitamente con fiebre alta, esputo purulento y consolidación lobar. Los agentes principales son *Streptococcus pneumoniae*, *Staphylococcus aureus* (incluido MRSA) y *Haemophilus influenzae*.\n\nOtras complicaciones incluyen: exacerbación de asma/EPOC, otitis media aguda, sinusitis, miositis/rabdomiólisis, miocarditis, pericarditis, encefalitis y síndrome de Guillain-Barré.",
+      "clinicalPearls": [
+        "El empeoramiento respiratorio tras una aparente mejoría al día 4–7 es la firma clínica de sobreinfección bacteriana por *S. pneumoniae* o *S. aureus*."
+      ]
+    },
+    {
+      "id": "influenza-7-bioseguridad",
+      "heading": "7. Precauciones de Bioseguridad y Prevención Hospitalaria",
+      "contentMarkdown": "La transmisión ocurre principalmente por **gotitas respiratorias** (> 5 µm, alcance <= 1–2 metros al toser o estornudar) y contacto con fómites contaminados. Durante procedimientos generadores de aerosoles (intubación, aspiración abierta, broncoscopía, RCP) existe transmisión por **aerosoles**.\n\n### Medidas de control de infecciones (MINSAL)\n- **Precauciones estándar + precauciones por gotitas**: Habitación individual o cohorte con separación >= 1 metro, mascarilla quirúrgica para el personal al ingresar y para el paciente durante traslados.\n- **Precauciones por aerosoles**: Respirador **N95** (o superior), protección ocular y bata impermeable durante procedimientos generadores de aerosoles.\n- **Higiene de manos** con alcohol gel o agua y jabón en los 5 momentos de la OMS, y etiqueta respiratoria (cubrirse con el pliegue del codo).",
+      "clinicalPearls": [
+        "El aislamiento por gotitas en pacientes hospitalizados con influenza debe mantenerse durante al menos 7 días desde el inicio de los síntomas o hasta 24 horas después de la resolución de la fiebre y síntomas respiratorios."
+      ]
+    },
+    {
+      "id": "influenza-8-vacunacion",
+      "heading": "8. Inmunización y Perlas de Examen ENAI",
+      "contentMarkdown": "La **vacunación anual** contra influenza estacional con vacuna inactivada (trivalente o tetravalente) es la estrategia más eficaz para prevenir enfermedad grave, hospitalización y muerte. La inmunidad tarda aproximadamente **2 semanas** tras la aplicación.\n\n### Grupos priorizados por el MINSAL\n- Personal de salud y cuidadores.\n- Embarazadas en **cualquier trimestre** (vacuna inactivada segura).\n- Niños de 6 meses a < 5 años (en menores de 9 años primovacunados: 2 dosis separadas por 4 semanas).\n- Adultos mayores (>= 60 años) y personas de cualquier edad con enfermedades crónicas.\n\n### Perlas de Examen ENAI — Influenza\n- ETI = fiebre >= 38 °C + tos <= 10 días (ambulatorio); IRAG = lo mismo + hospitalización.\n- **Oseltamivir** es inhibidor de neuraminidasa; dosis adulto **75 mg VO c/12 h x 5 días**.\n- No esperar PCR para iniciar oseltamivir en IRAG o embarazadas.",
+      "redFlags": [
+        "La vacuna inactivada contra influenza NO contiene virus vivos; por lo tanto, es segura y altamente recomendada durante todo el embarazo."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "glos-mi-crisis-hipertensiva",
+    "term": "Emergencia Hipertensiva",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-hta"],
+    "category": "Síndrome Cardiovascular",
+    "meaning": "Elevación severa de la presión arterial (> 180/120 mmHg) acompañada de daño agudo y progresivo a órgano blanco (cerebro, corazón, riñón, aorta o retina).",
+    "pathophysiology": "La pérdida súbita de la autorregulación arteriolar induce hiperperfusión capilar, lesión endotelial, necrosis fibrinoide arteriolar, activación plaquetaria e isquemia tisular secundaria.",
+    "appearance": "Se manifiesta como encefalopatía hipertensiva (cefalea intensa, confusión, convulsiones), edema pulmonar agudo, síndrome coronario agudo, disección aórtica o retinopatía grado III–IV con papiledema en el fondo de ojo."
+  },
+  {
+    "id": "glos-mi-retinopatia-kwb",
+    "term": "Retinopatía Hipertensiva (Keith-Wagener-Barker)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-hta"],
+    "category": "Signo Clínico",
+    "meaning": "Espectro de alteraciones microvasculares retinianas secundarias a hipertensión arterial crónica o acelerada, clasificadas en grados I a IV.",
+    "pathophysiology": "El vasoespasmo arteriolar sostenido produce esclerosis hialina de la pared vascular (hilos de cobre/plata), compresión venosa en los cruces AV y, en fases malignas, ruptura de la barrera hematorretiniana.",
+    "appearance": "En la fundoscopia se observan arteriolas estrechadas (grado I), cruces arteriovenosos patológicos (grado II), hemorragias en llama y exudados algodonosos (grado III) y edema de la papila óptica (grado IV)."
+  },
+  {
+    "id": "glos-mi-feocromocitoma",
+    "term": "Feocromocitoma",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-hta"],
+    "category": "Endocrinopatía / HTA Secundaria",
+    "meaning": "Tumor neuroendocrino productor de catecolaminas (adrenalina y noradrenalina) derivado de las células cromafines de la médula suprarrenal.",
+    "pathophysiology": "La descarga paroxística de catecolaminas activa receptores alfa-1 (vasoconstricción intensa) y beta-1 (taquicardia e inotropismo), desencadenando crisis hipertensivas graves.",
+    "appearance": "Se presenta con la tríada clásica de cefalea pulsátil, diaforesis profusa y palpitaciones paroxísticas, acompañadas de HTA lábil o resistente y palidez facial durante los episodios."
+  },
+  {
+    "id": "glos-mi-hiperaldosteronismo",
+    "term": "Hiperaldosteronismo Primario (Síndrome de Conn)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-hta"],
+    "category": "Endocrinopatía / HTA Secundaria",
+    "meaning": "Producción autónoma excesiva de aldosterona por la corteza suprarrenal (adenoma o hiperplasia bilateral), independiente del sistema renina-angiotensina.",
+    "pathophysiology": "La aldosterona estimula la reabsorción de sodio y agua en el túbulo colector cortical mientras incrementa la excreción urinaria de potasio e hidrogeniones, causando expansión de volumen y supresión de renina.",
+    "appearance": "Cursa con hipertensión arterial resistente asociada frecuentemente a hipokalemia espontánea o inducida por diuréticos, alcalosis metabólica, debilidad muscular y relación aldosterona/renina elevada."
+  },
+  {
+    "id": "glos-mi-cetoacidosis",
+    "term": "Cetoacidosis Diabética (CAD)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-dm"],
+    "category": "Urgencia Metabólica",
+    "meaning": "Complicación aguda grave de la diabetes caracterizada por la tríada bioquímica de hiperglucemia (> 250 mg/dL), cetonemia/cetonuria y acidosis metabólica con brecha aniónica elevada (pH < 7.30, HCO3- < 18 mEq/L).",
+    "pathophysiology": "La deficiencia absoluta o relativa de insulina combinada con exceso de hormonas contrarreguladoras (glucagón, catecolaminas, cortisol) activa la lipólisis masiva y la cetogénesis hepática (beta-hidroxibutirato y acetoacetato).",
+    "appearance": "El paciente presenta poliuria, polidipsia, deshidratación severa, dolor abdominal, náuseas/vómitos, aliento cetónico (manzana fermentada) y respiración profunda y rápida de Kussmaul."
+  },
+  {
+    "id": "glos-mi-estado-hiperosmolar",
+    "term": "Estado Hiperosmolar Hiperglucémico (EHH)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-dm"],
+    "category": "Urgencia Metabólica",
+    "meaning": "Crisis hiperglucémica típica de la DM2 definida por glucemia > 600 mg/dL, osmolaridad plasmática efectiva > 320 mOsm/kg y deshidratación profunda sin cetoacidosis significativa (pH > 7.30).",
+    "pathophysiology": "La insulina residual es suficiente para suprimir la lipólisis y cetogénesis, pero insuficiente para controlar la hiperglucemia; la diuresis osmótica sostenida genera déficit extremo de agua libre (8–12 L).",
+    "appearance": "Se observa en adultos mayores con mucosas secas, hipotensión, taquicardia y deterioro neurológico progresivo (obnubilación, convulsiones focales o coma) proporcional a la hiperosmolaridad."
+  },
+  {
+    "id": "glos-mi-triada-whipple",
+    "term": "Tríada de Whipple",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-dm"],
+    "category": "Criterio Diagnóstico",
+    "meaning": "Conjunto de tres criterios clínicos requeridos para confirmar un episodio verdadero de hipoglucemia.",
+    "pathophysiology": "El descenso de la glucosa plasmática (< 70 mg/dL) activa inicialmente una respuesta simpaticoadrenal de rescate y, si persiste (< 54 mg/dL), priva de sustrato energético al sistema nervioso central.",
+    "appearance": "Consiste en: 1) síntomas compatibles (temblor, diaforesis, palpitaciones o confusión/somnolencia), 2) glucemia plasmática documentada baja, y 3) resolución rápida de los síntomas tras normalizar la glucosa."
+  },
+  {
+    "id": "glos-mi-fenomeno-alba",
+    "term": "Fenómeno del Alba",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-dm"],
+    "category": "Fisiopatología Endocrina",
+    "meaning": "Elevación fisiológica de la glucemia en las primeras horas de la mañana (04:00–08:00 h) en pacientes diabéticos, sin hipoglucemia nocturna previa.",
+    "pathophysiology": "Ocurre por el pico circadiano nocturno de hormona de crecimiento (GH) y cortisol que inducen resistencia transitoria a la insulina y mayor producción hepática de glucosa.",
+    "appearance": "Se manifiesta como hiperglucemia en ayunas matutina persistente con glucemias normales o levemente elevadas a las 03:00 AM, requiriendo ajuste de la insulina basal nocturna."
+  },
+  {
+    "id": "glos-mi-iamcest",
+    "term": "IAMCEST (Infarto Agudo de Miocardio con Elevación del ST)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-ci"],
+    "category": "Síndrome Coronario Agudo",
+    "meaning": "Necrosis miocárdica aguda causada por oclusión trombótica completa y persistente de una arteria coronaria epicárdica.",
+    "pathophysiology": "La ruptura o erosión de una placa aterosclerótica vulnerable expone el núcleo lipídico trombogénico, formando un trombo oclusivo rico en fibrina que genera isquemia transmural miocárdica.",
+    "appearance": "Dolor torácico opresivo > 20 minutos con diaforesis y elevación del segmento ST >= 1–2 mm en al menos dos derivaciones contiguas del ECG, acompañado de ascenso de troponinas cardíacas."
+  },
+  {
+    "id": "glos-mi-signo-levine",
+    "term": "Signo de Levine",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-ci"],
+    "category": "Signo Clínico",
+    "meaning": "Gesto semiológico clásico en el que el paciente coloca su puño cerrado sobre el centro del esternón para describir su dolor torácico.",
+    "pathophysiology": "Refleja la naturaleza visceral profunda, opresiva y mal localizada del dolor isquémico miocárdico mediado por fibras simpáticas aferentes torácicas.",
+    "appearance": "El paciente con angina o infarto agudo señala la región retroesternal con el puño apretado o la palma abierta sobre el pecho, evitando señalar con un solo dedo."
+  },
+  {
+    "id": "glos-mi-killip-kimball",
+    "term": "Clasificación de Killip-Kimball",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-ci"],
+    "category": "Escala Pronóstica",
+    "meaning": "Sistema clínico de estratificación de riesgo y mortalidad intrahospitalaria en pacientes con infarto agudo de miocardio según el grado de insuficiencia cardíaca.",
+    "pathophysiology": "Refleja la extensión de la disfunción sistólica y diastólica ventricular izquierda tras la pérdida de masa miocárdica contráctil.",
+    "appearance": "Se divide en Killip I (sin estertores ni S3), Killip II (estertores en < 50% de campos o S3), Killip III (edema pulmonar agudo) y Killip IV (shock cardiogénico con PAS < 90 mmHg)."
+  },
+  {
+    "id": "glos-mi-sindrome-dressler",
+    "term": "Síndrome de Dressler (Pericarditis Post-IAM Tardía)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-ci"],
+    "category": "Complicación Cardiovascular",
+    "meaning": "Pericarditis inmunomediada que aparece entre 2 y 10 semanas después de un infarto agudo de miocardio o cirugía cardíaca.",
+    "pathophysiology": "La exposición de antígenos miocárdicos necróticos desencadena una reacción autoinmune con formación de autoanticuerpos y depósito de complejos inmunes en el pericardio.",
+    "appearance": "Cursa con fiebre, dolor torácico pleurítico que alivia al inclinarse hacia adelante, roce pericárdico a la auscultación, leucocitosis, VSG elevada y derrame pericárdico o pleural."
+  },
+  {
+    "id": "glos-mi-sindrome-uremico",
+    "term": "Síndrome Urémico",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-irc"],
+    "category": "Síndrome Clínico",
+    "meaning": "Conjunto de manifestaciones clínicas multisistémicas derivadas de la acumulación de toxinas urémicas cuando la tasa de filtración glomerular cae por debajo de 15 mL/min/1.73 m2.",
+    "pathophysiology": "La retención de solutos nitrogenados, alteraciones endocrinas y disfunción metabólica afectan al SNC, serosas, plaquetas, tracto gastrointestinal y médula ósea.",
+    "appearance": "Se manifiesta con anorexia, náuseas matutinas, aliento amoniacal, prurito, asterixis, encefalopatía, roce pericárdico (pericarditis urémica), escarcha urémica y equimosis por disfunción plaquetaria."
+  },
+  {
+    "id": "glos-mi-nefropatia-mesoamericana",
+    "term": "Nefropatía Mesoamericana (ERCnt)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-irc"],
+    "category": "Nefropatía Epidémica",
+    "meaning": "Enfermedad renal crónica de causas no tradicionales (no asociada a diabetes ni hipertensión) altamente prevalente en trabajadores agrícolas de zonas costeras de El Salvador y Centroamérica.",
+    "pathophysiology": "Episodios repetidos de estrés térmico, deshidratación crónica, hiperuricemia, rabdomiólisis subclínica y exposición a tóxicos producen lesión túbulo-intersticial crónica y glomeruloesclerosis isquémica.",
+    "appearance": "Afecta a varones jóvenes trabajadores de caña de azúcar con elevación progresiva de creatinina, sedimento urinario blando, proteinuria ausente o mínima (< 1 g/día) y presión arterial normal inicialmente."
+  },
+  {
+    "id": "glos-mi-hiperparatiroidismo-2",
+    "term": "Hiperparatiroidismo Secundario (TMO-ERC)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-irc"],
+    "category": "Trastorno Metabólico",
+    "meaning": "Hiperplasia y secreción excesiva de hormona paratiroidea (PTH) secundaria a la hipocalcemia, hiperfosfatemia y déficit de calcitriol propios de la ERC.",
+    "pathophysiology": "La caída de la TFG retiene fosfato y reduce la 1-alfa-hidroxilación renal de vitamina D; la hipocalcemia resultante y el FGF-23 elevado estimulan crónicamente la paratiroides, aumentando la resorción ósea.",
+    "appearance": "Bioquímicamente muestra PTH elevada, fosfato alto y calcio bajo/normal; radiológicamente puede verse osteítis fibrosa quística ('cráneo en sal y pimienta', resorción subperióstica) y calcificaciones vasculares."
+  },
+  {
+    "id": "glos-mi-ondas-t-picudas",
+    "term": "Ondas T Picudas en Hiperkalemia",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-irc"],
+    "category": "Hallazgo Electrocardiográfico",
+    "meaning": "Alteración electrocardiográfica inicial y característica de la hiperkalemia aguda (K+ > 5.5–6.0 mEq/L).",
+    "pathophysiology": "El aumento del potasio extracelular acelera la repolarización ventricular (fase 3 del potencial de acción) al incrementar la conductancia de los canales rectificadores de potasio (IKr).",
+    "appearance": "En el ECG se observan ondas T altas, estrechas, simétricas y puntiagudas ('en tienda de campaña'), principalmente en derivaciones precordiales V2–V4, que pueden progresar a QRS ancho y onda sinusoidal."
+  },
+  {
+    "id": "glos-mi-curb65",
+    "term": "Escala CURB-65",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-neu"],
+    "category": "Escala Pronóstica",
+    "meaning": "Regla de predicción clínica de 5 variables para estratificar la mortalidad a 30 días y decidir el sitio de manejo en Neumonía Adquirida en la Comunidad.",
+    "pathophysiology": "Integra marcadores de disfunción orgánica aguda (encefalopatía, hipoperfusión renal, insuficiencia respiratoria, choque) y reserva fisiológica (edad >= 65 años).",
+    "appearance": "Evalúa Confusión, Urea > 42 mg/dL, FR >= 30 rpm, Presión arterial < 90/60 mmHg y edad >= 65 años: 0–1 punto sugiere manejo ambulatorio; 2 hospitalización; >= 3 neumonía grave / UCI."
+  },
+  {
+    "id": "glos-mi-soplo-tubarico",
+    "term": "Soplo Tubárico (Respiración Bronquial)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-neu"],
+    "category": "Signo Semiológico",
+    "meaning": "Ruido respiratorio rudo, intenso y de tono alto auscultado sobre el parénquima pulmonar periférico en presencia de síndrome de condensación.",
+    "pathophysiology": "El exudado alveolar de la neumonía reemplaza el aire por líquido y células, convirtiendo el pulmón en un medio sólido homogéneo que transmite directamente el sonido turbulento de la tráquea y bronquios.",
+    "appearance": "A la auscultación se escucha un sonido similar al que se percibe sobre la tráquea, con fase espiratoria audible igual o mayor que la inspiratoria, acompañado de matidez y egofonía."
+  },
+  {
+    "id": "glos-mi-empiema",
+    "term": "Empiema Pleural",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-neu"],
+    "category": "Complicación Infecciosa",
+    "meaning": "Acumulación de pus franco o presencia de bacterias en el espacio pleural, habitualmente como complicación de una neumonía bacteriana.",
+    "pathophysiology": "La invasión bacteriana directa de la cavidad pleural induce migración masiva de neutrófilos, consumo de glucosa, producción de ácido láctico (caída del pH) y depósito de fibrina con tabicamiento.",
+    "appearance": "En la toracocentesis se obtiene líquido purulento o turbio con pH < 7.20, glucosa < 40 mg/dL, LDH > 1,000 UI/L o tinción de Gram/cultivo positivo; requiere drenaje con tubo pleural."
+  },
+  {
+    "id": "glos-mi-shunt-intrapulmonar",
+    "term": "Shunt Intrapulmonar (Cortocircuito Derecha-Izquierda)",
+    "areaIds": ["medicina-interna"],
+    "topicIds": ["mi-neu"],
+    "category": "Fisiopatología Respiratoria",
+    "meaning": "Paso de sangre venosa mixta a través de capilares pulmonares que perfunden alvéolos completamente colapsados o llenos de exudado sin ventilación (relación V/Q = 0).",
+    "pathophysiology": "Al estar el alvéolo ocupado por exudado inflamatorio en la neumonía, el oxígeno inspirado no logra difundir hacia la sangre capilar, produciendo hipoxemia refractaria parcial a la FiO2 elevada.",
+    "appearance": "Clínicamente se manifiesta como hipoxemia marcada (PaO2 baja, gradiente alvéolo-arterial elevado) que mejora solo parcialmente con oxígeno suplementario si el cortocircuito es extenso."
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "topicId": "ped-nac",
+  "areaId": "pediatria",
+  "title": "Neumonía Adquirida en la Comunidad (NAC), Derrame Pleural y Empiema",
+  "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Caps. 428 y 429",
+  "estimatedMinutes": 60,
+  "learningObjectives": [
+    "Identificar los agentes etiológicos de la NAC pediátrica según el grupo etario y el estado de vacunación.",
+    "Aplicar los puntos de corte de taquipnea de la OMS por edad y los criterios de gravedad y hospitalización.",
+    "Prescribir la antibioticoterapia empírica ambulatoria y hospitalaria óptima con dosis exactas por peso.",
+    "Diagnosticar y clasificar el derrame pleural paraneumónico y el empiema (criterios bioquímicos del líquido pleural) e indicar drenaje torácico o fibrinólisis."
+  ],
+  "sections": [
+    {
+      "id": "ped-nac-etiologia",
+      "heading": "1. Etiología por Grupo Etario (Cap. 428)",
+      "contentMarkdown": "La etiología de la **neumonía adquirida en la comunidad (NAC)** en pediatría depende estrechamente de la edad del paciente:\n- **Recién nacidos (<1 mes)**: *Streptococcus agalactiae* (grupo B), bacilos gramnegativos entéricos (*E. coli*, *Klebsiella*), *Listeria monocytogenes*, *Chlamydia trachomatis* (inicio 2-12 sem, conjuntivitis previa, tos en staccato, eosinofilia, afebril).\n- **Lactantes de 1 a 3 meses**: Virus respiratorios (VSR, parainfluenza), *C. trachomatis*, *S. pneumoniae*, *Bordetella pertussis*.\n- **Lactantes y preescolares (3 meses a 5 años)**: **Virus respiratorios** (causa global más común: VSR, metaneumovirus, parainfluenza, influenza, adenovirus); entre bacterias predomina ***Streptococcus pneumoniae*** (causa bacteriana más frecuente en todas las edades fuera del período neonatal), seguido de *S. aureus* y *H. influenzae*.\n- **Escolares y adolescentes (>5 años)**: ***Mycoplasma pneumoniae*** y *Chlamydophila pneumoniae* (neumonía atípica), junto con ***S. pneumoniae***.",
+      "clinicalPearls": [
+        "La neumonía afebril del lactante de 3 a 12 semanas con antecedente de conjuntivitis neonatal y tos en accesos ('staccato') es clásica de Chlamydia trachomatis; se trata con eritromicina o azitromicina.",
+        "La vacuna conjugada antineumocócica (PCV13) y anti-Hib han disminuido drásticamente la NAC bacteriana invasiva, aunque persisten serotipos no vacunales productores de empiema (ej. serotipo 19A, 3)."
+      ]
+    },
+    {
+      "id": "ped-nac-diagnostico",
+      "heading": "2. Diagnóstico Clínico, Taquipnea OMS y Criterios de Hospitalización",
+      "contentMarkdown": "La **taquipnea** es el signo clínico más sensible para detectar neumonía en niños según la OMS:\n- **< 2 meses**: >= **60 rpm**\n- **2 a 11 meses**: >= **50 rpm**\n- **1 a 5 años**: >= **40 rpm**\n- **> 5 años**: >= **20-30 rpm**\n\nLa **radiografía de tórax** NO es necesaria de rutina en pacientes con NAC leve manejados ambulatoriamente; se solicita ante sospecha de complicaciones (derrame), fracaso terapéutico a las 48-72 h, hospitalización o duda diagnóstica.\n\n### Criterios de Hospitalización en NAC Pediátrica\n1. Edad **< 3 meses** (alto riesgo de apnea y sepsis).\n2. Hipoxemia (**SatO2 < 90-92%** respirando aire ambiente).\n3. Dificultad respiratoria moderada-grave (tiraje subcostal/intercostal marcado, aleteo nasal, quejido, cianosis, apnea).\n4. Incapacidad para tolerar vía oral o hidratación, aspecto tóxico, o falla al tratamiento ambulatorio en 48-72 h.\n5. Presencia de derrame pleural, absceso o comorbilidades graves."
+    },
+    {
+      "id": "ped-nac-tratamiento",
+      "heading": "3. Manejo Terapéutico de la NAC",
+      "contentMarkdown": "### Manejo Ambulatorio (NAC no grave)\n- **< 5 años (presumible viral)**: Manejo de soporte sin antibióticos si el cuadro es leve y sin consolidación lobar.\n- **< 5 años (presumible bacteriana / *S. pneumoniae*)**: **Amoxicilina 90 mg/kg/día** VO dividida cada 12 h por **5-7 días** (máx 4 g/día).\n- **>= 5 años**: **Amoxicilina 90 mg/kg/día** si sospecha típica; añadir o usar **Azitromicina** (10 mg/kg el día 1, luego 5 mg/kg/día días 2-5) si cuadro atípico (*Mycoplasma*).\n\n### Manejo Hospitalario\n- **Completamente vacunado (sin riesgo de SARM)**: **Ampicilina 150-200 mg/kg/día** IV cada 6 h (o Penicilina G sódica).\n- **No vacunado / áreas con alta resistencia / enfermedad grave**: **Ceftriaxona 50-100 mg/kg/día** IV cada 12-24 h (o cefotaxima 150 mg/kg/día).\n- **Sospecha de *Staphylococcus aureus* resistente a meticilina (SARM)** (neumonía necrosante, empiema, neumatoceles, sepsis): Añadir **Vancomicina 40-60 mg/kg/día** IV cada 6 h o **Clindamicina 40 mg/kg/día** IV cada 6-8 h."
+    },
+    {
+      "id": "ped-nac-derrame-empiema",
+      "heading": "4. Derrame Pleural Paraneumónico y Empiema (Cap. 429)",
+      "contentMarkdown": "El **derrame paraneumónico** ocurre en hasta 40% de las NAC hospitalizadas y evoluciona en tres fases: **exudativa** (líquido libre estéril), **fibrinopurulenta** (invasión bacteriana, depósito de fibrina, tabicamiento = empiema) y **organizativa** (corteza fibrosa que atrapa el pulmón).\n\nSospechar ante fiebre persistente >48-72 h tras iniciar antibiótico adecuado, matidez a la percusión, abolición del murmullo vesicular y desviación mediastínica contralateral. La **ecografía torácica** es el estudio de elección para cuantificar el derrame y detectar septos o loculaciones.\n\n### Indicaciones de Drenaje Torácico (Tubo de Toracostomía)\n- Presencia de **pus macroscópico** o tinción de Gram/cultivo positivo.\n- **pH pleural < 7.20**, **glucosa pleural < 40-60 mg/dL** o **LDH > 1,000 UI/L**.\n- Derrame moderado-grande (>10 mm en Rx en decúbito o >1/4-1/2 del hemitórax) con compromiso respiratorio.\n\nEn derrames tabicados/loculados, se indica **fibrinólisis intrapleural** (alteplasa / uroquinasa a través del tubo torácico) o **cirugía toracoscópica videoasistida (VATS)**.",
+      "tables": [
+        {
+          "headers": [
+            "Estadio del Derrame",
+            "Características del Líquido Pleural",
+            "Conducta Terapéutica"
+          ],
+          "rows": [
+            [
+              "Exudativo (Simple)",
+              "Claro, pH > 7.20, glucosa > 60 mg/dL, LDH < 1000, Gram negativo",
+              "Antibióticos IV; toracocentesis si tamaño moderado/duda"
+            ],
+            [
+              "Fibrinopurulento (Empiema)",
+              "Turbio o pus, pH < 7.20, glucosa < 40-60 mg/dL, LDH > 1000, septos en eco",
+              "Antibióticos IV + tubo de toracostomía + fibrinolíticos intrapleurales o VATS"
+            ],
+            [
+              "Organizativo",
+              "Corteza pleural rígida, pulmón atrapado",
+              "Decorticación quirúrgica (VATS o toracotomía)"
+            ]
+          ]
+        }
+      ],
+      "redFlags": [
+        "La aparición de neumatoceles de paredes finas y empiema rápidamente progresivo en un lactante sugiere fuertemente infección por Staphylococcus aureus."
+      ]
+    }
+  ]
+}

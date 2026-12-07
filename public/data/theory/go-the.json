@@ -1,0 +1,67 @@
+{
+  "topicId": "go-the",
+  "areaId": "ginecologia-obstetricia",
+  "title": "Trastornos Hipertensivos del Embarazo (THE)",
+  "bibliography": "Protocolos para la atención integral de hemorragia posparto, trastornos hipertensivos del embarazo y sepsis en obstetricia, MINSAL 2024, Acuerdo Ejecutivo 1473-13052024_v1",
+  "estimatedMinutes": 65,
+  "learningObjectives": [
+    "Clasificar los cuatro trastornos hipertensivos del embarazo según MINSAL 2024 / ACOG.",
+    "Diagnosticar preeclampsia con y sin criterios de gravedad y el síndrome HELLP.",
+    "Indicar profilaxis primaria de preeclampsia con ácido acetilsalicílico (AAS) en gestantes de alto riesgo.",
+    "Manejar la crisis hipertensiva (>=160/110 mmHg) con labetalol, hidralazina o nifedipino y administrar sulfato de magnesio (esquema Zuspan) vigilando signos de toxicidad."
+  ],
+  "sections": [
+    {
+      "id": "go-the-clasificacion",
+      "heading": "1. Clasificación y Criterios Diagnósticos (MINSAL 2024)",
+      "contentMarkdown": "Los **Trastornos Hipertensivos del Embarazo (THE)** constituyen una de las principales causas de morbimortalidad materna y perinatal. Se define **hipertensión en el embarazo** como **PAS >= 140 mmHg y/o PAD >= 90 mmHg** en al menos dos tomas separadas por >= 4 horas (o una sola toma >= 160/110 mmHg confirmada en 15 minutos).\n\n### Cuatro Categorías Principales\n1. **Hipertensión Crónica**: Presente antes del embarazo o antes de las **20 semanas** de gestación (o persiste >12 semanas posparto).\n2. **Hipertensión Gestacional**: PA >= 140/90 mmHg después de las **20 semanas**, **sin proteinuria** y **sin criterios de gravedad**.\n3. **Preeclampsia (PE) — Eclampsia**: PA >= 140/90 mmHg después de las **20 semanas** + **proteinuria significativa** (>= 300 mg/24 h, índice proteína/creatinina >= 0.3, o tira reactiva >= 2+) **O**, en ausencia de proteinuria, **disfunción de órgano blanco** (criterios de gravedad).\n4. **Hipertensión Crónica con Preeclampsia Sobreagregada**: Empeoramiento súbito de PA, aparición de proteinuria o criterios de gravedad después de las 20 semanas en paciente con HTA crónica.",
+      "tables": [
+        {
+          "headers": [
+            "Criterio de Gravedad en Preeclampsia",
+            "Definición / Umbral Diagnóstico"
+          ],
+          "rows": [
+            [
+              "Hipertensión grave",
+              "PAS >= 160 mmHg y/o PAD >= 110 mmHg (confirmada en minutos)"
+            ],
+            [
+              "Trombocitopenia",
+              "Plaquetas < 100,000 /mm3"
+            ],
+            [
+              "Disfunción hepática",
+              "AST o ALT >= 2 veces el límite superior normal, o dolor epigástrico/CSD persistente"
+            ],
+            [
+              "Insuficiencia renal",
+              "Creatinina sérica > 1.1 mg/dL o duplicación de la creatinina basal"
+            ],
+            [
+              "Edema agudo de pulmón",
+              "Disnea, crepitantes, hipoxemia"
+            ],
+            [
+              "Síntomas neurológicos / visuales",
+              "Cefalea intensa refractaria, escotomas, fotopsias, visión borrosa, hiperreflexia/clonus"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go-the-hellp-prevencion",
+      "heading": "2. Síndrome HELLP y Prevención con AAS",
+      "contentMarkdown": "### Síndrome HELLP (Variante Grave de Preeclampsia)\nCriterios diagnósticos de **Tennessee**:\n- **H (Hemólisis)**: Esquistocitos en frotis, **LDH >= 600 UI/L**, bilirrubina total >= 1.2 mg/dL.\n- **EL (Enzimas hepáticas elevadas)**: **AST o ALT >= 70 UI/L** (o >= 2x LSN).\n- **LP (Plaquetas bajas)**: **Plaquetas < 100,000 /mm3**.\n\n### Prevención Primaria en Alto Riesgo\nEn gestantes con >= 1 factor de alto riesgo (preeclampsia previa, embarazo múltiple, HTA crónica, DM1/DM2, enfermedad renal, LES/SAF) o >= 2 factores moderados (nuliparidad, IMC >=30, edad >=35 años): iniciar **Ácido Acetilsalicílico (AAS) 100-150 mg VO cada noche** desde las **12-16 semanas** hasta las **36 semanas** de gestación."
+    },
+    {
+      "id": "go-the-manejo",
+      "heading": "3. Manejo Antihipertensivo y Sulfato de Magnesio",
+      "contentMarkdown": "### Crisis Hipertensiva (PA >= 160/110 mmHg — Urgencia Materna)\nObjetivo: reducir la PA en 30-60 minutos a un rango seguro (**140-150 / 90-100 mmHg**) para prevenir ECV hemorrágico materno, evitando descensos bruscos que comprometan la perfusión uteroplacentaria.\n- **Labetalol IV**: Bolo inicial **20 mg IV** lento; si persiste a los 10 min, **40 mg**, luego **80 mg** cada 10 min (máx acumulado 220-300 mg). Contraindicado en asma, bradicardia, bloqueo AV.\n- **Hidralazina IV**: **5 mg IV** lento; repetir **5-10 mg IV** cada 20 min según respuesta (máx 20-30 mg).\n- **Nifedipino VO (liberación inmediata)**: **10 mg VO**; repetir 10-20 mg cada 20-30 min (máx 50 mg en 1 h). Nunca vía sublingual.\n*(En HTA crónica/gestacional no grave para mantenimiento ambulatorio: **alfametildopa**, **labetalol VO** o **nifedipino XR**. Los **IECA, ARA-II y atenolol están CONTRAINDICADOS** en el embarazo por teratogenicidad).* \n\n### Neuroprotección y Prevención/Tratamiento de Eclampsia: Sulfato de Magnesio (MgSO4)\nIndicado en **toda preeclampsia con criterios de gravedad** y en **eclampsia** (es superior a fenitoína y diazepam).\n- **Esquema Zuspan (IV)**:\n  - **Dosis de carga**: **4 a 6 g IV** diluidos en 100 mL de SSN/D5% a pasar en **15-20 minutos**.\n  - **Mantenimiento**: **1 a 2 g/hora en infusión IV continua** hasta **24 horas posparto** o tras la última convulsión.\n  - *Si recurre convulsión*: Bolo adicional de **2 g IV** en 5-10 min.\n- **Vigilancia clínica horaria obligatoria**:\n  1. **Reflejos osteotendinosos (rotuliano)** presentes (su abolición es el primer signo de toxicidad a 8-10 mEq/L).\n  2. **Frecuencia respiratoria >= 16 rpm** (depresión respiratoria a 12-15 mEq/L).\n  3. **Diuresis >= 30 mL/h** (eliminación exclusivamente renal).\n- **Antídoto ante intoxicación por MgSO4**: Suspender infusión y administrar **Gluconato de Calcio al 10% 1 g (10 mL) IV lento en 3-5 minutos**.\n\n### Finalización del Embarazo (Único Tratamiento Definitivo)\n- **HTA gestacional o PE sin gravedad**: Inducción/finalización a las **37 semanas**.\n- **PE con criterios de gravedad**: Estabilización materna (MgSO4 + antihipertensivos + maduración pulmonar si <34 sem) y finalización a partir de las **34 semanas**; o **inmediata** (a cualquier edad gestacional tras estabilizar) ante eclampsia, HELLP, edema pulmonar, CID, DPPNI o estado fetal no tranquilizador.",
+      "redFlags": [
+        "La abolición del reflejo rotuliano precede a la depresión respiratoria y al paro cardíaco en la intoxicación por sulfato de magnesio; suspender la infusión de inmediato y administrar gluconato de calcio al 10%."
+      ]
+    }
+  ]
+}

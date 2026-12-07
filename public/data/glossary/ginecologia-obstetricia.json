@@ -1,0 +1,228 @@
+[
+  {
+    "id": "glos-go-nacer-carino",
+    "term": "Pinzamiento Oportuno del Cordón Umbilical",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-nacer",
+      "go-parto"
+    ],
+    "category": "Normativa / Procedimiento",
+    "meaning": "Espera de 1 a 3 minutos tras el nacimiento (o hasta el cese de las pulsaciones del cordón) antes de pinzar y cortar el cordón umbilical en recién nacidos vigorosos.",
+    "pathophysiology": "Permite la transfusión placentaria fisiológica de 80-100 mL de sangre rica en eritrocitos y hierro hacia el neonato, incrementando las reservas férricas y estabilizando la transición cardiopulmonar.",
+    "appearance": "El recién nacido permanece sobre el abdomen o pecho materno en contacto piel con piel mientras el cordón umbilical late visiblemente y luego se colapsa y blanquea antes del pinzamiento."
+  },
+  {
+    "id": "glos-go-kristeller",
+    "term": "Maniobra de Kristeller (Proscrita)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-nacer",
+      "go-parto"
+    ],
+    "category": "Normativa",
+    "meaning": "Presión manual externa ejercida sobre el fondo uterino durante el período expulsivo para intentar acelerar el nacimiento; práctica expresamente prohibida por la Ley Nacer con Cariño.",
+    "pathophysiology": "Genera picos suprafisiológicos de presión intrauterina que pueden provocar rotura uterina, desprendimiento prematuro de placenta, desgarros perineales graves y traumatismo cerebral fetal.",
+    "appearance": "Compresión violenta del abdomen superior materno con los antebrazos o puños durante la contracción; constituye violencia obstétrica e infracción legal en El Salvador."
+  },
+  {
+    "id": "glos-go-contacto-piel",
+    "term": "Contacto Piel con Piel Inmediato",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-nacer"
+    ],
+    "category": "Normativa / Cuidado Neonatal",
+    "meaning": "Colocación del recién nacido desnudo en posición prona directamente sobre el torso desnudo de su madre inmediatamente tras el nacimiento durante al menos la primera hora de vida.",
+    "pathophysiology": "Regula la temperatura y glucemia neonatal, reduce el cortisol de estrés, coloniza al RN con flora materna benigna y estimula la liberación de oxitocina materna (eyección láctea y retracción uterina).",
+    "appearance": "Recién nacido secado suavemente (cubierto con manta tibia y gorro), alerta y tranquilo sobre el pecho materno, iniciando búsqueda espontánea del pezón dentro de los primeros 60 minutos."
+  },
+  {
+    "id": "glos-go-indice-choque",
+    "term": "Índice de Choque Obstétrico (IC)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-hpp"
+    ],
+    "category": "Semiología / Urgencias",
+    "meaning": "Cociente entre la frecuencia cardíaca y la presión arterial sistólica (FC / PAS); predictor temprano de hipovolemia aguda en hemorragia posparto (normal 0.5-0.7; alerta >=0.9; grave >=1.0-1.1).",
+    "pathophysiology": "La hipervolemia fisiológica del embarazo mantiene la PAS normal hasta pérdidas del 25-30%; la taquicardia compensatoria eleva el numerador mucho antes de que aparezca hipotensión manifiesta.",
+    "appearance": "Paciente puérpera con sangrado vaginal que aún conserva PA 100/65 mmHg pero presenta FC 115 lpm (IC = 1.15), indicando choque hipovolémico grave inminente que exige activar Código Rojo."
+  },
+  {
+    "id": "glos-go-atonia-uterina",
+    "term": "Atonía Uterina",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-hpp"
+    ],
+    "category": "Patología",
+    "meaning": "Falla del miometrio para contraerse y retraerse eficazmente tras el alumbramiento; representa el 70% de los casos de hemorragia posparto (primera de las '4 T').",
+    "pathophysiology": "Sin la contracción de las fibras musculares entrelazadas ('ligaduras vivientes de Pinard'), las arterias espirales del lecho placentario permanecen abiertas causando sangrado profuso continuo.",
+    "appearance": "Al palpar el abdomen se percibe un útero blando, aumentado de tamaño y por encima del ombligo, asociado a salida abundante de sangre roja y coágulos por vía vaginal."
+  },
+  {
+    "id": "glos-go-balon-bakri",
+    "term": "Balón Intrauterino de Bakri",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-hpp"
+    ],
+    "category": "Procedimiento",
+    "meaning": "Dispositivo de silicona que se inserta en la cavidad uterina y se insufla con 300-500 mL de solución salina para cohibir la hemorragia posparto refractaria a uterotónicos.",
+    "pathophysiology": "Ejerce presión hidrostática centrífuga directa contra la pared endometrial y las arterias espirales sangrantes, superando la presión arterial capilar y venosa hasta lograr hemostasia.",
+    "appearance": "Catéter intrauterino distendido visible por ecografía que detiene el sangrado activo a través de su canal de drenaje central tras su llenado y taponamiento vaginal."
+  },
+  {
+    "id": "glos-go-acido-tranexamico",
+    "term": "Ácido Tranexámico en HPP (Ensayo WOMAN)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-hpp"
+    ],
+    "category": "Farmacología",
+    "meaning": "Agente antifibrinolítico administrado a dosis de 1 g IV lento dentro de las primeras 3 horas del diagnóstico de hemorragia posparto para reducir la mortalidad por sangrado.",
+    "pathophysiology": "Bloquea de forma reversible los sitios de unión de la lisina en el plasminógeno, impidiendo su conversión a plasmina y evitando la lisis prematura del coágulo de fibrina.",
+    "appearance": "Se administra como coadyuvante junto con uterotónicos desde el minuto cero del Código Rojo; estabiliza el coágulo en el lecho placentario sin aumentar el riesgo tromboembólico."
+  },
+  {
+    "id": "glos-go-preeclampsia",
+    "term": "Preeclampsia con Criterios de Gravedad",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-the"
+    ],
+    "category": "Patología",
+    "meaning": "Trastorno hipertensivo >=20 semanas de gestación con PA >=160/110 mmHg o disfunción de órgano blanco (plaquetas <100,000, AST/ALT >=2x, Cr >1.1, edema pulmonar o síntomas neurológicos/visuales).",
+    "pathophysiology": "Placentación anómala con invasión trofoblástica deficiente de las arterias espirales que induce isquemia placentaria, liberación de factores antiangiogénicos (sFlt-1) y disfunción endotelial sistémica.",
+    "appearance": "Gestante con hipertensión severa, cefalea frontal pulsátil, fosfenos/escotomas, dolor epigástrico en barra (signo de Chaussier) e hiperreflexia osteotendinosa con clonus."
+  },
+  {
+    "id": "glos-go-hellp",
+    "term": "Síndrome HELLP",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-the"
+    ],
+    "category": "Patología",
+    "meaning": "Variante grave de preeclampsia definida por Hemólisis (LDH >=600 UI/L, esquistocitos), Elevación de enzimas hepáticas (AST/ALT >=70 UI/L) y Plaquetopenia (<100,000/mm3).",
+    "pathophysiology": "Daño endotelial microvascular generalizado con depósito de fibrina en sinusoides hepáticos (necrosis periportal y hematoma subcapsular) y destrucción mecánica de eritrocitos y plaquetas.",
+    "appearance": "Gestante del tercer trimestre o puérpera con dolor intenso en epigastrio o hipocondrio derecho, náuseas, malestar general, ictericia leve y orina colúrica."
+  },
+  {
+    "id": "glos-go-sulfato-magnesio",
+    "term": "Sulfato de Magnesio (Esquema Zuspan)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-the"
+    ],
+    "category": "Farmacología",
+    "meaning": "Fármaco de elección para prevenir y tratar convulsiones eclámpticas: dosis de carga 4-6 g IV en 15-20 min seguida de mantenimiento a 1-2 g/h IV.",
+    "pathophysiology": "Actúa como antagonista no competitivo de los receptores NMDA cerebrales, bloquea canales de calcio presinápticos disminuyendo la liberación de acetilcolina y produce vasodilatación cerebral.",
+    "appearance": "Requiere vigilancia horaria estricta de reflejo rotuliano, frecuencia respiratoria (>=16 rpm) y diuresis (>=30 mL/h); su toxicidad se revierte con gluconato de calcio al 10% (1 g IV)."
+  },
+  {
+    "id": "glos-go-omsofa",
+    "term": "SOFA Obstétrico Modificado (omSOFA)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-sepsis"
+    ],
+    "category": "Diagnóstico",
+    "meaning": "Escala de evaluación de falla orgánica adaptada a los cambios fisiológicos del embarazo para diagnosticar sepsis materna (incremento >= 2 puntos ante infección).",
+    "pathophysiology": "Ajusta los umbrales de creatinina, presión arterial media y recuento plaquetario/respiratorio a la fisiología gestacional para evitar falsos negativos o diagnósticos tardíos.",
+    "appearance": "Herramienta de puntaje clínico-laboratorial aplicada ante fiebre o sospecha infecciosa en gestantes/puérperas para activar inmediatamente el paquete de la Hora Dorada."
+  },
+  {
+    "id": "glos-go-corioamnionitis",
+    "term": "Corioamnionitis (Infección Intraamniótica)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-sepsis"
+    ],
+    "category": "Patología",
+    "meaning": "Infección aguda de las membranas ovulares, líquido amniótico, placenta o decidua, manifestada por fiebre materna >=38 °C más taquicardia materna/fetal, sensibilidad uterina o líquido fétido.",
+    "pathophysiology": "Ascenso polimicrobiano cervicovaginal (Ureaplasma, Mycoplasma, E. coli, SGB, anaerobios) tras rotura de membranas que desencadena respuesta inflamatoria fetal y materna.",
+    "appearance": "Gestante febril con útero doloroso a la palpación, taquicardia fetal sostenida (>160 lpm) y salida de líquido amniótico turbio o maloliente; requiere antibióticos IV y finalización del embarazo."
+  },
+  {
+    "id": "glos-go-endometritis",
+    "term": "Endometritis Posparto",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-sepsis"
+    ],
+    "category": "Patología",
+    "meaning": "Infección polimicrobiana de la decidua y miometrio tras el parto o cesárea (principal causa de fiebre puerperal), caracterizada por fiebre, dolor uterino y loquios fétidos.",
+    "pathophysiology": "Inoculación de flora cervicovaginal mixta (aerobios y anaerobios) en el lecho placentario traumatizado, favorecida por cesárea, rotura prolongada de membranas o múltiples tactos.",
+    "appearance": "Puérpera en los días 2-5 posparto con fiebre >38 °C, escalofríos, útero blando, subinvolucionado y doloroso a la movilización, y loquios purulentos de mal olor."
+  },
+  {
+    "id": "glos-go-movimientos-cardinales",
+    "term": "Movimientos Cardinales del Parto",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-parto"
+    ],
+    "category": "Fisiología",
+    "meaning": "Secuencia de 7 adaptaciones mecánicas del feto en presentación de vértice: encajamiento, descenso, flexión, rotación interna, extensión, rotación externa y expulsión.",
+    "pathophysiology": "Permiten que los diámetros menores de la cabeza y hombros fetales (suboccipitobregmático 9.5 cm) se alineen con los diámetros mayores de cada plano pélvico.",
+    "appearance": "Durante el tacto y la atención del expulsivo se observa el descenso del occipucio rotando hacia el pubis, la coronación con extensión cefálica y la restitución externa hacia un muslo materno."
+  },
+  {
+    "id": "glos-go-desaceleracion-tardia",
+    "term": "Desaceleraciones Tardías de la FCF",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-parto"
+    ],
+    "category": "Monitoreo Fetal",
+    "meaning": "Disminuciones graduales y simétricas de la frecuencia cardíaca fetal cuyo inicio, nadir y recuperación ocurren después del inicio, acmé y fin de la contracción uterina.",
+    "pathophysiology": "Reflejan hipoxemia fetal por insuficiencia uteroplacentaria aguda durante la contracción (disminución del flujo intervelloso) que estimula quimiorreceptores fetales.",
+    "appearance": "En el registro cardiotocográfico se ven caídas suaves en 'U' desfasadas a la derecha respecto a la curva de contracción; si son recurrentes con variabilidad ausente (Categoría III) indican acidemia fetal."
+  },
+  {
+    "id": "glos-go-schultze-duncan",
+    "term": "Mecanismos de Schultze y Duncan",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-parto"
+    ],
+    "category": "Fisiología",
+    "meaning": "Las dos formas fisiológicas de desprendimiento placentario en la tercera etapa del parto: central con cara fetal brillante primero (Schultze, 80%) o marginal con cara materna primero (Duncan, 20%).",
+    "pathophysiology": "En Schultze se forma un hematoma retroplacentario central que invierte el saco; en Duncan la placenta se separa por un borde permitiendo salida continua de sangre antes de su expulsión.",
+    "appearance": "En el mecanismo de Schultze aparece primero la superficie fetal lisa con inserción del cordón seguida de un coágulo oscuro; en Duncan aparece la cara materna rugosa de cotiledones sangrantes."
+  }
+]

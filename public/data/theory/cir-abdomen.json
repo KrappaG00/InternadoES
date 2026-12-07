@@ -1,0 +1,90 @@
+{
+  "topicId": "cir-abdomen",
+  "areaId": "cirugia",
+  "title": "Abdomen Agudo",
+  "bibliography": "Abdomen Agudo_Cap46_Sabiston Cirugía 21a Edición",
+  "estimatedMinutes": 60,
+  "learningObjectives": [
+    "Diferenciar los tres tipos fisiopatológicos de dolor abdominal (visceral, parietal y referido) y su correlato embriológico.",
+    "Evaluar sistemáticamente al paciente con abdomen agudo mediante anamnesis dirigida, exploración física y signos clásicos.",
+    "Distinguir las etiologías quirúrgicas urgentes (apendicitis, colecistitis, perforación visceral, obstrucción intestinal, isquemia mesentérica) de las causas médicas que simulan abdomen agudo.",
+    "Seleccionar los estudios de laboratorio e imagen óptimos según la sospecha topográfica (ecografía, TAC abdominal con contraste, radiografía).",
+    "Establecer el manejo inicial preoperatorio (reanimación hídrica, SNG, analgesia, antibioticoterapia empírica) sin retrasar la intervención quirúrgica."
+  ],
+  "sections": [
+    {
+      "id": "definicion-fisiopatologia",
+      "heading": "1. Definición y Fisiopatología del Dolor Abdominal",
+      "contentMarkdown": "El **abdomen agudo** se define como un síndrome clínico caracterizado por dolor abdominal de inicio súbito o progresivo (usualmente < 7 días) que requiere una decisión terapéutica rápida (médica o quirúrgica de urgencia). Según Sabiston Cap. 46, el dolor abdominal se clasifica en tres tipos:\n\n1. **Dolor Visceral:** Originado por distensión de víscera hueca, isquemia o tracción mesentérica (fibras C amielínicas). Es sordo, mal localizado y percibido en la línea media según el origen embriológico: **intestino anterior** (estómago, duodeno proximal, vía biliar, páncreas) -> **epigastrio**; **intestino medio** (duodeno distal a 2/3 proximales de colon transverso, apéndice) -> **región periumbilical**; **intestino posterior** (colon distal, recto) -> **hipogastrio**.\n2. **Dolor Parietal (Somático):** Irritación química o bacteriana del peritoneo parietal (fibras A-delta mielinizadas). Es agudo, intenso, bien localizado en el sitio anatómico afectado, empeora con la tos o el movimiento y produce defensa muscular involuntaria.\n3. **Dolor Referido:** Percibido en un sitio distante al órgano afectado por convergencia de neuronas aferentes en la médula espinal (ej. irritación diafragmática por sangre/aire -> dolor en hombro izquierdo [signo de Kehr] o derecho; cólico biliar -> escápula derecha).",
+      "clinicalPearls": [
+        "La migración clásica del dolor en apendicitis (periumbilical inicial -> fosa ilíaca derecha) refleja el paso de inflamación visceral apendicular a irritación del peritoneo parietal.",
+        "La administración de analgesia opioide titulable (morfina o fentanilo) en urgencias NO enmascara los signos peritoneales ni aumenta errores diagnósticos; facilita el examen físico."
+      ]
+    },
+    {
+      "id": "evaluacion-clinica-signos",
+      "heading": "2. Evaluación Clínica y Signos Clásicos",
+      "contentMarkdown": "La exploración física debe ser metódica (inspección, auscultación antes de percusión y palpación, tacto rectal/pélvico cuando corresponda) buscando cicatrices previas (principal causa de obstrucción por bridas), hernias incarceradas y signos de irritación peritoneal.\n\n**Signos semiológicos clave:**\n- **Signo de Blumberg (rebote):** Dolor agudo al descomprimir bruscamente la pared abdominal; indica irritación peritoneal.\n- **Signo de Rovsing:** Dolor en fosa ilíaca derecha (FID) al palpar la fosa ilíaca izquierda (sugiere apendicitis).\n- **Signo del Psoas:** Dolor en FID al extender pasivamente la cadera derecha (apéndice retrocecal).\n- **Signo del Obturador:** Dolor hipogástrico al rotar internamente el muslo flexionado (apéndice pélvico).\n- **Signo de Murphy:** Detención súbita de la inspiración por dolor al palpar el hipocondrio derecho (colecistitis aguda).\n- **Signo de Jobert:** Pérdida de la matidez hepática reemplazada por timpanismo (neumoperitoneo por perforación de víscera hueca).",
+      "tables": [
+        {
+          "headers": ["Cuadrante / Región", "Causas Quirúrgicas Principales", "Causas Médicas / Ginecológicas a Descartar"],
+          "rows": [
+            ["Hipocondrio Derecho", "Colecistitis aguda, colangitis, absceso hepático", "Neumonía basal derecha, hepatitis aguda, pielonefritis"],
+            ["Epigastrio", "Úlcera péptica perforada, pancreatitis aguda, isquemia mesentérica", "IAM de cara inferior, ERGE, cetoacidosis diabética"],
+            ["Hipocondrio Izquierdo", "Ruptura esplénica, infarto esplénico, perforación gástrica", "Neumonía basal izquierda, pancreatitis de cola"],
+            ["Fosa Ilíaca Derecha", "Apendicitis aguda, diverticulitis cecal, hernia inguinal incarcerada", "Embarazo ectópico roto, torsión ovárica, EPI, adenitis mesentérica, litiasis ureteral"],
+            ["Fosa Ilíaca Izquierda", "Diverticulitis aguda sigmoidea, vólvulo sigmoide", "Embarazo ectópico, torsión ovárica, colitis isquémica"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apendicitis-colecistitis",
+      "heading": "3. Apendicitis Aguda y Patología Biliar Aguda",
+      "contentMarkdown": "**Apendicitis Aguda:** Causa más frecuente de abdomen agudo quirúrgico. Desencadenada por obstrucción luminal (fecalito en adultos, hiperplasia linfoide en niños). Clínica: anorexia, dolor periumbilical que migra a FID, náuseas/vómitos posteriores al dolor y febrícula. La **Escala de Alvarado** (MANTRELS, 10 puntos) ayuda a estratificar riesgo: >= 7 alta probabilidad. Imagen de elección en adultos: **TC abdominal con contraste**; en niños y embarazadas: **ecografía abdominal** (apéndice > 6 mm, no compresible). Tratamiento: apendicectomía (laparoscópica de elección) + profilaxis antibiótica.\n\n**Colecistitis Aguda:** Inflamación vesicular por obstrucción persistente del conducto cístico (90–95% litiásica). Dolor en HD > 6 horas, fiebre, leucocitosis y Murphy positivo. Estudio inicial de elección: **ecografía abdominal** (litiasis, pared vesicular > 3–4 mm, líquido pericolecístico, Murphy ecográfico). Tratamiento: hidratación, analgesia, antibióticos (ceftriaxona + metronidazol o piperacilina-tazobactam según gravedad) y **colecistectomía laparoscópica temprana** (idealmente < 72 horas).",
+      "redFlags": [
+        "Tríada de Charcot (fiebre, ictericia, dolor en HD) indica colangitis aguda; si se suma hipotensión y alteración del estado mental (Péntada de Reynolds) requiere descompresión biliar urgente (CPRE)."
+      ]
+    },
+    {
+      "id": "obstruccion-perforacion",
+      "heading": "4. Obstrucción Intestinal y Perforación de Víscera Hueca",
+      "contentMarkdown": "**Obstrucción Intestinal:**\n- **Intestino delgado (ID):** Causa #1 en pacientes con cirugías previas: **bridas o adherencias** (~60%), seguida de hernias incarceradas y neoplasias. Clínica: dolor cólico, vómitos tempranos (biliosos/fecaloideos), distensión y ausencia de canalización de gases/heces. Radiografía: niveles hidroaéreos en 'pila de monedas' y ausencia de gas distal. Manejo inicial conservador (nada por boca, SNG de descompresión, hidratación IV) si no hay signos de estrangulación; **cirugía urgente** si hay fiebre, taquicardia, leucocitosis, acidosis láctica o peritonismo (estrangulación).\n- **Intestino grueso:** Causas principales: **cáncer colorrectal** (#1), vólvulo sigmoide (imagen en 'grano de café' en Rx) y enfermedad diverticular.\n\n**Perforación de Víscera Hueca (ej. Úlcera Péptica Perforada):** Dolor epigástrico súbito 'en puñalada' que se generaliza rápidamente, abdomen en 'tabla' por rigidez involuntaria, signo de Jobert positivo y **neumoperitoneo subdiafragmático** en radiografía de tórax en bipedestación (o decúbito lateral izquierdo). Requiere reanimación y laparotomía/laparoscopia urgente (parche de Graham).",
+      "clinicalPearls": [
+        "En un paciente con obstrucción de intestino grueso y válvula ileocecal competente, el ciego es el segmento con mayor riesgo de perforación por la ley de Laplace (diámetro >= 10–12 cm)."
+      ]
+    },
+    {
+      "id": "isquemia-aneurisma",
+      "heading": "5. Isquemia Mesentérica Aguda y Aneurisma Aórtico Roto",
+      "contentMarkdown": "**Isquemia Mesentérica Aguda:** Emergencia vascular con mortalidad > 50–70%. Causa más común: **embolia de la arteria mesentérica superior (AMS)** en pacientes con fibrilación auricular o valvulopatía; también trombosis arterial, isquemia no oclusiva (bajo gasto) y trombosis venosa. Clave clínica clásica: **dolor abdominal severo, desproporcionado para los hallazgos del examen físico inicial**, acompañado de acidosis metabólica láctica y leucocitosis marcada. Estudio diagnóstico de elección: **Angio-TC abdominal**. Tratamiento: reanimación, anticoagulación y embolectomía/revascularización urgente más resección de intestino necrótico.\n\n**Aneurisma de Aorta Abdominal (AAA) Roto:** Varón > 65 años, tabaquista, con tríada clásica de **dolor abdominal/lumbar súbito, hipotensión y masa abdominal pulsátil**. No retrasar quirófano por estudios de imagen si está inestable.",
+      "redFlags": [
+        "Dolor abdominal lancinante con examen físico casi normal en un paciente con fibrilación auricular = Isquemia Mesentérica Aguda hasta demostrar lo contrario con Angio-TC."
+      ]
+    },
+    {
+      "id": "estudios-diagnosticos",
+      "heading": "6. Laboratorio y Selección Racional de Imagen",
+      "contentMarkdown": "- **Prueba obligatoria en toda mujer en edad fértil con dolor abdominal:** **Beta-hCG** (descartar embarazo ectópico roto antes de irradiar o operar).\n- **Laboratorios básicos:** Hemograma, electrolitos, creatinina, amilasa/lipasa (pancreatitis si > 3 veces LSN), pruebas hepáticas, EGO y lactato sérico (marcador de hipoperfusión/isquemia).\n- **Ecografía:** Primera línea en hipocondrio derecho (patología biliar), embarazo, pediatría y patología ginecológica.\n- **TC abdominopélvica con contraste:** Mayor sensibilidad y especificidad global en abdomen agudo no traumático (apendicitis, diverticulitis, obstrucción, isquemia con protocolo angio).",
+      "clinicalPearls": [
+        "La lipasa sérica es más específica y permanece elevada más tiempo que la amilasa para el diagnóstico de pancreatitis aguda."
+      ]
+    },
+    {
+      "id": "causas-medicas-simuladoras",
+      "heading": "7. Causas Extraabdominales y Médicas que Simulan Abdomen Agudo",
+      "contentMarkdown": "Antes de llevar a un paciente a laparotomía exploradora es indispensable descartar patologías médicas no quirúrgicas: **cetoacidosis diabética**, **infarto agudo de miocardio inferior**, **neumonía basal**, crisis drepanocítica, porfiria aguda intermitente, insuficiencia suprarrenal aguda, herpes zóster preeruptivo y uremia.",
+      "clinicalPearls": [
+        "Un ECG y una radiografía de tórax son imprescindibles en adultos mayores con dolor epigástrico agudo para no operar un IAM inferior o una neumonía basal."
+      ]
+    },
+    {
+      "id": "manejo-inicial-referencia",
+      "heading": "8. Manejo Inicial Preoperatorio y Criterios de Cirugía Urgente",
+      "contentMarkdown": "Todo paciente con sospecha de abdomen agudo quirúrgico debe recibir de inmediato:\n1. **Nada por vía oral (NPO)**.\n2. **Acceso venoso y reanimación con cristaloides isotónicos** (Lactato de Ringer o SSN 0.9%) guiada por diuresis (>= 0.5 mL/kg/h) y estado hemodinámico.\n3. **Sonda nasogástrica (SNG)** si hay vómitos incoercibles, distensión marcada u obstrucción intestinal.\n4. **Analgesia IV adecuada** y antibióticos de amplio espectro (cobertura de gramnegativos y anaerobios: ceftriaxona + metronidazol, o piperacilina-tazobactam) ante sospecha de peritonitis o perforación.\n\n**Indicaciones de cirugía inmediata:** Neumoperitoneo, peritonitis difusa/abdomen en tabla, inestabilidad hemodinámica por hemoperitoneo (embarazo ectópico, ruptura esplénica, AAA), estrangulación intestinal e isquemia/necrosis visceral.",
+      "redFlags": [
+        "El retraso en la reanimación hídrica y la interconsulta quirúrgica en un abdomen agudo perforado incrementa exponencialmente la sepsis y mortalidad."
+      ]
+    }
+  ]
+}

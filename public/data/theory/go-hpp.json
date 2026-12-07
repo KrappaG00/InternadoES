@@ -1,0 +1,79 @@
+{
+  "topicId": "go-hpp",
+  "areaId": "ginecologia-obstetricia",
+  "title": "Hemorragia Posparto (HPP) y Código Rojo Obstétrico",
+  "bibliography": "Protocolos para la atención integral de hemorragia posparto, trastornos hipertensivos del embarazo y sepsis en obstetricia, MINSAL 2024, Acuerdo Ejecutivo 1473-13052024_v1",
+  "estimatedMinutes": 65,
+  "learningObjectives": [
+    "Definir hemorragia posparto primaria y secundaria y calcular el Índice de Choque (IC) para la detección temprana de hipovolemia.",
+    "Identificar la etiología mediante la regla nemotécnica de las 4 T (Tono, Trauma, Tejido, Trombina).",
+    "Ejecutar la secuencia del Código Rojo Obstétrico MINSAL 2024 (minutos 0-20, 20-60) con roles del equipo multidisciplinario.",
+    "Prescribir uterotónicos de primera y segunda línea, ácido tranexámico en la ventana de 3 horas y maniobras mecánicas/quirúrgicas (balón de Bakri, B-Lynch)."
+  ],
+  "sections": [
+    {
+      "id": "go-hpp-def-4t",
+      "heading": "1. Definición, Clasificación e Índice de Choque (MINSAL 2024)",
+      "contentMarkdown": "La **hemorragia posparto (HPP)** es la primera causa de mortalidad materna prevenible en El Salvador y el mundo. Según los **Protocolos MINSAL 2024 (Acuerdo Ejecutivo 1473)**:\n- **Definición clásica**: Pérdida sanguínea **>= 500 mL** tras parto vaginal o **>= 1,000 mL** tras cesárea (ACOG define HPP como >= 1,000 mL o cualquier pérdida acompañada de signos/síntomas de hipovolemia en las primeras 24 h).\n- **HPP Primaria (temprana)**: Ocurre en las **primeras 24 horas** posparto (la más frecuente y letal).\n- **HPP Secundaria (tardía)**: Entre las **24 horas y 12 semanas** posparto (retención de restos, endometritis, subinvolución del lecho placentario).\n\n### Índice de Choque (IC = FC / PAS)\nDebido a la hipervolemia fisiológica del embarazo, la presión arterial cae tardíamente (cuando se ha perdido >25-30% de la volemia). El **Índice de Choque (FC / PAS)** es el predictor más temprano de inestabilidad:\n- **Normal en embarazo**: **0.5 a 0.7** (o < 0.9).\n- **IC >= 0.9**: Alerta de hipovolemia significativa; activar vigilancia intensiva / Código Rojo.\n- **IC >= 1.0 - 1.1**: Choque hipovolémico establecido; requiere reanimación agresiva y hemoderivados.\n\n### Etiología: Las 4 T\n1. **Tono (70%)**: **Atonía uterina** (causa #1). Factores: sobredistensión (macrosomía, polihidramnios, gemelar), trabajo de parto prolongado o precipitado, corioamnionitis, multiparidad, sulfato de magnesio.\n2. **Trauma (20%)**: Desgarros cervicales/vaginales/perineales, episiotomía sangrante, **rotura uterina**, **inversión uterina**.\n3. **Tejido (10%)**: Retención de restos placentarios o membranas, acretismo placentario.\n4. **Trombina (<1%)**: Coagulopatías congénitas o adquiridas (DPPNI, preeclampsia/HELLP, embolia de líquido amniótico, sepsis, CID)."
+    },
+    {
+      "id": "go-hpp-choque",
+      "heading": "2. Clasificación del Choque Hipovolémico Obstétrico",
+      "contentMarkdown": "La clasificación clínica del grado de choque orienta el volumen de reposición y la necesidad de transfusión:",
+      "tables": [
+        {
+          "headers": [
+            "Grado de Choque",
+            "Pérdida Sanguínea",
+            "Sensorio",
+            "Perfusión / Llenado Capilar",
+            "Pulso (lpm)",
+            "PAS (mmHg)"
+          ],
+          "rows": [
+            [
+              "Compensado",
+              "500 - 1,000 mL (10-15%)",
+              "Normal",
+              "Normal (<2 s)",
+              "60 - 90",
+              "Normal (>90)"
+            ],
+            [
+              "Leve",
+              "1,000 - 1,500 mL (15-25%)",
+              "Normal o agitada",
+              "Palidez, frialdad (2-3 s)",
+              "91 - 100",
+              "80 - 90"
+            ],
+            [
+              "Moderado",
+              "1,500 - 2,000 mL (25-35%)",
+              "Agitada / ansiosa",
+              "Palidez, sudoración (>3 s)",
+              "101 - 120",
+              "70 - 79"
+            ],
+            [
+              "Grave",
+              "> 2,000 mL (>35-40%)",
+              "Letárgica / inconsciente",
+              "Frialdad extrema, cianosis",
+              "> 120",
+              "< 70"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go-hpp-codigo-rojo",
+      "heading": "3. Secuencia del Código Rojo y Manejo Escalonado",
+      "contentMarkdown": "El **Código Rojo** se activa ante pérdida >500 mL con inestabilidad, >1,000 mL o **IC >= 0.9**.\n\n### Minuto 0 (Activación y Reanimación Inicial)\n- Pedir ayuda, asignar roles (coordinador/cabeza, brazos/accesos IV, útero/procedimientos, circulante/registro).\n- **2 accesos venosos gruesos (14G o 16G)**, toma de muestras (hemograma, pruebas cruzadas, fibrinógeno, tiempos de coagulación).\n- Oxígeno por mascarilla con reservorio (10-15 L/min) para SatO2 >=95%; evitar hipotermia (mantas térmicas, líquidos tibios).\n- **Reanimación hídrica**: Bolos pequeños de **cristaloides tibios (SSN 0.9% o Lactato de Ringer) 500 mL** reevaluando respuesta (evitar sobrecarga masiva >2-3 L que causa coagulopatía dilucional).\n- Sonda Foley para cuantificar diuresis (meta **>= 30 mL/h**).\n\n### Manejo Farmacológico de Primera Línea (Atonía Uterina)\n1. **Masaje uterino bimanual** inmediato + vaciamiento vesical.\n2. **Oxitocina**: 10 UI IM o 20-40 UI en 1,000 mL de SSN/LR a 125-250 mL/h (nunca en bolo IV rápido sin diluir por riesgo de hipotensión severa).\n3. **Ácido Tranexámico (Ensayo WOMAN)**: **1 g IV lento (en 10 min)** dentro de las **primeras 3 horas** del parto (reduce mortalidad por hemorragia en ~31%). Puede repetirse 1 g si persiste sangrado a los 30 min o recurre en 24 h.\n4. **Metilergonovina (Ergometrina)**: **0.2 mg IM** (repetir cada 2-4 h, máx 5 dosis). **CONTRAINDICADA en hipertensión arterial, preeclampsia o cardiopatía**.\n5. **Misoprostol**: **800 mcg vía sublingual** (de elección si no hay vía parenteral o refractariedad) o rectal.\n6. **Carbetocina**: 100 mcg IV lento dosis única (análogo de oxitocina de acción prolongada).\n\n### Medidas Mecánicas y Quirúrgicas (Si persiste sangrado)\n- **Traje Antichoque No Neumático (TAN / NASG)**: Estabiliza hemodinámicamente durante el traslado.\n- **Taponamiento uterino**: **Balón de Bakri** (o balón artesanal con condón y sonda Foley) llenado con 300-500 mL de SSN.\n- **Cirugía conservadora**: Suturas compresivas (**B-Lynch**, Hayman), ligadura de arterias uterinas u ováricas.\n- **Último recurso**: **Histerectomía obstétrica** subtotal o total.\n- **Transfusión masiva**: Activar paquete globular O negativo (sin cruzar en choque grave) con relación **1:1:1** (Glóbulos Rojos : Plasma Fresco Congelado : Plaquetas) + crioprecipitado si fibrinógeno < 200 mg/dL.",
+      "redFlags": [
+        "Un fibrinógeno < 200 mg/dL en el embarazo/posparto tiene un valor predictivo positivo del 100% para progresión a hemorragia posparto grave."
+      ]
+    }
+  ]
+}

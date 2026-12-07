@@ -1,0 +1,95 @@
+{
+  "topicId": "cir-asepsia",
+  "areaId": "cirugia",
+  "title": "Asepsia y Antisepsia",
+  "bibliography": "Ministerio de Salud de El Salvador, Lineamientos técnicos sobre bioseguridad, enero 2012. Disponible en: http://asp.salud.gob.sv/regulacion/pdf/lineamientos/lineamiento_Bioseguridad.pdf",
+  "estimatedMinutes": 50,
+  "learningObjectives": [
+    "Definir con precisión asepsia, antisepsia, desinfección, esterilización y limpieza según los Lineamientos Técnicos de Bioseguridad del MINSAL (2012).",
+    "Aplicar las precauciones estándar, técnica correcta de lavado de manos clínico y quirúrgico, y uso adecuado del equipo de protección personal (EPP).",
+    "Clasificar el instrumental médico según los criterios de Spaulding (crítico, semicrítico y no crítico) y seleccionar el método de desinfección o esterilización correspondiente.",
+    "Ejecutar la clasificación y segregación de desechos bioinfecciosos y comunes según la normativa salvadoreña vigente.",
+    "Aplicar el protocolo de manejo inmediato ante exposición ocupacional (accidentes cortopunzantes y salpicaduras) a VIH, VHB y VHC."
+  ],
+  "sections": [
+    {
+      "id": "conceptos-fundamentales",
+      "heading": "1. Definiciones Fundamentales de Bioseguridad (MINSAL 2012)",
+      "contentMarkdown": "Los **Lineamientos Técnicos sobre Bioseguridad del MINSAL (enero 2012)** establecen las normas obligatorias en todos los establecimientos de salud de El Salvador para prevenir infecciones asociadas a la atención en salud (IAAS) y proteger al personal.\n\n- **Bioseguridad:** Conjunto de medidas preventivas destinadas a mantener el control de factores de riesgo laborales procedentes de agentes biológicos, físicos o químicos.\n- **Asepsia:** Ausencia de microorganismos patógenos; conjunto de procedimientos que impiden la llegada de microorganismos a un medio estéril o campo quirúrgico.\n- **Antisepsia:** Proceso que destruye o inhibe microorganismos sobre **tejidos vivos** (piel, mucosas) mediante antisépticos.\n- **Desinfección:** Eliminación de microorganismos patógenos sobre **objetos inanimados** (superficies, equipos), sin garantizar la destrucción de esporas bacterianas.\n- **Esterilización:** Destrucción o eliminación total de toda forma de vida microbiana, **incluyendo esporas bacterianas**, mediante métodos físicos o químicos.\n- **Limpieza:** Remoción mecánica de materia orgánica e inorgánica visible con agua y detergente; paso previo e indispensable antes de desinfectar o esterilizar.",
+      "clinicalPearls": [
+        "La materia orgánica (sangre, pus, heces) inactiva a la mayoría de desinfectantes como el hipoclorito de sodio; nunca se debe desinfectar sin limpiar previamente."
+      ]
+    },
+    {
+      "id": "higiene-manos-epp",
+      "heading": "2. Higiene de Manos y Precauciones Estándar",
+      "contentMarkdown": "La **higiene de manos** es la medida más efectiva, sencilla y económica para reducir las IAAS. Se aplica en los **5 momentos de la OMS**: 1) antes de tocar al paciente, 2) antes de realizar una tarea limpia/aséptica, 3) después del riesgo de exposición a líquidos corporales, 4) después de tocar al paciente, 5) después del contacto con el entorno del paciente.\n\n- **Lavado clínico con agua y jabón (40–60 seg):** Obligatorio cuando las manos están visiblemente sucias, contaminadas con sangre/secreciones, o ante sospecha de patógenos formadores de esporas (*Clostridioides difficile*).\n- **Fricción con alcohol gel (20–30 seg):** De elección cuando las manos están visualmente limpias.\n- **Lavado quirúrgico (3–5 min):** Con antiséptico (clorhexidina al 2–4% o yodopovidona espuma al 7.5–10%) desde puntas de dedos hasta 5 cm por encima del codo, manteniendo manos elevadas sobre el nivel de la cintura.",
+      "tables": [
+        {
+          "headers": ["Antiséptico / Desinfectante", "Uso Principal", "Inicio / Duración", "Precaución / Limitación"],
+          "rows": [
+            ["Clorhexidina al 2% (en alcohol 70%)", "Antisepsia de piel prequirúrgica y accesos vasculares", "Rápido / Efecto residual prolongado (6 h)", "No usar en meninges, oído medio/interno ni mucosas oculares"],
+            ["Yodopovidona (7.5–10%)", "Antisepsia de piel y mucosas", "Requiere 2 min de secado", "Se inactiva con materia orgánica; precaución en neonatos/tiroides"],
+            ["Alcohol etílico/isopropílico 70%", "Antisepsia de piel (punciones) y superficies pequeñas", "Inmediato / Sin efecto residual", "No usar en heridas abiertas ni mucosas; inflamable"],
+            ["Hipoclorito de sodio (0.1%–0.5%)", "Desinfección de superficies y derrames biológicos", "10–20 minutos", "Corrosivo para metales; se inactiva con luz y materia orgánica"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clasificacion-spaulding",
+      "heading": "3. Clasificación de Spaulding, Desinfección y Esterilización",
+      "contentMarkdown": "El sistema de **Earle Spaulding** clasifica el instrumental médico según el riesgo de infección asociado a su uso:\n1. **Artículos Críticos:** Penetran en tejidos estériles, cavidades estériles o sistema vascular (instrumental quirúrgico, catéteres, implantes, agujas). Requieren **Esterilización** obligatoria.\n2. **Artículos Semicríticos:** Entran en contacto con mucosas intactas o piel no intacta (endoscopios, laringoscopios, espéculos vaginales, circuitos respiratorios). Requieren mínimo **Desinfección de Alto Nivel (DAN)** (glutaraldehído al 2% por 20–45 min, ortoftaldehído, ácido peracético).\n3. **Artículos No Críticos:** Tocan únicamente piel intacta (estetoscopios, tensiómetros, termómetros axilares, chatas). Requieren **Desinfección de Nivel Intermedio o Bajo** (alcohol 70%, amonios cuaternarios, hipoclorito diluido).\n\n**Métodos de Esterilización:**\n- **Calor húmedo (Autoclave a vapor):** Método de elección por seguridad, rapidez y eficacia (121°C a 15 psi por 15–30 min, o 134°C por 3–7 min).\n- **Calor seco (Horno Pupinel):** 160°C por 2 horas o 170°C por 1 hora (para aceites, polvos y vidrio).\n- **Óxido de etileno / Peróxido de hidrógeno en plasma:** Para material termosensible (plásticos, fibra óptica).",
+      "clinicalPearls": [
+        "Para verificar que un paquete fue sometido a esterilización se usan indicadores químicos externos/internos; sin embargo, el único método que certifica la destrucción real de esporas son los indicadores biológicos (esporas de Geobacillus stearothermophilus en autoclave)."
+      ]
+    },
+    {
+      "id": "manejo-desechos-hospitalarios",
+      "heading": "4. Gestión de Desechos Sólidos Hospitalarios (Normativa MINSAL)",
+      "contentMarkdown": "La segregación correcta en el punto de generación evita accidentes laborales y contaminación:\n- **Bolsa Roja (Desechos Bioinfecciosos):** Gasas, apósitos, guantes con sangre o secreciones, cultivos, anatomopatológicos, bolsas de sangre.\n- **Contenedores Rígidos Rojos / Amarillos (Cortopunzantes):** Agujas, hojas de bisturí, lancetas, ampollas rotas. **Regla de oro:** Nunca reencapuchar agujas; llenar máximo hasta **3/4 partes (75–80%)** de su capacidad.\n- **Bolsa Negra (Desechos Comunes):** Papelería, empaques limpios, envolturas no contaminadas con fluidos.\n- **Desechos Especiales (Químicos, Citotóxicos, Farmacológicos):** Contenedores etiquetados según normativa.",
+      "redFlags": [
+        "Reencapuchar agujas usadas con ambas manos es la principal causa de accidentes cortopunzantes en internos y residentes; está estrictamente prohibido."
+      ]
+    },
+    {
+      "id": "precauciones-aislamiento",
+      "heading": "5. Precauciones Basadas en el Mecanismo de Transmisión",
+      "contentMarkdown": "Además de las precauciones estándar (aplicables a TODO paciente), se utilizan aislamientos específicos:\n- **Aislamiento por Contacto (guantes + bata):** *Clostridioides difficile*, bacterias multirresistentes (SARM, BLEE, KPC), escabiosis, diarreas infecciosas.\n- **Aislamiento por Gotas (> 5 micras, mascarilla quirúrgica a < 1–2 metros):** Influenza, meningococo (*N. meningitidis*), tosferina (*Bordetella pertussis*), parotiditis, rubéola.\n- **Aislamiento por Aerosoles / Vía Aérea (< 5 micras, respirador N95 + habitación con presión negativa):** Tuberculosis pulmonar bacilífera, sarampión, varicela, COVID-19 en procedimientos generadores de aerosoles.",
+      "tables": [
+        {
+          "headers": ["Tipo de Aislamiento", "EPP Mínimo Obligatorio", "Ejemplos Clínicos Típicos"],
+          "rows": [
+            ["Contacto", "Bata + Guantes", "SARM, KPC, C. difficile, escabiosis"],
+            ["Gotas", "Mascarilla quirúrgica + protección ocular", "Influenza, Neisseria meningitidis, tosferina, rubéola"],
+            ["Aéreo (Aerosoles)", "Respirador N95 (con ajuste hermético)", "Tuberculosis pulmonar, sarampión, varicela"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tecnica-quirurgica-aseptica",
+      "heading": "6. Principios de Técnica Aséptica en Quirófano",
+      "contentMarkdown": "Reglas fundamentales del campo estéril:\n- La bata quirúrgica se considera estéril únicamente por delante desde la línea axilar hasta el nivel de la cintura y en las mangas desde los puños hasta 5 cm arriba del codo (la espalda nunca es estéril).\n- Las mesas quirúrgicas son estériles únicamente en su superficie superior.\n- El personal estéril debe mantenerse frente a frente o espalda con espalda al desplazarse.\n- La antisepsia de la piel del sitio quirúrgico se realiza de forma **centrífuga** (del centro limpio hacia la periferia sucia); en heridas abiertas o estomas contaminados, de la periferia hacia el centro al final.",
+      "clinicalPearls": [
+        "El rasurado con navaja antes de la cirugía aumenta las microabrasiones y la tasa de infección del sitio quirúrgico; si es indispensable retirar vello, usar recortadora eléctrica (clipper) inmediatamente antes de la cirugía."
+      ]
+    },
+    {
+      "id": "exposicion-ocupacional",
+      "heading": "7. Protocolo ante Accidente Laboral Cortopunzante",
+      "contentMarkdown": "Ante punción accidental o salpicadura en mucosas con sangre/fluidos de alto riesgo:\n1. **Primeros auxilios inmediatos:** Lavar suavemente con agua y jabón abundante (no exprimir ni frotar agresivamente la herida); en mucosas u ojos irrigar con abundante solución salina o agua limpia.\n2. **Notificación y evaluación urgente:** Reportar inmediatamente al servicio de epidemiología/infectología/emergencias para evaluar serología de la fuente y del trabajador (VIH, VHB, VHC).\n3. **Profilaxis Post-Exposición (PPE) para VIH:** Debe iniciarse idealmente dentro de las **primeras 2 horas** (máximo 72 horas) con esquema antirretroviral triple (ej. TDF/FTC + dolutegravir) durante **28 días**.\n4. **Hepatitis B:** Si el trabajador no está vacunado o no tiene títulos protectores (anti-HBs >= 10 mUI/mL) y la fuente es HBsAg+, administrar **Inmunoglobulina anti-Hepatitis B (HBIG) + vacuna VHB** dentro de las primeras 24 horas (máximo 7 días).",
+      "redFlags": [
+        "La eficacia de la profilaxis post-exposición al VIH cae drásticamente después de las 72 horas; la evaluación debe realizarse de forma inmediata como urgencia médica."
+      ]
+    },
+    {
+      "id": "vigilancia-iaas",
+      "heading": "8. Prevención de Infección de Sitio Quirúrgico (ISQ)",
+      "contentMarkdown": "Las medidas basadas en evidencia del MINSAL para prevenir ISQ incluyen: profilaxis antibiótica quirúrgica (cefazolina 2 g IV) administrada **30 a 60 minutos antes de la incisión**, normotermia perioperatoria, control glucémico (< 180–200 mg/dL), antisepsia con clorhexidina alcohólica y retiro oportuno de catéteres y drenajes.",
+      "clinicalPearls": [
+        "La dosis única preoperatoria de cefazolina 30–60 minutos antes de la incisión es el estándar de profilaxis en cirugías limpias y limpias-contaminadas; prolongarla > 24 h postoperatorias no reduce infecciones y favorece resistencia."
+      ]
+    }
+  ]
+}

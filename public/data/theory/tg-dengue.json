@@ -1,0 +1,222 @@
+{
+  "topicId": "tg-dengue",
+  "areaId": "temas-generales",
+  "title": "Dengue",
+  "bibliography": "Dengue. Guías OPS, 2015. Guías para la Atención de Enfermos en la Región de las Américas, disponible en: https://www.paho.org/es/documentos/dengue-guias-paraatencion-enfermos-region-americas-2a-edicion",
+  "estimatedMinutes": 55,
+  "learningObjectives": [
+    "Comprender la fisiopatología de la extravasación plasmática y la historia natural en tres fases del dengue (febril, crítica y recuperación).",
+    "Aplicar la clasificación revisada de la OPS/OMS 2015 (dengue sin signos de alarma, dengue con signos de alarma y dengue grave) en la toma de decisiones clínicas.",
+    "Identificar precozmente los signos de alarma que anuncian el inicio de la fase crítica y el riesgo inminente de choque.",
+    "Ejecutar los algoritmos de hidratación oral e intravenosa según los grupos de intervención A, B1, B2 y C de las Guías OPS 2015.",
+    "Seleccionar e interpretar las pruebas diagnósticas virológicas (NS1, RT-PCR) y serológicas (IgM) de acuerdo con el día de evolución clínica."
+  ],
+  "sections": [
+    {
+      "id": "dengue-1-fisiopatologia",
+      "heading": "1. Etiología, Transmisión y Fisiopatología de la Extravasación Plasmática",
+      "contentMarkdown": "El dengue es una enfermedad infecciosa sistémica y dinámica causada por el virus del dengue (DENV), un arbovirus del género *Flavivirus* (familia *Flaviviridae*) con genoma ARN monocatenario de polaridad positiva. Existen cuatro serotipos antigénicamente distintos (**DENV-1, DENV-2, DENV-3 y DENV-4**), transmitidos principalmente por la hembra del mosquito *Aedes aegypti* (y secundariamente *Aedes albopictus*), de hábitos diurnos y peridomiciliarios.\n\nLa infección por un serotipo confiere inmunidad homóloga duradera, pero la inmunidad heteróloga es transitoria (algunos meses). En una **infección secundaria** por un serotipo diferente ocurre el fenómeno de **amplificación dependiente de anticuerpos (ADE)**: los anticuerpos heterólogos no neutralizantes se unen al nuevo virión y facilitan su entrada a monocitos y macrófagos a través de receptores Fcγ, incrementando la carga viral y desencadenando una tormenta de citocinas (TNF-α, IL-6, IFN-γ, VEGF) y activación del complemento.\n\nEl evento fisiopatológico cardinal que distingue al dengue grave del resto de cuadros febriles es la **disfunción endotelial transitoria con aumento de la permeabilidad vascular** (sin necrosis ni vasculitis destructiva del endotelio). Esto produce **extravasación plasmática** hacia los espacios intersticial y serosos (pleura, peritoneo, pericardio), manifestada por hemoconcentración, hipoalbuminemia, disminución de la presión de pulso y eventual **choque hipovolémico**.",
+      "clinicalPearls": [
+        "La permeabilidad vascular es funcional y reversible: suele durar 24 a 48 horas y revierte espontáneamente en la fase de recuperación.",
+        "La proteína no estructural NS1 circula libremente en sangre durante la fase aguda y activa directamente receptores tipo Toll (TLR4) endoteliales, contribuyendo a la fuga capilar."
+      ],
+      "redFlags": [
+        "Infección secundaria por DENV-2 o DENV-3 tras primoinfección previa aumenta significativamente el riesgo de dengue grave."
+      ]
+    },
+    {
+      "id": "dengue-2-fases",
+      "heading": "2. Historia Natural: Fases Febril, Crítica y de Recuperación",
+      "contentMarkdown": "Tras un periodo de incubación de **4 a 10 días**, la enfermedad evoluciona de forma dinámica en tres fases clínicas bien definidas:\n\n### Fase Febril (días 1 a 7, típicamente 2–7 días)\nSe caracteriza por fiebre alta de inicio súbito (39–40 °C), cefalea intensa, dolor retroocular, mialgias, artralgias (\"fiebre quebrantahuesos\"), eritema facial o exantema maculopapular temprano, anorexia, náuseas y vómitos ocasionales. Puede haber prueba del torniquete positiva, petequias y sangrado leve de mucosas. En el hemograma se observa **leucopenia progresiva** (hallazgo muy temprano) y descenso paulatino de plaquetas.\n\n### Fase Crítica (alrededor de la defervescencia, duración 24–48 horas)\nCoincide con la caída de la fiebre (37.5–38 °C o menos) entre los días 3 y 7. **La desaparición de la fiebre NO significa mejoría clínica.** En este momento ocurre el aumento máximo de la permeabilidad capilar con extravasación plasmática, elevación del hematocrito (hemoconcentración), derrame pleural, ascitis, descenso brusco de plaquetas y aparición de los **signos de alarma**. Si no se administra volumen oportunamente, el paciente progresa a choque compensado (presión de pulso <= 20 mmHg) y luego a choque hipotensivo, coagulación intravascular diseminada, hemorragias graves y disfunción orgánica.\n\n### Fase de Recuperación (48–72 horas posteriores a la fase crítica)\nCesa la extravasación y ocurre una **reabsorción gradual del líquido extravasado** desde el espacio extravascular hacia el compartimento intravascular. Mejora el estado general, retorna el apetito, se estabiliza la hemodinamia y aumenta la diuresis. Puede aparecer bradicardia sinusal y el exantema clásico de **\"islas blancas en un mar rojo\"** con prurito intenso.",
+      "clinicalPearls": [
+        "El momento de mayor peligro en dengue es la defervescencia: todo paciente que al bajar la fiebre empeora o presenta dolor abdominal o vómitos entra en fase crítica.",
+        "En la fase de recuperación, suspender o reducir los líquidos IV para evitar edema pulmonar agudo por sobrecarga de volumen."
+      ],
+      "redFlags": [
+        "Confundir la defervescencia con curación y dar de alta sin evaluar signos de alarma o hematocrito."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Fase",
+            "Duración habitual",
+            "Eventos fisiopatológicos",
+            "Hallazgos de laboratorio clave"
+          ],
+          "rows": [
+            [
+              "Febril",
+              "2 a 7 días",
+              "Viremia elevada, fiebre alta, deshidratación",
+              "Leucopenia progresiva, Hto basal, NS1/RT-PCR positivos"
+            ],
+            [
+              "Crítica",
+              "24 a 48 horas (tras defervescencia)",
+              "Extravasación plasmática, choque, hemorragias, daño orgánico",
+              "Aumento de Hto (>=20%), trombocitopenia marcada, hipoalbuminemia"
+            ],
+            [
+              "Recuperación",
+              "48 a 72 horas",
+              "Reabsorción de líquido extravascular, riesgo de sobrecarga hídrica",
+              "Estabilización/descenso de Hto por hemodilución, ascenso de plaquetas y leucocitos, IgM positiva"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dengue-3-clasificacion",
+      "heading": "3. Clasificación de Gravedad OPS/OMS 2015 y Signos de Alarma",
+      "contentMarkdown": "Las Guías OPS 2015 adoptan la clasificación operativa en tres categorías según la presencia de signos de alarma y criterios de gravedad:\n\n1. **Dengue sin signos de alarma (DSSA)**: Persona que vive o ha viajado a área endémica en los últimos 14 días, con fiebre de 2 a 7 días y al menos **dos** de las siguientes manifestaciones: náuseas/vómitos, exantema, cefalea/dolor retroocular, mialgias/artralgias, petequias o prueba del torniquete positiva, leucopenia. Sin signos de alarma ni criterios de gravedad.\n2. **Dengue con signos de alarma (DCSA)**: Todo caso de dengue que, cercano o durante la defervescencia, presenta uno o más signos de alarma que anuncian extravasación plasmática inminente.\n3. **Dengue Grave (DG)**: Se define por al menos uno de tres criterios mayores:\n   - **Extravasación grave de plasma** que conduce a: choque (DSS) o acumulación de líquidos con dificultad respiratoria.\n   - **Sangrado grave**, según evaluación del clínico (hematemesis, melena, metrorragia voluminosa, hemorragia del SNC).\n   - **Compromiso grave de órganos**: hígado (AST o ALT >= 1,000 U/L), SNC (alteración de la conciencia), corazón (miocarditis) u otros órganos.",
+      "redFlags": [
+        "Basta UN solo signo de alarma para clasificar al paciente como DCSA e iniciar hidratación intravenosa inmediata bajo vigilancia hospitalaria (Grupo B2).",
+        "La ausencia de fiebre en presencia de hipotensión, frialdad distal y dolor abdominal corresponde a choque por dengue hasta demostrar lo contrario."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Signo de alarma (OPS 2015)",
+            "Significado fisiopatológico"
+          ],
+          "rows": [
+            [
+              "Dolor abdominal intenso y continuo (o a la palpación)",
+              "Extravasación retroperitoneal, edema de pared vesicular o irritación peritoneal"
+            ],
+            [
+              "Vómitos persistentes (>=3 en 1 h o >=4 en 6 h)",
+              "Impide la hidratación oral y agrava la hipovolemia"
+            ],
+            [
+              "Acumulación clínica de líquidos (ascitis, derrame pleural/pericárdico)",
+              "Extravasación plasmática activa hacia serosas"
+            ],
+            [
+              "Sangrado activo de mucosas (gingivorragia, epistaxis, metrorragia)",
+              "Trombocitopenia + disfunción endotelial/coagulopatía inicial"
+            ],
+            [
+              "Letargo o irritabilidad (alteración neurológica)",
+              "Hipoperfusión cerebral temprana o encefalopatía"
+            ],
+            [
+              "Hipotensión postural (lipotimia)",
+              "Depleción del volumen intravascular antes del choque franco"
+            ],
+            [
+              "Hepatomegalia > 2 cm por debajo del reborde costal",
+              "Congestión hepática y daño hepatocelular"
+            ],
+            [
+              "Aumento progresivo del hematocrito con caída rápida de plaquetas",
+              "Hemoconcentración objetiva por fuga capilar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dengue-4-evaluacion-choque",
+      "heading": "4. Evaluación Hemodinámica y Etapas del Choque por Dengue",
+      "contentMarkdown": "El choque por dengue es un proceso continuo en el que el organismo intenta mantener la perfusión de órganos vitales mediante vasoconstricción periférica simpática antes de que caiga la presión arterial sistólica.\n\n### Choque Compensado (Estadio temprano)\nLa presión arterial sistólica (PAS) aún se mantiene en rango normal para la edad, pero hay signos claros de hipoperfusión periférica y **estrechamiento de la presión de pulso (PAS - PAD <= 20 mmHg)**. Clínicamente se observa taquicardia, extremidades frías, llenado capilar > 2 segundos, pulsos periféricos débiles y ansiedad o inquietud.\n\n### Choque Hipotensivo (Estadio tardío / descompensado)\nCuando los mecanismos compensatorios se agotan, cae la PAS (< 90 mmHg en adultos o por debajo del percentil 5 para la edad en niños) o la presión arterial media (PAM) desciende abruptamente. Los pulsos se vuelven filiformes o imperceptibles, aparece cianosis, oligoanuria, acidosis metabólica láctica y alteración del estado de conciencia. La hipotensión es un signo **tardío** y de altísima mortalidad si no se revierte de inmediato.",
+      "clinicalPearls": [
+        "Calcule siempre la presión de pulso (PAS menos PAD): una PA de 100/85 mmHg tiene una presión de pulso de 15 mmHg, lo cual ya es choque compensado aunque la sistólica sea 100.",
+        "La diuresis horaria (meta >= 0.5 mL/kg/h en adultos, >= 1 mL/kg/h en niños) es el parámetro más fiel de perfusión tisular."
+      ],
+      "redFlags": [
+        "Esperar a que baje la presión arterial sistólica para diagnosticar choque en niños o adultos jóvenes retrasa la reanimación fatalmente."
+      ]
+    },
+    {
+      "id": "dengue-5-diagnostico",
+      "heading": "5. Diagnóstico Virológico, Serológico y Diagnóstico Diferencial",
+      "contentMarkdown": "El diagnóstico del dengue es fundamentalmente **clínico y epidemiológico**; el tratamiento nunca debe retrasarse esperando resultados de laboratorio confirmatorios. No obstante, la confirmación etiológica sigue una ventana temporal estricta:\n\n- **Días 1 a 5 desde el inicio de la fiebre (fase virémica)**: Se indica detección del antígeno **NS1** (ELISA o prueba rápida) o **RT-PCR** para identificación del serotipo.\n- **Día 6 en adelante (fase post-virémica / convalecencia)**: Se indica **ELISA IgM** contra dengue. La IgM aparece alrededor del día 5–6 y persiste por 2 a 3 meses; la IgG se eleva tempranamente en infecciones secundarias.\n\n### Exámenes complementarios de seguimiento\n- **Hemograma completo**: Leucopenia temprana, trombocitopenia (< 100,000/mm³) y **hematocrito** seriado (indispensable para vigilar hemoconcentración o hemorragia oculta).\n- **Otros estudios según gravedad**: Transaminasas (AST suele superar a ALT), albúmina sérica, electrolitos, gases arteriales, lactato, tiempos de coagulación (TP/TTP), radiografía de tórax (decúbito lateral derecho para derrame pleural) y ecografía abdominal (líquido libre, edema de pared vesicular).\n\n### Diagnóstico diferencial\nEn El Salvador debe diferenciarse de otras arbovirosis (**Chikungunya** — artralgias simétricas intensas y poliartritis; **Zika** — exantema pruriginoso temprano, conjuntivitis no purulenta y febrícula), **influenza**, **leptospirosis**, **fiebre tifoidea**, **sarampión/rubéola** y **sepsis bacteriana**.",
+      "clinicalPearls": [
+        "Una caída brusca del hematocrito acompañada de inestabilidad hemodinámica sugiere hemorragia interna oculta (generalmente digestiva), no mejoría."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Días de enfermedad",
+            "Prueba confirmatoria recomendada",
+            "Fundamento"
+          ],
+          "rows": [
+            [
+              "Días 1 a 5",
+              "RT-PCR o Antígeno NS1",
+              "Alta viremia y circulación de proteína viral NS1"
+            ],
+            [
+              "Día 6 o más",
+              "Serología IgM ELISA",
+              "Inicio de respuesta humoral detectable; la viremia ya ha descendido"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dengue-6-manejo-grupos",
+      "heading": "6. Manejo Terapéutico por Grupos de Intervención (A, B1, B2 y C)",
+      "contentMarkdown": "Las Guías OPS 2015 estratifican el tratamiento en cuatro grupos operativos basados en la clínica, las comorbilidades y el riesgo hemodinámico:\n\n### Grupo A (Manejo Ambulatorio)\n- **Criterios**: DSSA, tolera vía oral, diuresis conservada, sin comorbilidades ni riesgo social.\n- **Manejo**: Reposo en cama, hidratación oral abundante con **Sales de Rehidratación Oral (SRO)** (adultos 2–3 L/día; niños según Holliday-Segar + reposición). Fiebre: **Paracetamol** (adultos 500 mg VO c/6 h, máx 4 g/día; niños 10–15 mg/kg/dosis c/6 h) + medios físicos. Control médico cada 24–48 h con hemograma. **PROHIBIDO**: AINEs (ibuprofeno, diclofenaco, ketorolaco), ácido acetilsalicílico, metamizol, corticoides e inyecciones intramusculares.\n\n### Grupo B1 (Internamiento para Observación)\n- **Criterios**: DSSA asociado a **condiciones especiales o comorbilidades** (embarazo, menor de 1 año, >=65 años, obesidad, diabetes, HTA, insuficiencia renal/hepática, hemoglobinopatías, anticoagulación) o **riesgo social** (vive solo, difícil acceso).\n- **Manejo**: Priorizar vía oral; si no tolera, iniciar cristaloides IV a dosis de mantenimiento (2–3 mL/kg/h). Vigilancia estrecha de signos de alarma y balance hídrico.\n\n### Grupo B2 (Hospitalización Inmediata — DCSA)\n- **Criterios**: Presencia de **uno o más signos de alarma**.\n- **Manejo**: Obtener hematocrito basal (sin retrasar el inicio de líquidos). Administrar **cristaloides isotónicos** (SSN 0.9% o Lactato de Ringer) a **10 mL/kg en 1 hora**. Reevaluar signos vitales y diuresis:\n  - Si hay mejoría clínica y diuresis >= 0.5–1 mL/kg/h, reducir gradualmente a **5–7 mL/kg/h por 2–4 horas**, luego **3–5 mL/kg/h por 2–4 horas**, luego **2–3 mL/kg/h** (mantenimiento) hasta completar 24–48 horas de fase crítica.\n  - Si no mejora tras la primera carga, repetir 10 mL/kg en 1 hora (hasta 2–3 cargas); si persiste inestable, manejar como Grupo C.\n\n### Grupo C (UCI / Emergencia — Dengue Grave)\n- **Choque compensado**: Bolo de cristaloide isotónico **10–20 mL/kg en 1 hora** (o 15–30 min según gravedad). Si mejora, descender escalonadamente (10 -> 7 -> 5 -> 3 mL/kg/h). Si no mejora y Hto sigue alto, considerar segundo bolo o **coloides** (10–20 mL/kg en 30–60 min).\n- **Choque hipotensivo**: Bolo rápido de **20 mL/kg en 15–30 minutos**. Si no revierte tras 2–3 bolos y el Hto desciende bruscamente, sospechar hemorragia grave y transfundir **glóbulos rojos empacados (5–10 mL/kg)** o sangre total.",
+      "clinicalPearls": [
+        "Nunca utilice soluciones hipotónicas (como dextrosa al 5% en agua sola) para reanimar un paciente con dengue.",
+        "En obesos se debe calcular el volumen de líquidos usando el peso corporal ideal, no el peso real, para evitar sobrecarga hídrica."
+      ],
+      "redFlags": [
+        "La administración de AINEs o ácido acetilsalicílico precipita hemorragia digestiva grave y síndrome de Reye en niños.",
+        "La transfusión profiláctica de plaquetas en ausencia de sangrado grave está CONTRAINDICADA porque aumenta el riesgo de sobrecarga y no previene el sangrado."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Grupo OPS",
+            "Perfil clínico",
+            "Esquema hídrico inicial"
+          ],
+          "rows": [
+            [
+              "Grupo A",
+              "DSSA sin comorbilidad ni riesgo social",
+              "Vía oral (SRO) ambulatoria + paracetamol"
+            ],
+            [
+              "Grupo B1",
+              "DSSA con comorbilidad o riesgo social",
+              "Observación hospitalaria; VO o SSN 0.9% / LR a 2–3 mL/kg/h"
+            ],
+            [
+              "Grupo B2",
+              "Dengue con signos de alarma (DCSA)",
+              "Cristaloide isotónico 10 mL/kg en 1 h IV, descenso escalonado"
+            ],
+            [
+              "Grupo C",
+              "Dengue Grave (choque, sangrado grave, falla orgánica)",
+              "Choque compensado: 10–20 mL/kg; Hipotensivo: 20 mL/kg en 15–30 min"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dengue-7-complicaciones",
+      "heading": "7. Situaciones Especiales, Complicaciones y Criterios de Alta",
+      "contentMarkdown": "### Embarazo\nEl dengue en gestantes conlleva mayor riesgo de mortalidad materna, parto pretérmino, sufrimiento fetal, hemorragia obstétrica y transmisión vertical si ocurre periparto. Toda embarazada con dengue pertenece como mínimo al **Grupo B1**. La hidratación sigue las mismas pautas (usando peso ideal pregestacional o ajustado) y se debe evitar AINEs; el parto debe posponerse si es posible hasta estabilizar el choque y corregir la coagulopatía.\n\n### Sobrecarga de volumen\nComplicación iatrogénica frecuente por exceso de líquidos IV o continuación innecesaria en la fase de recuperación. Se manifiesta por disnea, taquipnea, estertores crepitantes, ingurgitación yugular, hepatomegalia dolorosa y ascitis tensa. Manejo: suspender o reducir al mínimo los líquidos IV, oxigenoterapia y **furosemida IV** (0.5–1 mg/kg) una vez que el paciente esté hemodinámicamente estable.\n\n### Criterios de alta hospitalaria (OPS 2015)\nDeben cumplirse **todos** los siguientes:\n1. Ausencia de fiebre por al menos 48 horas sin antipiréticos.\n2. Mejoría clínica evidente (bienestar general, apetito, estabilidad hemodinámica, diuresis normal, ausencia de dificultad respiratoria).\n3. Tendencia ascendente del recuento de plaquetas (habitualmente > 50,000/mm³).\n4. Hematocrito estable sin administración de líquidos intravenosos.",
+      "clinicalPearls": [
+        "No es necesario esperar a que las plaquetas superen 100,000/mm³ para dar de alta si ya están en franco ascenso y el paciente lleva 48 h afebril y estable."
+      ]
+    },
+    {
+      "id": "dengue-8-prevencion",
+      "heading": "8. Vigilancia Epidemiológica, Control Vectorial y Perlas ENAI",
+      "contentMarkdown": "El control del dengue en El Salvador se sustenta en la **vigilancia epidemiológica oportuna**, el manejo clínico estandarizado para llevar la letalidad por debajo del 0.05%, y el **control integrado de vectores** (eliminación de criaderos domésticos de *Aedes aegypti*, abatización/larvicidas, fumigación espacial en brotes y uso de mosquiteros en pacientes virémicos).\n\n### Perlas de Examen ENAI — Dengue\n- El **leucograma temprano** muestra leucopenia antes que trombocitopenia.\n- La **prueba del torniquete** positiva (>= 20 petequias en un cuadrado de 2.5 x 2.5 cm tras mantener el manguito en presión media entre PAS y PAD por 5 min en adultos, 3 min en niños) indica fragilidad capilar, no dengue grave por sí sola.\n- El **paracetamol** es el único antipirético/analgésico recomendado.\n- La **defervescencia** marca el inicio de la fase crítica, nunca el alta automática.",
+      "clinicalPearls": [
+        "Aislar al paciente febril bajo mosquitero durante los primeros 5 días evita que nuevos mosquitos *Aedes* se infecten y propaguen el brote intrahospitalario."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "topicId": "ped-ivrs",
+  "areaId": "pediatria",
+  "title": "Infecciones de Vías Respiratorias Superiores (IVRS)",
+  "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Caps. 407, 408, 409, 411, 412 y 418",
+  "estimatedMinutes": 60,
+  "learningObjectives": [
+    "Diferenciar clínicamente las seis principales entidades de IVRS pediátricas cubiertas en Nelson (resfriado común, sinusitis, faringoamigdalitis, otitis media, crup y epiglotitis).",
+    "Aplicar criterios diagnósticos validados: criterios de Centor/McIsaac en faringoamigdalitis, criterios de sinusitis bacteriana aguda y escala de Westley en crup.",
+    "Seleccionar la antibioticoterapia de primera línea y dosis exactas por peso en faringitis estreptocócica, otitis media aguda y sinusitis bacteriana.",
+    "Reconocer y manejar de forma urgente la obstrucción de vía aérea superior (crup moderado-grave y epiglotitis aguda)."
+  ],
+  "sections": [
+    {
+      "id": "ped-ivrs-resfriado-sinusitis",
+      "heading": "1. Resfriado Común (Cap. 407) y Sinusitis Aguda (Cap. 409)",
+      "contentMarkdown": "### Resfriado Común (Rinosinusitis Viral)\nEs la infección más frecuente en la infancia (6-8 episodios/año en preescolares). El **rinovirus** causa >50% de los casos, seguido de coronavirus, VSR, parainfluenza e influenza. Cursa con rinorrea (inicialmente acuosa, luego mucopurulenta sin que ello signifique sobreinfección bacteriana), congestión nasal, odinofagia leve y febrícula durante 5-10 días. El manejo es **exclusivamente sintomático** (lavados nasales con solución salina, hidratación, antipiréticos). Los descongestivos y antihistamínicos están contraindicados en menores de 2-6 años.\n\n### Rinosinusitis Bacteriana Aguda (RSBA)\nComplica 5-10% de las IVRS virales. Patógenos: *S. pneumoniae*, *Haemophilus influenzae* no tipificable y *Moraxella catarrhalis*. Se diagnostica clínicamente cuando cumple **uno de tres criterios**:\n1. **Síntomas persistentes**: rinorrea y/o tos diurna sin mejoría por **>= 10 días**.\n2. **Inicio grave**: fiebre >= 39 °C y rinorrea purulenta por **>= 3 días consecutivos**.\n3. **Empeoramiento bifásico ('doble enfermar')**: mejoría inicial tras IVRS seguida de recaída febril y aumento de rinorrea/tos hacia el día 5-7.\n\nTratamiento de elección: **Amoxicilina 45 mg/kg/día** (o **90 mg/kg/día** + clavulanato si hay riesgo de resistencia, <2 años, asistencia a guardería o uso reciente de antibióticos) durante 10 días.",
+      "clinicalPearls": [
+        "La rinorrea purulenta durante los días 3 a 7 de un resfriado común refleja descamación epitelial y migración neutrofílica normal, NO infección bacteriana.",
+        "Las radiografías de senos paranasales no están indicadas en RSBA no complicada; la TC con contraste se reserva para sospecha de complicaciones orbitarias (celulitis periorbitaria/orbitaria) o intracraneales."
+      ]
+    },
+    {
+      "id": "ped-ivrs-faringitis",
+      "heading": "2. Faringoamigdalitis Aguda (Cap. 408)",
+      "contentMarkdown": "La mayoría de las faringoamigdalitis en menores de 3 años son **virales** (adenovirus, enterovirus, VEB, parainfluenza). El principal agente bacteriano tratable es **Streptococcus pyogenes (EBHGA)**, responsable del 20-30% de los casos en niños de 5-15 años.\n\n### Diferenciación Clínica y Criterios de Centor / McIsaac\nSugieren **etiología viral**: conjuntivitis, coriza, tos, disfonía, diarrea o vesículas/úlceras orales (herpangina por Coxsackie, gingivoestomatitis herpética). Sugieren **EBHGA**: inicio súbito, odinofagia intensa, fiebre, cefalea, dolor abdominal/vómitos, exudado amigdalino, adenopatía cervical anterior dolorosa, petequias en paladar blando y exantema escarlatiniforme.\n\n### Diagnóstico y Tratamiento\nRequiere confirmación microbiológica mediante **prueba rápida de detección de antígeno (RADT)** o **cultivo faríngeo** (estándar de oro) antes de iniciar antibióticos, excepto en escarlatina clínica evidente. El objetivo primordial es prevenir la **fiebre reumática aguda** (ventana terapéutica hasta 9 días desde el inicio).\n- **Primera línea**: **Amoxicilina 50 mg/kg/día** (máx 1 g/día) cada 12-24 h por **10 días**, o **Penicilina G benzatínica** dosis única IM (600,000 UI si <27 kg; 1,200,000 UI si >=27 kg).\n- **Alergia no anafiláctica a penicilina**: Cefalexina o cefadroxilo 10 días. **Alergia tipo I**: Azitromicina (12 mg/kg/día x 5 d) o clindamicina.",
+      "redFlags": [
+        "Sospechar absceso periamigdalino o retrofaríngeo ante trismo, voz en 'papa caliente', asimetría amigdalina con desplazamiento de la úvula, tortícolis o babeo."
+      ]
+    },
+    {
+      "id": "ped-ivrs-oma",
+      "heading": "3. Otitis Media Aguda (OMA) (Cap. 418)",
+      "contentMarkdown": "La OMA es la infección bacteriana pediátrica más frecuente por la que se prescriben antibióticos. Su pico de incidencia ocurre entre los **6 y 24 meses**, favorecida por una trompa de Eustaquio más corta, horizontal y complaciente. Etiología bacteriana: *S. pneumoniae* (25-40%), *H. influenzae* no tipificable (25-40%) y *M. catarrhalis* (10-15%).\n\n### Diagnóstico Otoscópico Estricto\nExige **abombamiento moderado a grave de la membrana timpánica (MT)** o **otorrea reciente** no debida a otitis externa; o bien abombamiento leve con otalgia intensa (<48 h) o eritema intenso de la MT. La simple hiperemia timpánica o el líquido sin abombamiento ni signos agudos corresponde a **otitis media con efusión (OME)**, que NO requiere antibióticos.\n\n### Manejo y Antibioticoterapia\n- **Analgesia obligatoria** (ibuprofeno o paracetamol) en todos los casos.\n- **Antibioticoterapia inmediata**: todos los <6 meses; 6-23 meses con OMA bilateral o enfermedad grave (otalgia moderada-grave >=48 h o fiebre >=39 °C); o cualquier edad con otorrea/enfermedad grave. En casos no graves unilaterales >=6 meses o >=2 años no graves puede considerarse observación estrecha 48-72 h.\n- **Elección**: **Amoxicilina a dosis alta 80-90 mg/kg/día** dividida cada 12 h (duración: 10 días en <2 años o enfermedad grave; 7 días en 2-5 años leve-moderada; 5-7 días en >=6 años). Si recibió amoxicilina en los últimos 30 días, tiene conjuntivitis purulenta asociada (*H. influenzae*) o falla a las 48-72 h, cambiar a **Amoxicilina-ácido clavulánico (90 mg/kg/día de amoxicilina)**."
+    },
+    {
+      "id": "ped-ivrs-crup-epiglotitis",
+      "heading": "4. Crup (Laringotraqueobronquitis, Cap. 411) y Epiglotitis Aguda (Cap. 412)",
+      "contentMarkdown": "Ambas producen obstrucción aguda de la vía aérea superior con **estridor inspiratorio**, pero su manejo y pronóstico son radicalmente distintos.\n\n### Crup Viral (Laringotraqueobronquitis)\n- **Etiología**: Virus **parainfluenza tipo 1** (75% de casos), seguido de parainfluenza 2 y 3, VSR e influenza. Afecta niños de **6 meses a 3 años**.\n- **Clínica**: Pródromo catarral 1-3 días, seguido de **tos perruna/metálica**, disfonía y estridor inspiratorio que empeora de noche o con el llanto. Signo radiográfico clásico: **'signo de la aguja' o en punta de lápiz** (estrechamiento subglótico, aunque el diagnóstico es clínico).\n- **Tratamiento (Escala de Westley)**:\n  - **Todos los casos (incluso leves)**: **Dexametasona dosis única 0.6 mg/kg** (máx 10-16 mg) VO, IM o IV (o budesonida nebulizada 2 mg si vómitos).\n  - **Crup moderado-grave (estridor en reposo, tiraje)**: Añadir **adrenalina racémica o L-adrenalina nebulizada** (0.5 mL/kg de solución 1:1000, máx 5 mL) + oxígeno si SatO2 <92%. Observar mínimo 2-4 horas tras adrenalina por riesgo de efecto rebote.\n\n### Epiglotitis Aguda (Supraglotitis)\n- **Etiología**: Clásicamente *Haemophilus influenzae* tipo b (Hib) en no vacunados; actualmente *S. pyogenes*, *S. aureus*, *S. pneumoniae*.\n- **Clínica ('Las 4 D')**: Inicio fulminante con fiebre alta, aspecto tóxico, **Disfagia, Disfonía (voz apagada), Drooling (babeo continuo) y Distress respiratorio** con postura en **trípode** (sentado, inclinado hacia adelante, cuello extendido). Sin tos perruna.\n- **Manejo de Emergencia**: **NO agitar al niño, NO intentar visualizar la faringe con bajalenguas, NO canalizar ni tomar Rx en sala común**. Asegurar la vía aérea de inmediato en quirófano o UCIP mediante intubación endotraqueal controlada; luego iniciar **ceftriaxona** (o cefotaxima) + vancomicina IV.",
+      "tables": [
+        {
+          "headers": [
+            "Característica",
+            "Crup Viral",
+            "Epiglotitis Aguda",
+            "Traqueítis Bacteriana"
+          ],
+          "rows": [
+            [
+              "Edad típica",
+              "6 meses - 3 años",
+              "2 - 7 años (no vacunados)",
+              "Cualquier edad pediátrica"
+            ],
+            [
+              "Inicio",
+              "Gradual (pródromo 1-3 d)",
+              "Fulminante (horas)",
+              "Bifásico (empeoramiento tras crup)"
+            ],
+            [
+              "Fiebre",
+              "Ausente o febrícula",
+              "Alta (>39 °C), aspecto tóxico",
+              "Alta, aspecto tóxico"
+            ],
+            [
+              "Tos",
+              "Perruna / metálica",
+              "Ausente",
+              "Productiva purulenta, dolorosa"
+            ],
+            [
+              "Babeo / Postura",
+              "Ausente / acostado",
+              "Babeo intenso / trípode",
+              "Variable"
+            ],
+            [
+              "Manejo prioritario",
+              "Dexametasona +/- adrenalina neb.",
+              "Intubación inmediata + Ceftriaxona",
+              "Intubación + desbridamiento + Vancomicina/Ceftriaxona"
+            ]
+          ]
+        }
+      ],
+      "redFlags": [
+        "En epiglotitis, el llanto o la exploración forzada de la orofaringe con depresor lingual pueden desencadenar laringoespasmo completo y paro cardiorrespiratorio inmediato."
+      ]
+    }
+  ]
+}

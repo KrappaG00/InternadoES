@@ -1,0 +1,75 @@
+{
+  "topicId": "go-nacer",
+  "areaId": "ginecologia-obstetricia",
+  "title": "Ley Nacer con Cariño para un Parto Respetado y un Cuidado Cariñoso y Sensible para el Recién Nacido",
+  "bibliography": "Ley Nacer con Cariño, MINSAL 2022, disponible en: https://crecerjuntos.gob.sv/dist/documents/Ley_nacer_con_carino.pdf",
+  "estimatedMinutes": 50,
+  "learningObjectives": [
+    "Explicar el objeto, principios rectores y ámbito de aplicación de la Ley Nacer con Cariño en El Salvador (MINSAL 2022).",
+    "Enumerar los derechos de la mujer durante el embarazo, trabajo de parto, parto y puerperio, incluyendo el plan de parto y el acompañante de elección.",
+    "Identificar las prácticas basadas en evidencia obligatorias y las intervenciones médicas proscritas como rutina (Kristeller, episiotomía rutinaria, rasurado, enema).",
+    "Describir los derechos inmediatos del recién nacido (pinzamiento oportuno del cordón, contacto piel con piel >=1 hora, lactancia materna temprana y alojamiento conjunto)."
+  ],
+  "sections": [
+    {
+      "id": "go-nacer-marco",
+      "heading": "1. Objeto, Principios Rectores y Ámbito de Aplicación",
+      "contentMarkdown": "La **Ley Nacer con Cariño para un Parto Respetado y un Cuidado Cariñoso y Sensible para el Recién Nacido** (aprobada en agosto de 2021 y vigente desde febrero de 2022) es normativa de orden público y obligatorio cumplimiento en **todo el Sistema Nacional Integrado de Salud (SNIS)** de El Salvador (hospitales MINSAL, ISSS, Bienestar Magisterial, Sanidad Militar y sector privado).\n\n### Objeto de la Ley\nGarantizar y proteger los derechos de la mujer desde el embarazo, parto y puerperio, así como los derechos de la niña y el niño desde la gestación y nacimiento, asegurando una atención **humanizada, respetuosa, basada en evidencia científica** y libre de violencia obstétrica.\n\n### Principios Rectores\n- **Interés superior de la niña y el niño** y prioridad absoluta en su atención.\n- **Igualdad, no discriminación e interculturalidad** (respeto a creencias, idioma y prácticas culturales seguras).\n- **Autonomía y consentimiento informado**: Toda intervención médica requiere explicación clara, veraz y autorización expresa de la mujer.\n- **Parto fisiológico como proceso natural**: Evitar la medicalización innecesaria.",
+      "clinicalPearls": [
+        "La Ley Nacer con Cariño se articula con la Política Nacional de Apoyo al Desarrollo Infantil Temprano 'Crecer Juntos', promoviendo el vínculo afectivo desde el nacimiento."
+      ]
+    },
+    {
+      "id": "go-nacer-derechos-mujer",
+      "heading": "2. Derechos de la Mujer Durante el Embarazo, Parto y Puerperio",
+      "contentMarkdown": "Toda mujer gestante tiene derecho garantizado por ley a:\n1. **Educación prenatal y Plan de Parto**: Recibir información completa sobre el proceso fisiológico y elaborar su plan de parto respetado.\n2. **Acompañamiento continuo**: Estar acompañada durante todo el trabajo de parto, parto (vaginal o cesárea, salvo emergencia crítica justificada) y puerperio por **la persona de su libre elección** (pareja, familiar, doula u otra).\n3. **Libre movimiento y elección de posición**: Deambular durante la fase activa y elegir libremente la posición para parir (vertical, cuclillas, cuatro puntos, semisentada, lateral o litotomía) según su comodidad.\n4. **Ingesta de líquidos claros y alimentos ligeros** durante el trabajo de parto de bajo riesgo.\n5. **Alivio del dolor**: Acceso a métodos no farmacológicos (hidroterapia, masajes, pelota obstétrica, respiración, aromaterapia) y farmacológicos (analgesia epidural cuando esté disponible y sea solicitada).\n6. **Trato digno e intimidad**: Ser llamada por su nombre, privacidad física, no ser objeto de burlas, regaños ni violencia obstétrica."
+    },
+    {
+      "id": "go-nacer-practicas",
+      "heading": "3. Prácticas Basadas en Evidencia vs. Prácticas Proscritas",
+      "contentMarkdown": "La ley y los lineamientos técnicos del MINSAL prohíben las intervenciones rutinarias sin indicación médica documentada:",
+      "tables": [
+        {
+          "headers": [
+            "Práctica Proscrita / No Rutinaria",
+            "Práctica Basada en Evidencia (Recomendada)"
+          ],
+          "rows": [
+            [
+              "Maniobra de Kristeller (presión fúndica en expulsivo)",
+              "PROHIBIDA absolutamente por riesgo de ruptura uterina, desgarros y trauma fetal"
+            ],
+            [
+              "Episiotomía rutinaria",
+              "Episiotomía selectiva (solo ante indicación fetal o riesgo inminente de desgarro grave)"
+            ],
+            [
+              "Rasurado púbico y enema evacuante de rutina",
+              "No recomendados; no reducen infecciones y causan incomodidad"
+            ],
+            [
+              "Inducción o conducción rutinaria con oxitocina",
+              "Uso exclusivo bajo indicación obstétrica justificada y consentimiento informado"
+            ],
+            [
+              "Amniotomía rutinaria precoz",
+              "Dejar evolución espontánea salvo indicación clínica específica"
+            ],
+            [
+              "Tactos vaginales frecuentes por múltiples evaluadores",
+              "Limitar tactos vaginales (cada 4 horas en fase activa) por un solo profesional con asepsia"
+            ]
+          ]
+        }
+      ],
+      "redFlags": [
+        "Realizar maniobra de Kristeller, negar el acompañante sin causa clínica justificada o practicar procedimientos sin consentimiento informado constituye infracción a la Ley Nacer con Cariño."
+      ]
+    },
+    {
+      "id": "go-nacer-rn",
+      "heading": "4. Derechos Inmediatos del Recién Nacido (Cuidado Cariñoso)",
+      "contentMarkdown": "Si el recién nacido (RN) nace vigoroso (buen tono, llanto/respiración espontánea), la ley garantiza:\n1. **Pinzamiento oportuno (tardío) del cordón umbilical**: Esperar **entre 1 y 3 minutos** (o hasta que deje de latir) antes de pinzar. Aumenta las reservas de hierro, previene anemia ferropénica del lactante y mejora la transición hemodinámica.\n2. **Contacto piel con piel inmediato e ininterrumpido**: Colocar al RN desnudo sobre el pecho materno inmediatamente al nacer durante **al menos la primera hora de vida** (o hasta completar la primera toma). Posponer somatometría, profilaxis ocular y vitamina K hasta después de esta primera hora.\n3. **Lactancia materna temprana**: Iniciar el amamantamiento dentro de la **primera hora de vida**, sin ofrecer sucedáneos de leche materna ni sueros glucosados.\n4. **Alojamiento conjunto**: Permanencia continua del binomio madre-hijo las 24 horas del día, salvo necesidad de cuidado intensivo neonatal."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "topicId": "tg-ram",
+  "areaId": "temas-generales",
+  "title": "Resistencia a Antimicrobianos",
+  "bibliography": "Lineamientos técnicos para la vigilancia y contención de la resistencia antimicrobiana y prevención de la diseminación de patógenos resistentes, MINSAL, disponible en: https://asp.salud.gob.sv/regulacion/pdf/lineamientos/lineamientostecnicosparalavigilanciaycontenciondelaresistenciaantimicrobianayprevenciondeladiseminaciondepatogenosresistentes-Acuerdo-884_v1.pdf",
+  "estimatedMinutes": 50,
+  "learningObjectives": [
+    "Comprender los conceptos fundamentales de la resistencia a los antimicrobianos (RAM) bajo el enfoque multisectorial 'Una Salud' (One Health).",
+    "Explicar los cuatro mecanismos bioquímicos principales de resistencia bacteriana y los genes/enzimas de mayor relevancia clínica (BLEE, carbapenemasas, mecA, vanA).",
+    "Identificar los patógenos prioritarios bajo vigilancia epidemiológica del MINSAL (ERC, Acinetobacter y Pseudomonas MDR, MRSA, VRE).",
+    "Aplicar la clasificación AWaRe de la OMS (Access, Watch, Reserve) y los principios de los Programas de Optimización de Antimicrobianos (PROA).",
+    "Implementar medidas de Prevención y Control de Infecciones (PCI), precauciones de contacto, tamizaje de colonización y notificación obligatoria."
+  ],
+  "sections": [
+    {
+      "id": "ram-1-marco",
+      "heading": "1. Concepto de RAM, Enfoque 'Una Salud' y Marco Normativo MINSAL",
+      "contentMarkdown": "La **Resistencia a los Antimicrobianos (RAM)** es la capacidad de un microorganismo (bacteria, virus, hongo o parásito) para sobrevivir y multiplicarse en presencia de concentraciones de un agente antimicrobiano que normalmente lo inhibirían o destruirían. La OMS la clasifica entre las diez principales amenazas para la salud pública mundial.\n\nEl **Acuerdo 884_v1 del MINSAL** establece los lineamientos técnicos nacionales para la vigilancia, contención de la RAM y prevención de la diseminación de patógenos resistentes en el Sistema Nacional Integrado de Salud (SNIS), alineados con el enfoque **\"Una Salud\" (*One Health*)**, que integra:\n- **Salud humana**: Uso racional en hospitales y comunidad, control de infecciones asociadas a la atención sanitaria (IAAS).\n- **Salud animal**: Prohibición o restricción del uso de antibióticos como promotores de crecimiento en ganadería y avicultura.\n- **Medio ambiente**: Manejo seguro de efluentes hospitalarios, farmacéuticos y agropecuarios.\n\nLa resistencia puede ser **intrínseca (natural)** —propia de la especie bacteriana (ej. resistencia natural de *Enterococcus* a cefalosporinas o de *Pseudomonas aeruginosa* a ampicilina)— o **adquirida**, por mutación cromosómica espontánea o por **transferencia horizontal de genes** (plásmidos, transposones, integrones) mediante conjugación, transformación o transducción.",
+      "clinicalPearls": [
+        "La transferencia horizontal mediante plásmidos permite que genes de carbapenemasas o BLEE salten rápidamente entre distintas especies de *Enterobacterales* en el intestino o en el ambiente hospitalario."
+      ]
+    },
+    {
+      "id": "ram-2-mecanismos",
+      "heading": "2. Mecanismos Bioquímicos de Resistencia Bacteriana",
+      "contentMarkdown": "Las bacterias despliegan cuatro mecanismos moleculares principales para evadir la acción de los antibióticos:\n\n1. **Inactivación o modificación enzimática del antibiótico**:\n   - **Betalactamasas**: Hidrolizan el anillo betalactámico. Destacan las **BLEE** (betalactamasas de espectro extendido, ej. CTX-M, TEM, SHV — confieren resistencia a penicilinas, cefalosporinas de 1.ª–4.ª generación y aztreonam, pero son inhibidas por ácido clavulánico/tazobactam y sensibles a carbapenémicos), las enzimas **AmpC** (no inhibidas por clavulánico; hidrolizan cefamicinas como cefoxitina) y las **Carbapenemasas** (KPC [clase A], metalo-betalactamasas NDM/VIM/IMP [clase B, dependientes de zinc], OXA-48 [clase D]).\n   - Enzimas modificadoras de aminoglucósidos (acetiltransferasas, fosfotransferasas).\n2. **Modificación o alteración del sitio blanco**:\n   - **MRSA / SARM**: Adquisición del gen ***mecA*** en el casete cromosómico SCC*mec*, que codifica la proteína fijadora de penicilina alterada **PBP2a**, con baja afinidad por casi todos los betalactámicos (excepto ceftarolina).\n   - **VRE / ERV**: Genes ***vanA / vanB*** cambian el precursor peptidoglucano terminal D-Ala-D-Ala por **D-Ala-D-Lac**, impidiendo la unión de vancomicina.\n   - Mutaciones en **ADN girasa (*gyrA*) y topoisomerasa IV** confieren resistencia a fluoroquinolonas.\n3. **Disminución de la permeabilidad de membrana (pérdida de porinas)**:\n   - Frecuente en bacilos Gram negativos (ej. pérdida de la porina **OprD** en *Pseudomonas aeruginosa* que genera resistencia selectiva a **imipenem**).\n4. **Bombas de flujo activo (eflujo)**:\n   - Expulsan activamente el antibiótico desde el periplasma o citoplasma hacia el exterior (ej. sistema MexAB-OprM en *P. aeruginosa*, bombas TetA para tetraciclinas).",
+      "clinicalPearls": [
+        "Las metalo-betalactamasas (NDM, VIM, IMP) NO son inhibidas por avibactam, vaborbactam ni relebactam, pero no hidrolizan aztreonam (de ahí la combinación sinérgica ceftazidima-avibactam + aztreonam)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Mecanismo",
+            "Ejemplo clínico clave",
+            "Implicación terapéutica"
+          ],
+          "rows": [
+            [
+              "Inactivación enzimática (BLEE)",
+              "*E. coli* / *K. pneumoniae* BLEE+",
+              "Resistencia a ceftriaxona/cefotaxima/cefepime; tratar graves con carbapenémicos"
+            ],
+            [
+              "Inactivación enzimática (Carbapenemasas)",
+              "ERC productores de KPC o NDM",
+              "Resistencia a meropenem/imipenem; requiere ceftazidima-avibactam (KPC) o combinaciones/colistina (NDM)"
+            ],
+            [
+              "Alteración de sitio blanco (PBP2a)",
+              "*S. aureus* resistente a meticilina (MRSA)",
+              "Resistencia a oxacilina, dicloxacilina y cefalosporinas; usar vancomicina o linezolid"
+            ],
+            [
+              "Alteración de sitio blanco (D-Ala-D-Lac)",
+              "*Enterococcus faecium* resistente a vancomicina (VRE)",
+              "Resistencia a vancomicina; usar linezolid o daptomicina"
+            ],
+            [
+              "Pérdida de porina (OprD)",
+              "*P. aeruginosa* resistente a imipenem",
+              "Puede conservar sensibilidad a meropenem o cefepime según perfil"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ram-3-patogenos",
+      "heading": "3. Patógenos Prioritarios bajo Vigilancia (OMS / MINSAL)",
+      "contentMarkdown": "Los lineamientos MINSAL priorizan la vigilancia microbiológica y contención de microorganismos de alerta epidemiológica (grupo **ESKAPE** y patógenos críticos OMS):\n\n- ***Enterobacterales* resistentes a carbapenémicos (ERC / CRE)** (principalmente *Klebsiella pneumoniae*, *Escherichia coli*, *Enterobacter* spp.).\n- ***Acinetobacter baumannii* resistente a carbapenémicos** (alta persistencia en superficies hospitalarias y UCI).\n- ***Pseudomonas aeruginosa* resistente a carbapenémicos o multidrogorresistente (MDR/XDR)**.\n- ***Staphylococcus aureus* resistente a meticilina (MRSA / SARM)** y con sensibilidad disminuida a vancomicina (VISA/VRSA).\n- ***Enterococcus* spp. resistente a vancomicina (VRE / ERV)**.\n\n### Definiciones operativas de resistencia\n- **MDR (Multidrogorresistente)**: No susceptibilidad a al menos **1 agente en >= 3 categorías** antimicrobianas.\n- **XDR (Extensamente resistente)**: No susceptibilidad a al menos 1 agente en todas las categorías **excepto <= 2 categorías**.\n- **PDR (Pandrogoresistente)**: No susceptibilidad a **todos los agentes** de todas las categorías antimicrobianas.",
+      "redFlags": [
+        "El aislamiento de un patógeno productor de carbapenemasas (ERC, *A. baumannii* CR, *P. aeruginosa* CR) o VRE debe notificarse de inmediato al Comité de Prevención y Control de Infecciones (CPCI) y enviarse cepa al LNSP."
+      ]
+    },
+    {
+      "id": "ram-4-aware",
+      "heading": "4. Clasificación AWaRe de la OMS y Uso Racional",
+      "contentMarkdown": "La OMS y el MINSAL utilizan la clasificación **AWaRe** para guiar la prescripción antimicrobiana y preservar la eficacia de los antibióticos de última línea:\n\n- **Access (Acceso)**: Antibióticos de primera o segunda elección para infecciones comunes, con estrecho espectro, bajo costo y menor potencial de inducir resistencia (ej. **amoxicilina, ampicilina, amoxicilina-clavulanato, cefazolina, cloxacilina/oxacilina, gentamicina, nitrofurantoína, trimetoprim-sulfametoxazol, doxiciclina**). Meta OMS/MINSAL: que representen **>= 60%** del consumo total de antibióticos.\n- **Watch (Vigilancia / Precaución)**: Mayor potencial de selección de resistencia; deben reservarse para indicaciones específicas y monitorearse estrechamente (ej. **ceftriaxona, cefotaxima, cefepime, piperacilina-tazobactam, ciprofloxacina, levofloxacina, azitromicina, vancomicina, meropenem, imipenem**).\n- **Reserve (Reserva)**: Último recurso exclusivo para infecciones confirmadas o altamente sospechosas por patógenos MDR/XDR; requieren autorización estricta del PROA/infectología (ej. **colistina, linezolid, daptomicina, tigeciclina, ceftazidima-avibactam, aztreonam**).",
+      "tables": [
+        {
+          "headers": [
+            "Categoría AWaRe",
+            "Objetivo clínico",
+            "Ejemplos representativos"
+          ],
+          "rows": [
+            [
+              "Access (Acceso)",
+              "Primera línea en infecciones comunitarias y profilaxis (>=60% del consumo)",
+              "Amoxicilina, ampicilina, cefazolina, oxacilina, gentamicina, TMP-SMX"
+            ],
+            [
+              "Watch (Vigilancia)",
+              "Indicaciones específicas; alto riesgo de seleccionar resistencia",
+              "Ceftriaxona, ciprofloxacina, piperacilina-tazobactam, vancomicina, meropenem"
+            ],
+            [
+              "Reserve (Reserva)",
+              "Último recurso en bacterias MDR/XDR; uso restringido",
+              "Colistina, linezolid, tigeciclina, ceftazidima-avibactam, daptomicina"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ram-5-proa",
+      "heading": "5. Programas de Optimización de Antimicrobianos (PROA)",
+      "contentMarkdown": "El **PROA** (*Antimicrobial Stewardship Program*) es un conjunto coordinado de intervenciones hospitalarias y ambulatorias para mejorar los desenlaces clínicos, reducir eventos adversos (como infección por *Clostridioides difficile*) y frenar la aparición de RAM.\n\n### Pilares operativos del PROA (MINSAL Acuerdo 884_v1)\n1. **Equipo multidisciplinario**: Infectólogo/médico capacitado, farmacéutico clínico, microbiólogo y enfermería de control de infecciones.\n2. **Toma adecuada de cultivos antes de iniciar antibióticos** (hemocultivos, urocultivo, secreciones) sin retrasar el inicio en sepsis/choque séptico.\n3. **Desescalamiento terapéutico** a las 48–72 horas: ajustar de un esquema empírico de amplio espectro a un antibiótico dirigido de espectro estrecho (preferiblemente categoría *Access*) según el antibiograma.\n4. **Terapia secuencial (IV a VO)** cuando el paciente está estable, afebril y tolera la vía oral.\n5. **Auditoría prospectiva con retroalimentación** y **restricción/preautorización** de antibióticos de reserva.\n6. **Duración óptima y profilaxis quirúrgica**: La profilaxis antibiótica quirúrgica (habitualmente **cefazolina**) se administra 30–60 min antes de la incisión y **debe suspenderse dentro de las primeras 24 horas** (idealmente dosis única).",
+      "clinicalPearls": [
+        "Prolongar la profilaxis quirúrgica más allá de 24 horas NO reduce la infección del sitio quirúrgico, pero SÍ aumenta la resistencia bacteriana y la colitis por *C. difficile*.",
+        "Nunca tratar la colonización asintomática (ej. bacteriuria asintomática en no embarazadas ni sometidos a cirugía urológica) con antibióticos."
+      ]
+    },
+    {
+      "id": "ram-6-pci",
+      "heading": "6. Prevención y Control de Infecciones (PCI) y Precauciones de Contacto",
+      "contentMarkdown": "Para contener la diseminación cruzada de patógenos resistentes dentro de los hospitales del SNIS, el Acuerdo 884_v1 exige el cumplimiento estricto de las medidas de PCI:\n\n1. **Higiene de manos** (5 momentos de la OMS: antes de tocar al paciente, antes de procedimiento limpio/aséptico, después de exposición a fluidos, después de tocar al paciente, después de tocar el entorno del paciente).\n2. **Precauciones de contacto** para pacientes colonizados o infectados por ERC, *A. baumannii* MDR, *P. aeruginosa* MDR, MRSA o VRE:\n   - Habitación individual (preferente) o **aislamiento en cohorte** (agrupar pacientes con el mismo microorganismo y mecanismo de resistencia) con personal exclusivo si es posible.\n   - Uso de **bata limpia no estéril y guantes** al ingresar a la habitación y retirarlos antes de salir, seguido de higiene de manos.\n   - Equipos médicos dedicados (estetoscopio, tensiómetro, termómetro) de uso exclusivo del paciente.\n3. **Limpieza y desinfección ambiental terminal y concurrente**: Especial énfasis en superficies de alto contacto (barandales, bombas de infusión, mesas) con desinfectantes aprobados (hipoclorito de sodio o amonio cuaternario según protocolo).\n4. **Tamizaje de vigilancia activa**: Hisopado rectal para detección de portadores de **ERC o VRE** (y nasal/inguinal para **MRSA**) al ingreso en UCI, traslados desde otros centros o en investigación de brotes.",
+      "redFlags": [
+        "El uso de guantes NUNCA sustituye la higiene de manos antes de colocárselos y después de retirarlos."
+      ]
+    },
+    {
+      "id": "ram-7-diagnostico",
+      "heading": "7. Vigilancia Microbiológica y Pruebas Fenotípicas/Moleculares",
+      "contentMarkdown": "El laboratorio de microbiología clínica desempeña un rol central en la detección de mecanismos de resistencia mediante:\n- **Antibiograma estandarizado** (Kirby-Bauer / disco-difusión o microdilución en caldo según puntos de corte CLSI/EUCAST vigentes).\n- **Pruebas fenotípicas confirmatorias**:\n  - **BLEE**: Test de sinergia de doble disco (cefotaxima/ceftazidima con y sin ácido clavulánico: aumento >= 5 mm del halo).\n  - **Carbapenemasas**: Test de inactivación de carbapenémicos modificado (**mCIM / eCIM** para distinguir serin-carbapenemasas como KPC de metalo-betalactamasas como NDM), test colorimétrico rápido (Carba NP) o inmunocromatografía lateral para KPC, NDM, VIM, IMP y OXA-48.\n- **Pruebas moleculares (PCR)**: Detección directa de genes *bla*KPC, *bla*NDM, *mecA*, *vanA* para confirmación en el LNSP y control de brotes.",
+      "clinicalPearls": [
+        "En el antibiograma de un *Staphylococcus aureus*, la resistencia a **cefoxitina** es el marcador fenotípico estándar para detectar resistencia mediada por *mecA* (MRSA)."
+      ]
+    },
+    {
+      "id": "ram-8-perlas",
+      "heading": "8. Perlas de Examen ENAI — Resistencia a Antimicrobianos",
+      "contentMarkdown": "### Puntos clave de evaluación ENAI\n- **Acuerdo 884_v1 MINSAL**: Vigilancia y contención de RAM bajo enfoque **\"Una Salud\"**.\n- **BLEE**: Hidrolizan penicilinas y cefalosporinas; inhibidas por ácido clavulánico/tazobactam; tratamiento de elección en infecciones graves = **carbapenémicos**.\n- **MRSA**: Gen ***mecA*** -> proteína **PBP2a**; marcador en antibiograma = **cefoxitina** resistente.\n- **VRE**: Genes ***vanA/vanB*** -> cambio de D-Ala-D-Ala a **D-Ala-D-Lac**.\n- **Clasificación AWaRe OMS**: Access (>=60% del consumo), Watch, Reserve (colistina, linezolid, ceftazidima-avibactam).\n- **PROA**: Cultivos previos, desescalamiento a 48–72 h, profilaxis quirúrgica <= 24 h.\n- **PCI**: 5 momentos de higiene de manos + precauciones de contacto (bata + guantes + cohorte) + tamizaje rectal para ERC/VRE.",
+      "clinicalPearls": [
+        "La automedicación y la prescripción de antibióticos para infecciones virales (resfriado común, influenza no complicada, diarrea acuosa aguda) son los principales motores de RAM en la comunidad."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "version": "2027.1.0",
+  "title": "TEMARIO PARA EXAMEN DE ASPIRANTES A INTERNADO ROTATORIO A INICIAR EN ENERO 2027 EN HOSPITALES ESCUELA DEL MINSAL",
+  "subtitle": "Simulador ENAI Rotatorio MINSAL 2027 — El Salvador",
+  "glossaryPath": "/data/glossary.json",
+  "areas": [
+    {
+      "id": "medicina-interna",
+      "name": "Medicina Interna",
+      "description": "Patologías crónicas e infecciosas prevalentes del adulto basadas en Harrison 21ª Edición.",
+      "topicIds": ["mi-hta", "mi-dm", "mi-ci", "mi-irc", "mi-neu"]
+    },
+    {
+      "id": "cirugia",
+      "name": "Cirugía",
+      "description": "Urgencias quirúrgicas, trauma, bioseguridad, ortopedia y técnica quirúrgica básica.",
+      "topicIds": ["cir-abdomen", "cir-trauma", "cir-asepsia", "cir-fracturas", "cir-suturas"]
+    },
+    {
+      "id": "pediatria",
+      "name": "Pediatría",
+      "description": "Patología aguda, respiratoria, neurológica e hidroelectrolítica pediátrica según Nelson 21ª Edición.",
+      "topicIds": ["ped-gea", "ped-ivrs", "ped-nac", "ped-crisis", "ped-electrolitos"]
+    },
+    {
+      "id": "ginecologia-obstetricia",
+      "name": "Ginecología y Obstetricia",
+      "description": "Normativa MINSAL (Ley Nacer con Cariño, Protocolos 2024) y Obstetricia de Williams 26ª Edición.",
+      "topicIds": ["go-nacer", "go-hpp", "go-the", "go-sepsis", "go-parto"]
+    },
+    {
+      "id": "temas-generales",
+      "name": "Temas Generales",
+      "description": "Vigilancia epidemiológica, arbovirosis, reanimación cardiopulmonar y resistencia antimicrobiana.",
+      "topicIds": ["tg-dengue", "tg-influenza", "tg-febril", "tg-rcp", "tg-ram"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "mi-hta",
+      "areaId": "medicina-interna",
+      "number": "1",
+      "title": "Hipertensión Arterial",
+      "bibliography": "Harrison Medicina interna. Fauci, 21ª. Ed. McGrawHill, 2022. Cap. 277",
+      "theoryPath": "/data/theory/mi-hta.json",
+      "mcqsPath": "/data/mcqs/mi-hta.json",
+      "casesPath": "/data/cases/mi-hta.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "mi-dm",
+      "areaId": "medicina-interna",
+      "number": "2",
+      "title": "Diabetes Mellitus",
+      "bibliography": "Harrison Medicina interna. Loscalzo-Fauci, 21ª. Ed. McGrawHill, 2022. Cap. 403, 404",
+      "theoryPath": "/data/theory/mi-dm.json",
+      "mcqsPath": "/data/mcqs/mi-dm.json",
+      "casesPath": "/data/cases/mi-dm.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "mi-ci",
+      "areaId": "medicina-interna",
+      "number": "3",
+      "title": "Cardiopatía Isquémica",
+      "bibliography": "Harrison Medicina interna. Loscalzo-Fauci, 21ª. Ed. McGrawHill, 2022. cap. 273",
+      "theoryPath": "/data/theory/mi-ci.json",
+      "mcqsPath": "/data/mcqs/mi-ci.json",
+      "casesPath": "/data/cases/mi-ci.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "mi-irc",
+      "areaId": "medicina-interna",
+      "number": "4",
+      "title": "IRC (Insuficiencia Renal Crónica)",
+      "bibliography": "Harrison Medicina interna. Loscalzo-Fauci, 21ª. Ed. McGrawHill, 2022. cap. 311",
+      "theoryPath": "/data/theory/mi-irc.json",
+      "mcqsPath": "/data/mcqs/mi-irc.json",
+      "casesPath": "/data/cases/mi-irc.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "mi-neu",
+      "areaId": "medicina-interna",
+      "number": "5",
+      "title": "Neumonías",
+      "bibliography": "Harrison Medicina interna. Loscalzo-Fauci, 21ª. Ed. McGrawHill, 2022. Cap. 126",
+      "theoryPath": "/data/theory/mi-neu.json",
+      "mcqsPath": "/data/mcqs/mi-neu.json",
+      "casesPath": "/data/cases/mi-neu.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "cir-abdomen",
+      "areaId": "cirugia",
+      "number": "1",
+      "title": "Abdomen Agudo",
+      "bibliography": "Abdomen Agudo_Cap46_Sabiston Cirugía 21a Edición",
+      "theoryPath": "/data/theory/cir-abdomen.json",
+      "mcqsPath": "/data/mcqs/cir-abdomen.json",
+      "casesPath": "/data/cases/cir-abdomen.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "cir-trauma",
+      "areaId": "cirugia",
+      "number": "2",
+      "title": "Valoración Inicial y Reanimación del Paciente Lesionado",
+      "bibliography": "Schwartz Principios de Cirugía, 11ª Ed., Cap. 7: Traumatismos, Valoración Inicial y Reanimación del Paciente Lesionado, págs. 183-205",
+      "theoryPath": "/data/theory/cir-trauma.json",
+      "mcqsPath": "/data/mcqs/cir-trauma.json",
+      "casesPath": "/data/cases/cir-trauma.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "cir-asepsia",
+      "areaId": "cirugia",
+      "number": "3",
+      "title": "Asepsia y Antisepsia",
+      "bibliography": "Ministerio de Salud de El Salvador, Lineamientos técnicos sobre bioseguridad, enero 2012. Disponible en: http://asp.salud.gob.sv/regulacion/pdf/lineamientos/lineamiento_Bioseguridad.pdf",
+      "theoryPath": "/data/theory/cir-asepsia.json",
+      "mcqsPath": "/data/mcqs/cir-asepsia.json",
+      "casesPath": "/data/cases/cir-asepsia.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "cir-fracturas",
+      "areaId": "cirugia",
+      "number": "4",
+      "title": "Fracturas de MS y MI",
+      "bibliography": "Schwartz Principios de Cirugía, 11ª Ed., Cap. 43 Traumatología Ortopédica, págs. 1,880-1,895",
+      "theoryPath": "/data/theory/cir-fracturas.json",
+      "mcqsPath": "/data/mcqs/cir-fracturas.json",
+      "casesPath": "/data/cases/cir-fracturas.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "cir-suturas",
+      "areaId": "cirugia",
+      "number": "5",
+      "title": "Materiales de Sutura y Agentes Anestésicos Locales",
+      "bibliography": "Gomella y Haist. Manual de referencia clínica para estudiantes y residentes, 12ed, Cap. 25 / Schwartz Principios de Cirugía, 11ª Ed., Cap. 46, Agentes Analgésicos no-opiáceos y Anestésicos locales, pág. 2,031",
+      "theoryPath": "/data/theory/cir-suturas.json",
+      "mcqsPath": "/data/mcqs/cir-suturas.json",
+      "casesPath": "/data/cases/cir-suturas.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "ped-gea",
+      "areaId": "pediatria",
+      "number": "1",
+      "title": "Gastroenteritis Aguda",
+      "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Cap. 366",
+      "theoryPath": "/data/theory/ped-gea.json",
+      "mcqsPath": "/data/mcqs/ped-gea.json",
+      "casesPath": "/data/cases/ped-gea.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "ped-ivrs",
+      "areaId": "pediatria",
+      "number": "2",
+      "title": "Infecciones de Vías Respiratorias Superiores",
+      "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Caps. 407, 408, 409, 411, 412 y 418",
+      "theoryPath": "/data/theory/ped-ivrs.json",
+      "mcqsPath": "/data/mcqs/ped-ivrs.json",
+      "casesPath": "/data/cases/ped-ivrs.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "ped-nac",
+      "areaId": "pediatria",
+      "number": "3",
+      "title": "Neumonía adquirida en la comunidad / Derrame pleural y empiema",
+      "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Caps. 428 y 429",
+      "theoryPath": "/data/theory/ped-nac.json",
+      "mcqsPath": "/data/mcqs/ped-nac.json",
+      "casesPath": "/data/cases/ped-nac.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "ped-crisis",
+      "areaId": "pediatria",
+      "number": "4",
+      "title": "Crisis epilépticas en la Infancia",
+      "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Cap. 611",
+      "theoryPath": "/data/theory/ped-crisis.json",
+      "mcqsPath": "/data/mcqs/ped-crisis.json",
+      "casesPath": "/data/cases/ped-crisis.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "ped-electrolitos",
+      "areaId": "pediatria",
+      "number": "5",
+      "title": "Trastornos Electrolíticos y Ácido básicos / Terapia de Mantenimiento y de Reposición",
+      "bibliography": "Nelson Tratado de Pediatría, 21ª. Ed. Saunders/Elsevier, 2020. Caps. 68 y 69",
+      "theoryPath": "/data/theory/ped-electrolitos.json",
+      "mcqsPath": "/data/mcqs/ped-electrolitos.json",
+      "casesPath": "/data/cases/ped-electrolitos.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "go-nacer",
+      "areaId": "ginecologia-obstetricia",
+      "number": "1",
+      "title": "Ley Nacer con Cariño",
+      "bibliography": "Ley Nacer con Cariño, MINSAL 2022, disponible en: https://crecerjuntos.gob.sv/dist/documents/Ley_nacer_con_carino.pdf",
+      "theoryPath": "/data/theory/go-nacer.json",
+      "mcqsPath": "/data/mcqs/go-nacer.json",
+      "casesPath": "/data/cases/go-nacer.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "go-hpp",
+      "areaId": "ginecologia-obstetricia",
+      "number": "2",
+      "title": "Hemorragia Posparto",
+      "bibliography": "Protocolos para la atención integral de hemorragia posparto, trastornos hipertensivos del embarazo y sepsis en obstetricia, MINSAL 2024, Acuerdo Ejecutivo 1473-13052024_v1",
+      "theoryPath": "/data/theory/go-hpp.json",
+      "mcqsPath": "/data/mcqs/go-hpp.json",
+      "casesPath": "/data/cases/go-hpp.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "go-the",
+      "areaId": "ginecologia-obstetricia",
+      "number": "3",
+      "title": "Trastornos Hipertensivos del Embarazo",
+      "bibliography": "Protocolos para la atención integral de hemorragia posparto, trastornos hipertensivos del embarazo y sepsis en obstetricia, MINSAL 2024, Acuerdo Ejecutivo 1473-13052024_v1",
+      "theoryPath": "/data/theory/go-the.json",
+      "mcqsPath": "/data/mcqs/go-the.json",
+      "casesPath": "/data/cases/go-the.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "go-sepsis",
+      "areaId": "ginecologia-obstetricia",
+      "number": "4",
+      "title": "Sepsis en Obstetricia",
+      "bibliography": "Protocolos para la atención integral de hemorragia posparto, trastornos hipertensivos del embarazo y sepsis en obstetricia, MINSAL 2024, Acuerdo Ejecutivo 1473-13052024_v1",
+      "theoryPath": "/data/theory/go-sepsis.json",
+      "mcqsPath": "/data/mcqs/go-sepsis.json",
+      "casesPath": "/data/cases/go-sepsis.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "go-parto",
+      "areaId": "ginecologia-obstetricia",
+      "number": "5",
+      "title": "Trabajo de Parto Normal",
+      "bibliography": "Obstetricia de Williams. 26a. Ed. McGrawHill, 2022 Cap. 22",
+      "theoryPath": "/data/theory/go-parto.json",
+      "mcqsPath": "/data/mcqs/go-parto.json",
+      "casesPath": "/data/cases/go-parto.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "tg-dengue",
+      "areaId": "temas-generales",
+      "number": "1",
+      "title": "Dengue",
+      "bibliography": "Dengue. Guías OPS, 2015. Guías para la Atención de Enfermos en la Región de las Américas, disponible en: https://www.paho.org/es/documentos/dengue-guias-paraatencion-enfermos-region-americas-2a-edicion",
+      "theoryPath": "/data/theory/tg-dengue.json",
+      "mcqsPath": "/data/mcqs/tg-dengue.json",
+      "casesPath": "/data/cases/tg-dengue.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "tg-influenza",
+      "areaId": "temas-generales",
+      "number": "2",
+      "title": "Influenza",
+      "bibliography": "Lineamientos técnicos para la prevención y control de la influenza, MINSAL, disponibles en: https://asp.salud.gob.sv/regulacion/pdf/lineamientos/lineamientostecnicosparalaprevencionycontroldelainfluenza-AE-2179-25082025_v1.pdf",
+      "theoryPath": "/data/theory/tg-influenza.json",
+      "mcqsPath": "/data/mcqs/tg-influenza.json",
+      "casesPath": "/data/cases/tg-influenza.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "tg-febril",
+      "areaId": "temas-generales",
+      "number": "3",
+      "title": "Enfermedad Febril Eruptiva",
+      "bibliography": "Lineamientos técnicos para la prevención y control del sarampión, rubéola, síndrome de rubéola congénita y parotiditis, MINSAL, disponible en: https://asp.salud.gob.sv/regulacion/pdf/lineamientos/lineamientostecnicosparalaprevencionycontroldelsarampionrubeolasindromederubeolacongenitayparotiditis-Acuerdo-Ejecutivo-1610-09062025_v2.pdf",
+      "theoryPath": "/data/theory/tg-febril.json",
+      "mcqsPath": "/data/mcqs/tg-febril.json",
+      "casesPath": "/data/cases/tg-febril.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "tg-rcp",
+      "areaId": "temas-generales",
+      "number": "4",
+      "title": "RCP",
+      "bibliography": "Soporte Vital Básico, SVB, AHA 2020",
+      "theoryPath": "/data/theory/tg-rcp.json",
+      "mcqsPath": "/data/mcqs/tg-rcp.json",
+      "casesPath": "/data/cases/tg-rcp.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    },
+    {
+      "id": "tg-ram",
+      "areaId": "temas-generales",
+      "number": "5",
+      "title": "Resistencia a Antimicrobianos",
+      "bibliography": "Lineamientos técnicos para la vigilancia y contención de la resistencia antimicrobiana y prevención de la diseminación de patógenos resistentes, MINSAL, disponible en: https://asp.salud.gob.sv/regulacion/pdf/lineamientos/lineamientostecnicosparalavigilanciaycontenciondelaresistenciaantimicrobianayprevenciondeladiseminaciondepatogenosresistentes-Acuerdo-884_v1.pdf",
+      "theoryPath": "/data/theory/tg-ram.json",
+      "mcqsPath": "/data/mcqs/tg-ram.json",
+      "casesPath": "/data/cases/tg-ram.json",
+      "expectedMcqCount": 2000,
+      "expectedCaseCount": 48
+    }
+  ]
+}

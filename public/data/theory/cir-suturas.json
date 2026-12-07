@@ -1,0 +1,106 @@
+{
+  "topicId": "cir-suturas",
+  "areaId": "cirugia",
+  "title": "Materiales de Sutura y Agentes Anestésicos Locales",
+  "bibliography": "Gomella y Haist. Manual de referencia clínica para estudiantes y residentes, 12ed, Cap. 25 / Schwartz Principios de Cirugía, 11ª Ed., Cap. 46, Agentes Analgésicos no-opiáceos y Anestésicos locales, pág. 2,031",
+  "estimatedMinutes": 55,
+  "learningObjectives": [
+    "Clasificar los materiales de sutura según origen (natural vs. sintético), estructura (monofilamento vs. multifilamento) y capacidad de absorción.",
+    "Seleccionar el calibre, tipo de aguja (cortante vs. redonda/ahusada) y sutura adecuada según el tejido anatómico (piel, fascia, intestino, vasos).",
+    "Aplicar los tiempos recomendados de retiro de puntos según la región anatómica y los factores que alteran la cicatrización.",
+    "Diferenciar la farmacología de los anestésicos locales tipo éster y tipo amida (lidocaína, bupivacaína, procaína) y calcular dosis máximas seguras.",
+    "Reconocer y tratar de inmediato la Toxicidad Sistémica por Anestésicos Locales (LAST) mediante soporte vital y emulsión lipídica al 20%."
+  ],
+  "sections": [
+    {
+      "id": "clasificacion-suturas",
+      "heading": "1. Clasificación General de los Materiales de Sutura",
+      "contentMarkdown": "Según Gomella & Haist Cap. 25, una sutura ideal debe ofrecer fuerza tensil adecuada, mínima reacción tisular, fácil manejo y seguridad del nudo. Se clasifican según tres ejes:\n1. **Absorción:**\n   - **Absorbibles:** Pierden la mayor parte de su fuerza tensil en < 60 días y se degradan por hidrólisis (sintéticas) o proteólisis enzimática (naturales). Ejemplos: **Catgut simple/crómico** (natural, alta reacción tisular), **Poliglactina 910 (Vicryl)**, **Ácido poliglicólico (Dexon)**, **Poliglecaprona 25 (Monocryl)** y **Polidioxanona (PDS)**.\n   - **No absorbibles:** Resisten la degradación enzimática e inducen encapsulación fibrosa. Ejemplos: **Seda** (natural trenzada), **Nailon (Ethilon)**, **Polipropileno (Prolene)**, **Poliéster (Ethibond)** y **Acero inoxidable**.\n2. **Estructura:**\n   - **Monofilamento** (nailon, Prolene, PDS, Monocryl): menor fricción tisular y menor riesgo de albergar bacterias ('efecto mecha' nulo); ideales en heridas contaminadas o cirugía vascular, pero tienen mayor memoria y requieren más nudos (4–6).\n   - **Multifilamento / Trenzado** (seda, Vicryl): mayor flexibilidad, manejo y seguridad del nudo, pero mayor arrastre tisular y riesgo de infección en heridas sucias.",
+      "tables": [
+        {
+          "headers": ["Sutura", "Tipo / Estructura", "Fuerza Tensil / Absorción", "Uso Clínico Típico"],
+          "rows": [
+            ["Poliglactina 910 (Vicryl)", "Sintética, absorbible, trenzada", "50% a 2–3 sem; absorción 56–70 d", "Subcutáneo, fascia menor, mucosas, ligaduras"],
+            ["Poliglecaprona 25 (Monocryl)", "Sintética, absorbible, monofilamento", "50% a 1 sem; absorción 90–120 d", "Sutura intradérmica estética, tejido celular subcutáneo"],
+            ["Polidioxanona (PDS II)", "Sintética, absorbible, monofilamento", "50% a 4–6 sem; absorción 180 d", "Cierre de fascia abdominal / aponeurosis"],
+            ["Nailon (Ethilon)", "Sintética, no absorbible, monofilamento", "Permanente (degradación lenta)", "Cierre de piel, cirugía plástica, microcirugía"],
+            ["Polipropileno (Prolene)", "Sintética, no absorbible, monofilamento", "Permanente, mínima reacción", "Anastomosis vasculares, reparación de hernias, piel"],
+            ["Seda", "Natural, no absorbible, trenzada", "Pierde fuerza en ~1 año", "Fijación de drenajes, ligaduras (evitar en infección)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calibres-agujas-eleccion",
+      "heading": "2. Calibres, Tipos de Agujas y Selección por Tejido",
+      "contentMarkdown": "El calibre sigue la nomenclatura USP: **a mayor número de ceros, menor diámetro** de la sutura (ej. 6-0 es mucho más delgada que 2-0, y 0 es más gruesa que 2-0; 1 y 2 son calibres gruesos para hueso o fascia).\n\n**Tipos de agujas:**\n- **Agujas Cortantes (triangulares):** Cortante convencional (borde cortante en curvatura interna) o **cortante reversa** (borde cortante en curvatura externa, más resistente al desgarro). Se usan en tejidos densos como **piel**.\n- **Agujas Ahusadas o Redondas (cónicas):** Separan las fibras sin cortarlas. Se usan en tejidos blandos y friables: **intestino, vasos sanguíneos, peritoneo, músculo y tejido subcutáneo**.\n- **Agujas Espatuladas:** Cirugía oftálmica.\n\n**Selección práctica:** Cara (5-0 o 6-0 nailon/Prolene); cuero cabelludo/tronco/extremidades (3-0 o 4-0 nailon); mucosa oral (3-0 o 4-0 crómico o Vicryl rápido); fascia abdominal (0 o 1 PDS o Vicryl); vasos (5-0 a 7-0 Prolene con aguja redonda).",
+      "clinicalPearls": [
+        "La regla fundamental de las agujas: aguja cortante para piel; aguja redonda (ahusada) para vísceras huecas y vasos sanguíneos."
+      ]
+    },
+    {
+      "id": "retiro-puntos-tecnicas",
+      "heading": "3. Técnicas de Sutura y Tiempos de Retiro de Puntos",
+      "contentMarkdown": "El retiro oportuno de puntos no absorbibles en piel previene marcas permanentes ('vías de ferrocarril') e infecciones de trayecto:\n- **Cara y párpados:** 3 a 5 días.\n- **Cuello:** 4 a 5 días.\n- **Cuero cabelludo:** 7 días.\n- **Tronco y extremidad superior:** 7 a 10 días.\n- **Extremidad inferior, dorso y zonas de tensión articular:** 10 a 14 días.\n\n**Puntos especiales:** Punto simple interrumpido (estándar seguro), colchonero vertical (Donati: excelente eversión de bordes y hemostasia), colchonero horizontal y sutura intradérmica continua (resultado estético óptimo sin marcas externas). Recordar la **regla de las mitades** en laceraciones contaminadas o con > 12–24 h de evolución (salvo cara bien irrigada): evitar cierre primario si hay infección franca o mordedura contaminada (cierre por segunda intención o primario diferido).",
+      "tables": [
+        {
+          "headers": ["Región Anatómica", "Calibre Recomendado (Nailon/Prolene)", "Tiempo de Retiro"],
+          "rows": [
+            ["Cara / Párpados", "5-0 a 6-0", "3 – 5 días"],
+            ["Cuero cabelludo", "3-0 a 4-0", "7 días"],
+            ["Tórax / Abdomen / Extremidad Superior", "3-0 a 4-0", "7 – 10 días"],
+            ["Extremidad Inferior / Articulaciones / Espalda", "3-0 a 4-0", "10 – 14 días"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anestesicos-locales-mecanismo",
+      "heading": "4. Anestésicos Locales: Farmacología y Clasificación",
+      "contentMarkdown": "Según Schwartz Cap. 46, los anestésicos locales bloquean de forma reversible la conducción del impulso nervioso al unirse a los **canales de sodio dependientes de voltaje** desde la cara intracelular de la membrana axonal, impidiendo la despolarización. Las fibras nerviosas se bloquean en orden inverso a su diámetro y mielinización: primero fibras autonómicas/dolor/temperatura (C, A-delta) y por último motoras (A-alfa).\n\n**Clasificación química (determina el metabolismo y riesgo alérgico):**\n1. **Aminoésteres** (procaína, tetracaína, benzocaína, cloroprocaína): Metabolizados rápidamente por **pseudocolinesterasas plasmáticas** generando ácido paraaminobenzoico (**PABA**), responsable de reacciones de hipersensibilidad.\n2. **Aminoamidas** (**lidocaína, bupivacaína, ropivacaína, mepivacaína, prilocaína**): Metabolismo **hepático** (CYP450); incidencia bajísima de alergia verdadera.",
+      "clinicalPearls": [
+        "En un tejido infectado (absceso con pH ácido), los anestésicos locales tienen menor eficacia porque predomina la forma ionizada, incapaz de atravesar la membrana lipídica axonal."
+      ]
+    },
+    {
+      "id": "dosis-maximas-vasoconstrictor",
+      "heading": "5. Dosis Máximas Seguras y Uso de Epinefrina",
+      "contentMarkdown": "Agregar **epinefrina** (1:100,000 o 1:200,000) produce vasoconstricción local que: 1) reduce el sangrado del campo, 2) disminuye la absorción sistémica reduciendo toxicidad, 3) permite aumentar la dosis máxima y 4) prolonga la duración del bloqueo.\n\n**Dosis máximas en adultos (Schwartz / Gomella):**\n- **Lidocaína sin epinefrina:** **4.5 mg/kg** (máximo ~300 mg).\n- **Lidocaína con epinefrina:** **7 mg/kg** (máximo ~500 mg).\n- **Bupivacaína sin epinefrina:** **2–2.5 mg/kg** (máximo ~175 mg).\n- **Bupivacaína con epinefrina:** **3 mg/kg** (máximo ~225 mg).\n\n**Precaución tradicional de epinefrina:** Evitar en pacientes con cardiopatía isquémica grave o hipertiroidismo no controlado, y usar con extrema cautela en zonas de circulación terminal (punta nasal, pabellón auricular, pene; aunque en dedos sanos la evidencia moderna muestra seguridad con baja concentración, en exámenes clásicos suele preguntarse la restricción en áreas acrales/terminales).",
+      "tables": [
+        {
+          "headers": ["Anestésico Local", "Grupo", "Inicio / Duración", "Dosis Máx Sin Epi", "Dosis Máx Con Epi"],
+          "rows": [
+            ["Lidocaína", "Amida", "Rápido (2–5 min) / 1–2 h", "4.5 mg/kg (300 mg)", "7 mg/kg (500 mg)"],
+            ["Bupivacaína", "Amida", "Lento (10–20 min) / 4–8 h", "2–2.5 mg/kg (175 mg)", "3 mg/kg (225 mg)"],
+            ["Mepivacaína", "Amida", "Rápido / 1.5–3 h", "4.5–5 mg/kg", "7 mg/kg"],
+            ["Procaína", "Éster", "Lento / 30–60 min", "7 mg/kg", "10 mg/kg"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toxicidad-sistemica-last",
+      "heading": "6. Toxicidad Sistémica por Anestésicos Locales (LAST)",
+      "contentMarkdown": "La inyección intravascular inadvertida o sobredosis produce **LAST**, manifestada en dos fases secuenciales:\n1. **Toxicidad del SNC (inicial):** Sabor metálico, entumecimiento peribucal, acúfenos, visión borrosa, agitación, seguida de **convulsiones tónico-clónicas** y finalmente depresión del SNC/coma.\n2. **Toxicidad Cardiovascular (tardía, más grave con bupivacaína):** Bloqueo de canales de sodio cardíacos -> bradicardia, bloqueos de conducción, arritmias ventriculares refractarias y asistolia.\n\n**Manejo de emergencia de LAST:**\n- Detener inmediatamente la administración del anestésico.\n- Asegurar vía aérea, oxigenación al 100% y controlar convulsiones con **benzodiazepinas** (midazolam o lorazepam; evitar propofol si hay inestabilidad cardiovascular).\n- Administrar **Emulsión Lipídica al 20% IV** (bolo inicial 1.5 mL/kg en 1 min, seguido de infusión 0.25 mL/kg/min) como antídoto específico ('sumidero lipídico'). En RCP por LAST, usar dosis reducidas de epinefrina (< 1 mcg/kg) y evitar vasopresina, calcioantagonistas y betabloqueantes.",
+      "redFlags": [
+        "La bupivacaína tiene una afinidad muy alta y lenta disociación de los canales de sodio miocárdicos, provocando paro cardíaco refractario; el antídoto específico es la emulsión lipídica al 20% IV."
+      ]
+    },
+    {
+      "id": "tecnica-infiltracion-bloqueos",
+      "heading": "7. Técnica Segura de Infiltración Local",
+      "contentMarkdown": "Para reducir el dolor y prevenir inyección intravascular:\n- **Aspirar siempre** antes de inyectar en cada plano.\n- Utilizar la aguja de menor calibre posible (25G–27G) e infiltrar lentamente en el plano subdérmico/subcutáneo mientras se retira la aguja.\n- Realizar un cálculo rápido de miligramos por mililitro: una solución al **1% contiene 10 mg/mL**; al **2% contiene 20 mg/mL**; al **0.5% contiene 5 mg/mL**.\n- Ejemplo práctico: En un paciente de 70 kg, lidocaína 2% sin epinefrina (máx 4.5 mg/kg = 315 mg -> tope 300 mg) equivale a un máximo de **15 mL**.",
+      "clinicalPearls": [
+        "Regla nemotécnica de concentración: multiplicar el porcentaje (%) por 10 da los mg/mL (Lidocaína 2% = 20 mg/mL; Bupivacaína 0.5% = 5 mg/mL)."
+      ]
+    },
+    {
+      "id": "complicaciones-cicatrizacion",
+      "heading": "8. Factores que Alteran la Cicatrización y Profilaxis",
+      "contentMarkdown": "Los factores locales (infección, cuerpos extraños, hematoma, isquemia, tensión excesiva en los bordes) y sistémicos (diabetes descontrolada, desnutrición, hipoalbuminemia, tabaquismo, uso crónico de corticosteroides, radioterapia previa) comprometen la cicatrización.\n\n**Fases de la cicatrización:** 1) Hemostasia e inflamación (días 1–4, neutrófilos luego macrófagos), 2) Proliferación (días 4–21, fibroblastos, colágeno tipo III, angiogénesis, epitelización), 3) Remodelación/maduración (semanas a > 1 año, reemplazo de colágeno tipo III por tipo I, alcanzando un máximo de ~80% de la fuerza tensil original).",
+      "clinicalPearls": [
+        "Una herida cicatrizada nunca recupera el 100% de la fuerza tensil de la piel sana; su máximo biológico es aproximadamente el 80% tras la fase de remodelación."
+      ]
+    }
+  ]
+}

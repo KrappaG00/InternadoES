@@ -1,0 +1,256 @@
+[
+  {
+    "id": "glos-ped-sro",
+    "term": "Solución de Rehidratación Oral (SRO) de Osmolaridad Reducida",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-gea",
+      "ped-electrolitos"
+    ],
+    "category": "Terapéutica",
+    "meaning": "Fórmula estándar de la OMS/UNICEF con 75 mEq/L de Na+, 75 mmol/L de glucosa y 245 mOsm/L para rehidratación oral en gastroenteritis aguda.",
+    "pathophysiology": "Aprovecha el cotransportador sodio-glucosa SGLT1 del borde en cepillo del enterocito, el cual permanece intacto incluso en diarreas secretoras u osmóticas, permitiendo el arrastre pasivo de agua.",
+    "appearance": "Solución cristalina administrada por vía oral a cucharaditas o jeringa (50-100 mL/kg en 4 horas en Plan B); el niño mejora progresivamente su estado de alerta, humedad de mucosas y diuresis."
+  },
+  {
+    "id": "glos-ped-signo-pliegue",
+    "term": "Signo del Pliegue Cutáneo (Turgencia Disminuida)",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-gea",
+      "ped-electrolitos"
+    ],
+    "category": "Semiología",
+    "meaning": "Retorno lento (>= 2 segundos) de un pliegue de piel pellizcado suavemente en el abdomen lateral tras soltarlo.",
+    "pathophysiology": "La pérdida de líquido intersticial y colágeno hidratado en la deshidratación moderada a grave reduce la elasticidad dérmica.",
+    "appearance": "Al pellizcar longitudinalmente la piel abdominal entre pulgar e índice durante 1 segundo y soltar, la piel permanece elevada formando una cresta visible por más de 2 segundos."
+  },
+  {
+    "id": "glos-ped-disenteria",
+    "term": "Síndrome Disentérico",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-gea"
+    ],
+    "category": "Semiología",
+    "meaning": "Cuadro diarreico agudo caracterizado por evacuaciones frecuentes de escaso volumen con sangre macroscópica, moco, pujo y tenesmo.",
+    "pathophysiology": "Invasión directa de la mucosa colónica por enteropatógenos (Shigella, Campylobacter, E. coli enteroinvasiva o Entamoeba histolytica) con ulceración epitelial y exudado inflamatorio.",
+    "appearance": "Heces escasas teñidas de sangre roja rutilante y moco espeso, acompañadas de fiebre alta, dolor abdominal tipo cólico y llanto o esfuerzo intenso al defecar."
+  },
+  {
+    "id": "glos-ped-suh",
+    "term": "Síndrome Urémico Hemolítico (SUH)",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-gea"
+    ],
+    "category": "Complicación",
+    "meaning": "Tríada de anemia hemolítica microangiopática, trombocitopenia e insuficiencia renal aguda, frecuentemente desencadenada por E. coli productora de toxina Shiga (STEC).",
+    "pathophysiology": "La toxina Shiga lesiona el endotelio glomerular y microvascular, desencadenando activación plaquetaria, microtrombos de fibrina y fragmentación mecánica de eritrocitos.",
+    "appearance": "Niño con antecedente de diarrea sanguinolenta afebril que desarrolla palidez súbita, petequias, oliguria/anuria, edema y esquistocitos en frotis de sangre periférica."
+  },
+  {
+    "id": "glos-ped-estridor",
+    "term": "Estridor Inspiratorio",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-ivrs"
+    ],
+    "category": "Semiología",
+    "meaning": "Sonido respiratorio agudo y áspero generado durante la inspiración por flujo aéreo turbulento a través de una vía aérea superior parcialmente obstruida.",
+    "pathophysiology": "El edema inflamatorio o masa en la laringe, subglotis o tráquea extratorácica estrecha el lumen; durante la inspiración, la presión negativa intratraqueal acentúa el colapso dinámico.",
+    "appearance": "Ruido tonal audible sin estetoscopio al inspirar, que en el crup empeora con el llanto o agitación y se acompaña de tos perruna y tiraje supraesternal."
+  },
+  {
+    "id": "glos-ped-signo-aguja",
+    "term": "Signo de la Aguja (Punta de Lápiz)",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-ivrs"
+    ],
+    "category": "Imagenología",
+    "meaning": "Estrechamiento simétrico en forma de embudo de la tráquea subglótica observado en la radiografía anteroposterior de cuello en pacientes con crup viral.",
+    "pathophysiology": "Edema circunferencial de la mucosa laxa subglótica por inflamación viral (parainfluenza) inmediatamente por debajo de las cuerdas vocales.",
+    "appearance": "En la proyección AP de cuello, la columna aérea subglótica pierde sus hombros redondeados normales y se afila progresivamente hacia la glotis como la punta de un lápiz."
+  },
+  {
+    "id": "glos-ped-postura-tripode",
+    "term": "Postura en Trípode",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-ivrs"
+    ],
+    "category": "Semiología",
+    "meaning": "Posición espontánea de defensa adoptada por un niño con obstrucción grave de vía aérea superior (epiglotitis aguda) para maximizar la entrada de aire.",
+    "pathophysiology": "Al inclinarse hacia adelante y extender el cuello ('posición de olfateo'), la epiglotis edematosa y la base de la lengua se desplazan anteriormente por gravedad, abriendo parcialmente el vestíbulo laríngeo.",
+    "appearance": "Niño sentado erguido, inclinado hacia adelante apoyado sobre ambas manos, con el cuello extendido, boca abierta, babeo continuo y expresión de angustia."
+  },
+  {
+    "id": "glos-ped-oma",
+    "term": "Abombamiento de la Membrana Timpánica",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-ivrs"
+    ],
+    "category": "Semiología",
+    "meaning": "Protrusión convexa hacia el conducto auditivo externo de la membrana timpánica, signo otoscópico más específico de otitis media aguda.",
+    "pathophysiology": "Acumulación de exudado purulento a presión en la cavidad del oído medio secundaria a disfunción de la trompa de Eustaquio e infección bacteriana.",
+    "appearance": "En la otoscopia se observa una membrana timpánica opaca, eritematosa o amarillenta, abombada como 'dona', con pérdida del triángulo luminoso y borramiento de los relieves del martillo."
+  },
+  {
+    "id": "glos-ped-taquipnea-oms",
+    "term": "Taquipnea según Puntos de Corte OMS",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-nac"
+    ],
+    "category": "Diagnóstico",
+    "meaning": "Aumento de la frecuencia respiratoria por encima del umbral específico para la edad (>=60 rpm en <2m, >=50 rpm en 2-11m, >=40 rpm en 1-5a).",
+    "pathophysiology": "Mecanismo compensatorio ante la disminución de la distensibilidad pulmonar y la alteración ventilación-perfusión causada por consolidación alveolar o bronquiolitis.",
+    "appearance": "Respiración rápida y superficial contada durante 60 segundos completos con el niño tranquilo; es el signo clínico más sensible para detectar neumonía pediátrica."
+  },
+  {
+    "id": "glos-ped-empiema",
+    "term": "Empiema Pleural",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-nac"
+    ],
+    "category": "Patología",
+    "meaning": "Presencia de pus macroscópico, bacterias o líquido pleural con pH <7.20 y glucosa <40-60 mg/dL en el espacio pleural como complicación de una neumonía.",
+    "pathophysiology": "Invasión bacteriana del derrame paraneumónico exudativo que desencadena migración masiva de neutrófilos, consumo de glucosa, producción de lactato y depósito de bandas de fibrina que tabican el espacio.",
+    "appearance": "Clínicamente cursa con fiebre persistente pese a antibióticos, matidez pétrea y abolición del murmullo vesicular; en la ecografía torácica se ven septos y ecos internos flotantes."
+  },
+  {
+    "id": "glos-ped-neumatocele",
+    "term": "Neumatocele",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-nac"
+    ],
+    "category": "Imagenología",
+    "meaning": "Cavidad quística pulmonar de paredes finas llena de aire que aparece tras neumonía necrosante, clásicamente asociada a Staphylococcus aureus.",
+    "pathophysiology": "Necrosis bronquiolar focal con mecanismo valvular unidireccional que permite la entrada de aire al parénquima durante la inspiración e impide su salida en la espiración.",
+    "appearance": "En la radiografía o TC de tórax se observan imágenes radiolúcidas redondeadas de paredes muy delgadas, únicas o múltiples, que pueden contener niveles hidroaéreos y suelen resolver espontáneamente."
+  },
+  {
+    "id": "glos-ped-crisis-febril",
+    "term": "Crisis Febril Simple",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-crisis"
+    ],
+    "category": "Neurología",
+    "meaning": "Convulsión generalizada de duración menor a 15 minutos, única en 24 horas, que ocurre en niños de 6 meses a 5 años con fiebre sin infección del SNC.",
+    "pathophysiology": "Susceptibilidad dependiente de la edad del cerebro inmaduro a la hipertermia y a citocinas proinflamatorias (IL-1beta) que aumentan la excitabilidad neuronal.",
+    "appearance": "Episodio tónico-clónico simétrico breve durante el ascenso térmico inicial, seguido de sueño posictal corto y recuperación neurológica íntegra sin focalidad."
+  },
+  {
+    "id": "glos-ped-hipsarritmia",
+    "term": "Hipsarritmia",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-crisis"
+    ],
+    "category": "Neurofisiología",
+    "meaning": "Patrón electroencefalográfico caótico característico del síndrome de West (espasmos infantiles), compuesto por ondas lentas de muy alto voltaje y puntas multifocales asíncronas.",
+    "pathophysiology": "Desorganización severa de la actividad eléctrica cortical durante la maduración sináptica temprana asociada a encefalopatía epiléptica.",
+    "appearance": "En el trazado del EEG se observa un registro desordenado de gran amplitud ('montañas rusas') sin ritmo de base normal, correlacionado clínicamente con espasmos en salvas y regresión psicomotora."
+  },
+  {
+    "id": "glos-ped-estado-epileptico",
+    "term": "Estado Epiléptico Convulsivo",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-crisis"
+    ],
+    "category": "Urgencias",
+    "meaning": "Crisis convulsiva continua >= 5 minutos o crisis repetidas sin recuperación de la conciencia basal entre ellas.",
+    "pathophysiology": "Falla de los mecanismos inhibitorios GABAérgicos (internalización de receptores GABA-A) y sobreactivación glutamatérgica (receptores NMDA), que tras 30 minutos produce excitotoxicidad y muerte neuronal.",
+    "appearance": "Actividad motora tónico-clónica sostenida con cianosis, taquicardia, hipertensión inicial y riesgo de hipoxemia, acidosis láctica e hipertermia si no se yugula con benzodiacepinas."
+  },
+  {
+    "id": "glos-ped-holliday-segar",
+    "term": "Método de Holliday-Segar",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-electrolitos"
+    ],
+    "category": "Terapéutica",
+    "meaning": "Fórmula estándar para calcular los requerimientos diarios de líquidos de mantenimiento en pediatría según el peso: 100 mL/kg (primeros 10 kg) + 50 mL/kg (11-20 kg) + 20 mL/kg (>20 kg).",
+    "pathophysiology": "Estima las pérdidas fisiológicas basales de agua (evaporación cutánea/respiratoria y excreción renal) proporcionales al gasto calórico metabólico del niño.",
+    "appearance": "Se expresa como volumen en 24 h o tasa horaria (regla 4-2-1 mL/kg/h), administrando habitualmente solución isotónica (D5% en SSN 0.9% + KCl 20 mEq/L) para evitar hiponatremia."
+  },
+  {
+    "id": "glos-ped-mielinolisis",
+    "term": "Síndrome de Desmielinización Osmótica",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-electrolitos"
+    ],
+    "category": "Complicación",
+    "meaning": "Lesión neurológica grave (clásicamente mielinólisis pontina central) provocada por la corrección demasiado rápida (>8-10 mEq/L en 24 h) de una hiponatremia crónica.",
+    "pathophysiology": "Las neuronas adaptadas a la hiponatremia crónica perdieron osmoles orgánicos; el aumento brusco del sodio extracelular extrae agua de los oligodendrocitos, causando encogimiento celular y apoptosis mielínica.",
+    "appearance": "Días después de corregir rápidamente el Na+, el paciente desarrolla tetraparesia espástica, disartria, disfagia y síndrome de enclaustramiento; en RM se observa hiperintensidad pontina en T2."
+  },
+  {
+    "id": "glos-ped-formula-winter",
+    "term": "Fórmula de Winter",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-electrolitos"
+    ],
+    "category": "Diagnóstico",
+    "meaning": "Ecuación para calcular la PaCO2 compensatoria esperada en la acidosis metabólica: PaCO2 esperada = (1.5 x HCO3-) + 8 +/- 2 mmHg.",
+    "pathophysiology": "La acidemia estimula los quimiorreceptores periféricos carotídeos generando hiperventilación compensatoria (respiración de Kussmaul) para reducir la PaCO2 y amortiguar la caída del pH.",
+    "appearance": "Si la PaCO2 medida en gasometría supera el rango calculado por Winter, revela una acidosis respiratoria mixta concomitante (fatiga ventilatoria)."
+  },
+  {
+    "id": "glos-ped-t-picuda",
+    "term": "Ondas T Picudas en Hiperkalemia",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-electrolitos"
+    ],
+    "category": "Electrocardiografía",
+    "meaning": "Alteración electrocardiográfica más precoz de la hiperkalemia (>5.5-6.0 mEq/L), consistente en ondas T altas, estrechas y simétricas ('en tienda de campaña').",
+    "pathophysiology": "El incremento del K+ extracelular aumenta la conductancia de los canales rectificadores de potasio (IKr), acelerando la repolarización ventricular (fase 3 del potencial de acción).",
+    "appearance": "En el ECG de superficie (especialmente derivaciones precordiales V2-V4) se aprecian ondas T puntiagudas de base estrecha que preceden al ensanchamiento del QRS si el potasio continúa subiendo."
+  }
+]

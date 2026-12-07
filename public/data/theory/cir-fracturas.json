@@ -1,0 +1,96 @@
+{
+  "topicId": "cir-fracturas",
+  "areaId": "cirugia",
+  "title": "Fracturas de MS y MI",
+  "bibliography": "Schwartz Principios de Cirugía, 11ª Ed., Cap. 43 Traumatología Ortopédica, págs. 1,880-1,895",
+  "estimatedMinutes": 55,
+  "learningObjectives": [
+    "Clasificar las fracturas según trazo, localización, desplazamiento y exposición (Clasificación de Gustilo-Anderson).",
+    "Implementar el manejo inicial de urgencia de las fracturas expuestas (antibioticoterapia precoz, profilaxis antitetánica, irrigación y desbridamiento).",
+    "Diagnosticar tempranamente el Síndrome Compartimental Agudo (6 Ps) y ejecutar la fasciotomía de urgencia.",
+    "Reconocer las fracturas clásicas de miembro superior (clavícula, húmero, Colles, Smith, Monteggia, Galeazzi, escafoides) y sus lesiones neurovasculares asociadas.",
+    "Identificar las fracturas de miembro inferior (cadera, diáfisis femoral, meseta tibial, tobillo) y sus complicaciones tromboembólicas y de necrosis avascular."
+  ],
+  "sections": [
+    {
+      "id": "principios-generales-clasificacion",
+      "heading": "1. Principios Generales y Clasificación de Fracturas",
+      "contentMarkdown": "Una **fractura** es la pérdida de continuidad estructural de un hueso. Según Schwartz Cap. 43, la evaluación ortopédica siempre sigue la valoración primaria del trauma (ABCDE), priorizando salvar la vida antes que la extremidad.\n\n**Descripción radiológica obligatoria ('regla de las dos'):** Dos proyecciones ortogonales (AP y lateral), dos articulaciones (proximal y distal al hueso lesionado) y evaluación neurovascular distal antes y después de cualquier manipulación.\n\n**Clasificación de Fracturas Expuestas (Gustilo-Anderson):**\n- **Grado I:** Herida limpia < 1 cm, baja energía, daño mínimo de partes blandas.\n- **Grado II:** Herida 1–10 cm sin colgajo ni daño extenso de partes blandas.\n- **Grado III:** Herida > 10 cm, alta energía, contaminación severa o pérdida tisular: **IIIA** (cobertura ósea adecuada), **IIIB** (pérdida extensa de tejidos blandos con exposición ósea, requiere colgajo), **IIIC** (asociada a **lesión arterial que requiere reparación** para salvar la extremidad).",
+      "tables": [
+        {
+          "headers": ["Grado Gustilo-Anderson", "Tamaño de Herida / Energía", "Antibioticoterapia Empírica Inicial"],
+          "rows": [
+            ["Grado I", "< 1 cm, limpia", "Cefazolina IV (cobertura Gram+)"],
+            ["Grado II", "1–10 cm, contaminación moderada", "Cefazolina IV"],
+            ["Grado IIIA / IIIB / IIIC", "> 10 cm, alta energía / lesión vascular (IIIC)", "Cefazolina + Aminoglucósido (gentamicina) o Ceftriaxona; agregar Penicilina G si contaminación agrícola/tierra"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manejo-fracturas-expuestas",
+      "heading": "2. Manejo de Urgencia de las Fracturas Expuestas",
+      "contentMarkdown": "Toda fractura expuesta es una **emergencia ortopédica**. Pilares del manejo en emergencias:\n1. **Antibioticoterapia IV inmediata (< 1 hora):** Es el factor más importante para prevenir osteomielitis. Cefazolina para grados I–II; agregar cobertura para gramnegativos (gentamicina o ceftriaxona) en grado III, y penicilina G o metronidazol en heridas contaminadas con tierra/establo (*Clostridium*).\n2. **Profilaxis antitetánica** según esquema vacunal.\n3. **Control de hemorragia, alineación suave e inmovilización** con férula, cubriendo la herida con gasa estéril húmeda (no explorar ni reintroducir fragmentos óseos en emergencias).\n4. **Lavado quirúrgico y desbridamiento** en quirófano con abundante solución salina + estabilización (fijación externa en grados III o interna en I–II).",
+      "redFlags": [
+        "Nunca retrasar el inicio de antibióticos intravenosos en una fractura expuesta esperando el ingreso a quirófano o los resultados de cultivos."
+      ]
+    },
+    {
+      "id": "sindrome-compartimental",
+      "heading": "3. Síndrome Compartimental Agudo y Embolia Grasa",
+      "contentMarkdown": "El **Síndrome Compartimental Agudo** ocurre cuando la presión dentro de un compartimento osteofascial cerrado supera la presión de perfusión capilar, causando isquemia muscular y nerviosa irreversible (típico en fracturas de tibia, antebrazo y supracondíleas). El compartimento más afectado es el **compartimento anterior de la pierna**.\n\n**Clínica (las 6 Ps):**\n1. **Pain (Dolor desproporcionado):** El signo más temprano y sensible; empeora con el **estiramiento pasivo** de los dedos del compartimento afectado y no cede con opioides.\n2. **Parestesias** (signo nervioso temprano).\n3. **Presión / Tensión** palpable del compartimento.\n4. Palidez, Poiquilotermia y **Parálisis / Ausencia de pulsos (Pulselessness)** son **signos tardíos** (no esperar a que desaparezca el pulso para intervenir).\n\n**Diagnóstico y Tratamiento:** Clínico; si hay duda en paciente inconsciente, medir presión intracompartimental (**>= 30 mmHg** o delta P [PAD - P. compartimental] **<= 30 mmHg**). Tratamiento inmediato: retirar yesos/vendajes compresivos y realizar **fasciotomía descompresiva de urgencia**.\n\n**Síndrome de Embolia Grasa:** Aparece 24–72 h tras fracturas de huesos largos (fémur, pelvis) con **tríada de insuficiencia respiratoria (hipoxemia), deterioro neurológico y petequias** en tórax, axilas y conjuntivas.",
+      "redFlags": [
+        "La presencia de pulsos distales NO descarta un síndrome compartimental agudo; cuando el pulso desaparece, suele haber necrosis muscular irreversible."
+      ]
+    },
+    {
+      "id": "fracturas-miembro-superior",
+      "heading": "4. Fracturas Clásicas de Miembro Superior",
+      "contentMarkdown": "- **Clavícula:** El 80% ocurre en el **tercio medio**; el fragmento medial se eleva por tracción del esternocleidomastoideo. Manejo conservador (cabestrillo/inmovilizador) en la mayoría.\n- **Diáfisis Humeral:** Riesgo de lesión del **nervio radial** (canal de torsión) -> 'mano péndula' (incapacidad para extender muñeca y dedos) e hipoestesia en primer espacio interóseo dorsal.\n- **Supracondílea de Húmero (niños):** Riesgo de lesión de arteria braquial, nervio interóseo anterior y contractura isquémica de Volkmann.\n- **Monteggia:** Fractura del **1/3 proximal del cúbito** + luxación de la **cabeza del radio**.\n- **Galeazzi:** Fractura del **1/3 distal del radio** + luxación de la **articulación radiocubital distal**.\n- **Colles (extensión):** Fractura metafisaria distal del radio con desplazamiento **dorsal** ('en dorso de tenedor') tras caída sobre mano en extensión.\n- **Smith (flexión):** Desplazamiento **volar** ('Colles invertida').\n- **Escafoides carpiano:** Dolor en la **tabaquera anatómica** tras caída con mano extendida. La radiografía inicial puede ser normal -> inmovilizar y repetir Rx en 10–14 días o RM; alto riesgo de **necrosis avascular del polo proximal** por irrigación retrógrada.",
+      "tables": [
+        {
+          "headers": ["Fractura / Luxación", "Lesión Nerviosa o Vascular Asociada", "Déficit Clínico Clásico"],
+          "rows": [
+            ["Cuello quirúrgico de húmero / Luxación hombro", "Nervio axilar (circunflejo)", "Debilidad del deltoides, hipoestesia en 'parche deltoideo'"],
+            ["Diáfisis humeral (tercio medio-distal)", "Nervio radial", "Mano caída (péndula), pérdida de extensión de muñeca y MCF"],
+            ["Epicóndilo medial / Codo", "Nervio cubital", "Garra cubital, déficit de aducción/abducción de dedos"],
+            ["Luxación de rodilla", "Arteria poplítea y nervio peroneo común", "Isquemia distal urgente, pie caído"],
+            ["Cuello del peroné", "Nervio peroneo común", "Pie caído (incapacidad de dorsiflexión)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fracturas-cadera-femur",
+      "heading": "5. Fracturas de Cadera y Diáfisis Femoral",
+      "contentMarkdown": "**Fractura de Cadera (adulto mayor tras caída de baja energía):** Extremidad afectada **acortada y en rotación externa**.\n- **Intracapsulares (cuello femoral):** Irrigación precaria por arterias retinaculares; alto riesgo de **necrosis avascular de cabeza femoral** y pseudoartrosis -> en ancianos desplazadas (Garden III–IV) se prefiere artroplastia (hemiartroplastia o total); en jóvenes reducción urgente y osteosíntesis.\n- **Extracapsulares (intertrocantéricas):** Mejor irrigación, consolidan bien; manejo con clavo cefalomedular o tornillo deslizante de cadera.\n\n**Diáfisis Femoral:** Trauma de alta energía; pérdida sanguínea de **1,000–1,500 mL** al muslo. Tratamiento estándar: **enclavado intramedular acerrojado** temprano (en las primeras 24 h reduce riesgo de embolia grasa y SDRA).",
+      "clinicalPearls": [
+        "Operar las fracturas de cadera en el adulto mayor dentro de las primeras 24–48 horas reduce drásticamente la mortalidad por tromboembolismo, neumonía y úlceras por presión."
+      ]
+    },
+    {
+      "id": "fracturas-rodilla-pierna-tobillo",
+      "heading": "6. Fracturas de Rodilla, Tibia y Tobillo",
+      "contentMarkdown": "- **Luxación de Rodilla:** Emergencia vascular por lesión de la **arteria poplítea** (>30%); evaluar índice tobillo-brazo y angio-TC aun tras reducción.\n- **Diáfisis Tibial:** Hueso largo con mayor frecuencia de **fractura expuesta** y de **síndrome compartimental**.\n- **Fracturas de Tobillo (Clasificación de Weber):** Basada en la altura de fractura del peroné respecto a la sindesmosis tibioperonea: **Weber A** (infrasindesmal, estable), **Weber B** (transindesmal, estabilidad variable), **Weber C** (suprasindesmal, lesión de sindesmosis e inestable -> fijación quirúrgica).",
+      "clinicalPearls": [
+        "Las reglas de Ottawa para tobillo indican radiografía solo si hay dolor en zona maleolar más dolor a la palpación del borde posterior de los 6 cm distales del maléolo lateral o medial, o incapacidad para dar 4 pasos."
+      ]
+    },
+    {
+      "id": "consolidacion-complicaciones",
+      "heading": "7. Complicaciones de la Consolidación y Tromboprofilaxis",
+      "contentMarkdown": "- **Pseudoartrosis (no unión):** Ausencia de consolidación tras 6–9 meses sin progresión radiológica en 3 meses (atrófica por mala vascularización vs. hipertrófica por inestabilidad mecánica).\n- **Consolidación viciosa:** Unión en alineación anatómica incorrecta.\n- **Tromboembolismo Venoso (TVP/TEP):** Principal causa de mortalidad prevenible tras fractura de cadera/pelvis/fémur; requiere tromboprofilaxis con **enoxaparina** o HBPM + movilización precoz.",
+      "clinicalPearls": [
+        "La pseudoartrosis hipertrófica ('en pata de elefante') tiene buena vascularización pero falla mecánica (requiere estabilización rígida); la atrófica carece de biología/vascularización (requiere injerto óseo)."
+      ]
+    },
+    {
+      "id": "inmovilizacion-referencia",
+      "heading": "8. Principios de Inmovilización y Criterios de Referencia",
+      "contentMarkdown": "En el primer nivel, una férula provisional debe inmovilizar **la articulación proximal y la distal** al foco de fractura, acolchando prominencias óseas y manteniendo posición funcional, sin vendajes circulares cerrados en fase aguda por el edema progresivo.\n\n**Referencia inmediata a Ortopedia:** Toda fractura expuesta, sospecha de síndrome compartimental, déficit neurovascular distal, luxaciones irreductibles, fracturas articulares desplazadas, fracturas de fémur/pelvis/cadera y fracturas inestables de columna.",
+      "redFlags": [
+        "Nunca colocar un yeso circular cerrado inmediatamente después de una fractura aguda o reducción por el alto riesgo de edema y síndrome compartimental."
+      ]
+    }
+  ]
+}

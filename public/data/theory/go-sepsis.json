@@ -1,0 +1,72 @@
+{
+  "topicId": "go-sepsis",
+  "areaId": "ginecologia-obstetricia",
+  "title": "Sepsis y Choque Séptico en Obstetricia",
+  "bibliography": "Protocolos para la atención integral de hemorragia posparto, trastornos hipertensivos del embarazo y sepsis en obstetricia, MINSAL 2024, Acuerdo Ejecutivo 1473-13052024_v1",
+  "estimatedMinutes": 60,
+  "learningObjectives": [
+    "Definir sepsis y choque séptico en obstetricia y explicar cómo los cambios fisiológicos del embarazo pueden enmascarar su diagnóstico.",
+    "Aplicar la escala de alerta temprana obstétrica (MEOWS / omSOFA) para la detección precoz.",
+    "Identificar los principales focos infecciosos obstétricos y no obstétricos (corioamnionitis, endometritis, aborto séptico, pielonefritis).",
+    "Ejecutar el paquete de medidas de la Primera Hora (Hora Dorada): cultivos, lactato, antibióticos IV de amplio espectro, cristaloides 30 mL/kg, norepinefrina y control del foco."
+  ],
+  "sections": [
+    {
+      "id": "go-sepsis-def-fisio",
+      "heading": "1. Definición, Fisiología Materna y Escalas de Alerta",
+      "contentMarkdown": "Según los **Protocolos MINSAL 2024 (Acuerdo Ejecutivo 1473)**, la **sepsis materna** es una disfunción orgánica potencialmente mortal causada por una respuesta desregulada del huésped a una infección durante el embarazo, parto, posaborto o puerperio (hasta 42 días).\n- **Sepsis**: Infección sospechada o confirmada + incremento en la puntuación **SOFA obstétrico modificado (omSOFA) >= 2 puntos**.\n- **Choque séptico**: Sepsis con hipotensión persistente que requiere **vasopresores para mantener PAM >= 65 mmHg** y **lactato sérico > 2 mmol/L** a pesar de reanimación hídrica adecuada.\n\n### Cambios Fisiológicos que Enmascaran la Sepsis\nDurante el embarazo normal existen: taquicardia fisiológica (+10-20 lpm), aumento del gasto cardíaco, disminución de la resistencia vascular sistémica (PA ligeramente más baja en 2º trimestre), alcalosis respiratoria compensada (PaCO2 28-32 mmHg) y **leucocitosis fisiológica** (hasta 15,000-20,000/mm3 en trabajo de parto). Esto exige utilizar umbrales ajustados (**escala MEOWS / SOS**).",
+      "clinicalPearls": [
+        "Una frecuencia respiratoria >= 22-24 rpm o una caída del estado mental en una gestante febril o hipotérmica (<36 °C) son signos de alarma de sepsis grave aunque la presión arterial aún parezca normal."
+      ]
+    },
+    {
+      "id": "go-sepsis-focos",
+      "heading": "2. Etiología y Principales Focos Infecciosos",
+      "contentMarkdown": "La etiología suele ser **polimicrobiana** (bacilos gramnegativos como *E. coli*, *Klebsiella*; cocos grampositivos como *S. pyogenes* [grupo A — muy fulminante], *S. agalactiae*, *S. aureus*; y anaerobios como *Bacteroides* y *Clostridium*).",
+      "tables": [
+        {
+          "headers": [
+            "Foco Infeccioso",
+            "Cuadro Clínico Clásico",
+            "Esquema Antibiótico Empírico Sugerido"
+          ],
+          "rows": [
+            [
+              "Corioamnionitis (Infección intraamniótica)",
+              "Fiebre materna >=38 °C + taquicardia materna (>100), taquicardia fetal (>160), sensibilidad uterina o líquido fétido",
+              "Ampicilina + Gentamicina (+ Clindamicina o Metronidazol si cesárea)"
+            ],
+            [
+              "Endometritis posparto",
+              "Fiebre posparto >38 °C, loquios fétidos/purulentos, útero subinvolucionado y doloroso",
+              "Clindamicina 900 mg IV c/8h + Gentamicina 5 mg/kg/día IV"
+            ],
+            [
+              "Aborto séptico",
+              "Fiebre, dolor pélvico, sangrado/restos fétidos, antecedente de maniobras abortivas",
+              "Antibióticos amplio espectro + evacuación uterina urgente (AMEU/legrado)"
+            ],
+            [
+              "Pielonefritis aguda",
+              "Fiebre en picos, escalofríos, puñopercusión lumbar positiva, síntomas urinarios",
+              "Ceftriaxona 1-2 g IV c/24h (o Cefotaxima)"
+            ],
+            [
+              "Fascitis necrosante / Choque tóxico por EGA",
+              "Dolor desproporcionado en herida/episiotomía, eritema progresivo, crepitación, choque rápido",
+              "Piperacilina-tazobactam o Meropenem + Vancomicina + Clindamicina (antitoxina) + desbridamiento"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go-sepsis-hora-dorada",
+      "heading": "3. Paquete de la Primera Hora (Hora Dorada) y Control del Foco",
+      "contentMarkdown": "Cada hora de retraso en el inicio de antibióticos efectivos aumenta drásticamente la mortalidad materna:\n1. **Medir lactato sérico** (repetir si inicial > 2 mmol/L).\n2. **Obtener hemocultivos** (2 sets) y cultivos del foco probable **antes** de los antibióticos, pero **sin retrasar** la administración antimicrobiana (>45 min).\n3. **Antibióticos IV de amplio espectro en la primera hora**: Cubrir grampositivos, gramnegativos y anaerobios según el foco sospechado (ej. **Piperacilina-tazobactam 4.5 g IV c/6h** o **Meropenem 1 g IV c/8h** en choque séptico + **Clindamicina** si se sospecha síndrome de choque tóxico por *S. pyogenes*).\n4. **Reanimación hídrica**: Administrar **30 mL/kg de cristaloides balanceados o SSN 0.9%** dentro de las primeras 3 horas si hay hipotensión o lactato >= 4 mmol/L, vigilando signos de edema pulmonar (especialmente si hay preeclampsia concomitante).\n5. **Vasopresores**: Si persiste PAM < 65 mmHg tras volumen, iniciar **Norepinefrina** en infusión IV (primera línea) para mantener **PAM >= 65 mmHg**.\n6. **Control del foco en las primeras 6-12 horas**: Drenaje de abscesos, desbridamiento de tejido necrótico, **evacuación uterina** en aborto séptico/restos, o **histerectomía** si hay gangrena uterina/miometritis necrosante o falta de respuesta.",
+      "redFlags": [
+        "En sepsis obstétrica por corioamnionitis, el parto (habitualmente vía vaginal si no hay contraindicación obstétrica) forma parte del control del foco y NO debe retrasarse."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1533 @@
+[
+  {
+    "id": "glos-ped-oma",
+    "term": "Abombamiento de la Membrana Timpánica",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-ivrs"
+    ],
+    "category": "Semiología",
+    "meaning": "Protrusión convexa hacia el conducto auditivo externo de la membrana timpánica, signo otoscópico más específico de otitis media aguda.",
+    "pathophysiology": "Acumulación de exudado purulento a presión en la cavidad del oído medio secundaria a disfunción de la trompa de Eustaquio e infección bacteriana.",
+    "appearance": "En la otoscopia se observa una membrana timpánica opaca, eritematosa o amarillenta, abombada como 'dona', con pérdida del triángulo luminoso y borramiento de los relieves del martillo."
+  },
+  {
+    "id": "glos-go-acido-tranexamico",
+    "term": "Ácido Tranexámico en HPP (Ensayo WOMAN)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-hpp"
+    ],
+    "category": "Farmacología",
+    "meaning": "Agente antifibrinolítico administrado a dosis de 1 g IV lento dentro de las primeras 3 horas del diagnóstico de hemorragia posparto para reducir la mortalidad por sangrado.",
+    "pathophysiology": "Bloquea de forma reversible los sitios de unión de la lisina en el plasminógeno, impidiendo su conversión a plasmina y evitando la lisis prematura del coágulo de fibrina.",
+    "appearance": "Se administra como coadyuvante junto con uterotónicos desde el minuto cero del Código Rojo; estabiliza el coágulo en el lecho placentario sin aumentar el riesgo tromboembólico."
+  },
+  {
+    "id": "tg-glos-ade-dengue",
+    "term": "Amplificación dependiente de anticuerpos (ADE)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-dengue"
+    ],
+    "category": "Inmunología / Dengue",
+    "meaning": "Fenómeno inmunopatológico por el cual anticuerpos previos no neutralizantes potencian la infección por un segundo serotipo viral.",
+    "pathophysiology": "En una infección secundaria heteróloga, los anticuerpos subneutralizantes forman complejos con el virión que facilitan su fagocitosis por receptores Fcγ en monocitos, multiplicando la carga viral y la tormenta de citocinas.",
+    "appearance": "Explica por qué las infecciones secundarias por DENV tienen un riesgo mucho mayor de evolucionar a dengue con signos de alarma y dengue grave."
+  },
+  {
+    "id": "glos-cir-aminoester-aminoamida",
+    "term": "Anestésicos Locales: Aminoésteres vs. Aminoamidas",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-suturas"
+    ],
+    "category": "Farmacología Quirúrgica",
+    "meaning": "División química de los anestésicos locales según el enlace entre el anillo aromático lipofílico y el grupo amina terminal.",
+    "pathophysiology": "Los ésteres (procaína, tetracaína) se hidrolizan por pseudocolinesterasas plasmáticas liberando PABA (alergénico); las amidas (lidocaína, bupivacaína) se metabolizan en el hígado vía CYP450 con mínimo riesgo alérgico.",
+    "appearance": "Regla nemotécnica práctica: los nombres de las aminoamidas contienen una letra 'i' antes de '-caína' (lIdocaína, bupIvacaína, mepIvacaína, ropIvacaína), mientras que los ésteres no (procaína, tetracaína)."
+  },
+  {
+    "id": "tg-glos-ns1-dengue",
+    "term": "Antígeno NS1",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-dengue"
+    ],
+    "category": "Diagnóstico / Dengue",
+    "meaning": "Glicoproteína no estructural secretada por el virus del dengue durante la replicación temprana.",
+    "pathophysiology": "Circula en altas concentraciones durante la fase virémica (días 1–5) y contribuye directamente a la disfunción endotelial mediante activación de TLR4.",
+    "appearance": "Se detecta por ELISA o prueba rápida en suero durante los primeros 5 días de fiebre; su positividad confirma infección aguda por dengue."
+  },
+  {
+    "id": "glos-cir-asepsia-antisepsia",
+    "term": "Asepsia vs. Antisepsia",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-asepsia"
+    ],
+    "category": "Bioseguridad MINSAL",
+    "meaning": "Asepsia es la ausencia de microorganismos patógenos y las técnicas para mantener un medio estéril; antisepsia es la destrucción o inhibición de microorganismos sobre tejidos vivos.",
+    "pathophysiology": "La antisepsia reduce la flora transitoria y residente de la piel mediante agentes químicos seguros para el tejido (clorhexidina, yodopovidona), evitando su inoculación en tejidos profundos durante la incisión.",
+    "appearance": "En la práctica quirúrgica, la asepsia se ve en el uso de campos, batas, guantes e instrumental estéril; la antisepsia se ve en la preparación centrífuga de la piel del paciente con clorhexidina alcohólica."
+  },
+  {
+    "id": "glos-go-atonia-uterina",
+    "term": "Atonía Uterina",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-hpp"
+    ],
+    "category": "Patología",
+    "meaning": "Falla del miometrio para contraerse y retraerse eficazmente tras el alumbramiento; representa el 70% de los casos de hemorragia posparto (primera de las '4 T').",
+    "pathophysiology": "Sin la contracción de las fibras musculares entrelazadas ('ligaduras vivientes de Pinard'), las arterias espirales del lecho placentario permanecen abiertas causando sangrado profuso continuo.",
+    "appearance": "Al palpar el abdomen se percibe un útero blando, aumentado de tamaño y por encima del ombligo, asociado a salida abundante de sangre roja y coágulos por vía vaginal."
+  },
+  {
+    "id": "glos-go-balon-bakri",
+    "term": "Balón Intrauterino de Bakri",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-hpp"
+    ],
+    "category": "Procedimiento",
+    "meaning": "Dispositivo de silicona que se inserta en la cavidad uterina y se insufla con 300-500 mL de solución salina para cohibir la hemorragia posparto refractaria a uterotónicos.",
+    "pathophysiology": "Ejerce presión hidrostática centrífuga directa contra la pared endometrial y las arterias espirales sangrantes, superando la presión arterial capilar y venosa hasta lograr hemostasia.",
+    "appearance": "Catéter intrauterino distendido visible por ecografía que detiene el sangrado activo a través de su canal de drenaje central tras su llenado y taponamiento vaginal."
+  },
+  {
+    "id": "tg-glos-blee",
+    "term": "Betalactamasas de Espectro Extendido (BLEE)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-ram"
+    ],
+    "category": "Microbiología / RAM",
+    "meaning": "Enzimas bacterianas (ej. CTX-M) capaces de hidrolizar penicilinas, cefalosporinas de 1.ª a 4.ª generación y aztreonam.",
+    "pathophysiology": "Codificadas en plásmidos transferibles en *Enterobacterales* (*E. coli*, *K. pneumoniae*); son inhibidas in vitro por ácido clavulánico pero confieren fracaso clínico a cefalosporinas.",
+    "appearance": "Antibiograma resistente a ceftriaxona/cefotaxima/cefepime con sensibilidad conservada a carbapenémicos (meropenem, ertapenem)."
+  },
+  {
+    "id": "tg-glos-bloqueo-vacunal",
+    "term": "Bloqueo vacunal",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-febril"
+    ],
+    "category": "Salud Pública / EFE",
+    "meaning": "Estrategia de vacunación de respuesta rápida alrededor de un caso sospechoso de sarampión o rubéola.",
+    "pathophysiology": "Interrumpe las cadenas de transmisión al inmunizar contactos susceptibles dentro de las primeras 72 horas postexposición.",
+    "appearance": "Brigadas de salud aplican vacuna SPR/SR casa a casa en un radio epidemiológico definido tras notificar un caso sospechoso de EFE."
+  },
+  {
+    "id": "tg-glos-shift",
+    "term": "Cambio antigénico (Antigenic Shift)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-influenza"
+    ],
+    "category": "Virología / Influenza",
+    "meaning": "Reordenamiento genético abrupto que genera un subtipo completamente nuevo de virus Influenza A.",
+    "pathophysiology": "Ocurre cuando dos cepas distintas de Influenza A (ej. humana y aviar/porcina) coinfectan una misma célula e intercambian segmentos de ARN.",
+    "appearance": "La población carece de inmunidad previa, desencadenando pandemias de rápida propagación global (ej. A/H1N1pdm09)."
+  },
+  {
+    "id": "tg-glos-carbapenemasas",
+    "term": "Carbapenemasas (KPC, NDM, VIM, OXA-48)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-ram"
+    ],
+    "category": "Microbiología / RAM",
+    "meaning": "Enzimas betalactamasas que hidrolizan casi todos los betalactámicos, incluidos los carbapenémicos.",
+    "pathophysiology": "Se dividen en serin-carbapenemasas (KPC, OXA-48) y metalo-betalactamasas dependientes de zinc (NDM, VIM, IMP), diseminadas por plásmidos.",
+    "appearance": "Bacterias resistentes a meropenem e imipenem (ERC), detectables por test mCIM/eCIM, inmunocromatografía o PCR; requieren aislamiento de contacto estricto."
+  },
+  {
+    "id": "glos-mi-cetoacidosis",
+    "term": "Cetoacidosis Diabética (CAD)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-dm"
+    ],
+    "category": "Urgencia Metabólica",
+    "meaning": "Complicación aguda grave de la diabetes caracterizada por la tríada bioquímica de hiperglucemia (> 250 mg/dL), cetonemia/cetonuria y acidosis metabólica con brecha aniónica elevada (pH < 7.30, HCO3- < 18 mEq/L).",
+    "pathophysiology": "La deficiencia absoluta o relativa de insulina combinada con exceso de hormonas contrarreguladoras (glucagón, catecolaminas, cortisol) activa la lipólisis masiva y la cetogénesis hepática (beta-hidroxibutirato y acetoacetato).",
+    "appearance": "El paciente presenta poliuria, polidipsia, deshidratación severa, dolor abdominal, náuseas/vómitos, aliento cetónico (manzana fermentada) y respiración profunda y rápida de Kussmaul."
+  },
+  {
+    "id": "glos-cir-choque-neurogenico",
+    "term": "Choque Neurogénico",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-trauma"
+    ],
+    "category": "Choque Distributivo",
+    "meaning": "Choque distributivo causado por lesión aguda de la médula espinal cervical o torácica alta (>= T6) con pérdida súbita del tono simpático vasomotor.",
+    "pathophysiology": "La interrupción de las vías simpáticas descendentes produce vasodilatación arteriolar y venosa masiva con predominio vagal sin oposición sobre el nodo sinusal.",
+    "appearance": "A diferencia del choque hemorrágico, cursa con hipotensión acompañada de bradicardia paradójica y piel caliente y seca en las extremidades por debajo del nivel medular lesionado."
+  },
+  {
+    "id": "tg-glos-aware",
+    "term": "Clasificación AWaRe de la OMS",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-ram"
+    ],
+    "category": "Farmacología / RAM",
+    "meaning": "Herramienta global que agrupa los antibióticos en tres categorías (Access, Watch, Reserve) según su potencial de resistencia.",
+    "pathophysiology": "Promueve el uso preferente de fármacos de espectro estrecho (*Access*) para reducir la presión selectiva sobre la microbiota y preservar los agentes de último recurso (*Reserve*).",
+    "appearance": "Meta nacional: >= 60% del consumo hospitalario/ambulatorio en categoría *Access* (amoxicilina, cefazolina); *Reserve* (colistina, linezolid) bajo restricción."
+  },
+  {
+    "id": "glos-cir-gustilo-anderson",
+    "term": "Clasificación de Gustilo-Anderson",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-fracturas"
+    ],
+    "category": "Clasificación Ortopédica",
+    "meaning": "Sistema de gradación de las fracturas expuestas (Grados I, II, IIIA, IIIB y IIIC) basado en el tamaño de la herida, energía del trauma, contaminación y lesión vascular.",
+    "pathophysiology": "A mayor energía y desvitalización de partes blandas, mayor pérdida de aporte sanguíneo perióstico y mayor riesgo de infección profunda (osteomielitis) y amputación.",
+    "appearance": "Grado I (< 1 cm limpia), Grado II (1–10 cm sin daño extenso), Grado IIIA (> 10 cm con cobertura ósea posible), IIIB (exposición ósea que requiere colgajo) y IIIC (lesión arterial que requiere reparación)."
+  },
+  {
+    "id": "glos-mi-killip-kimball",
+    "term": "Clasificación de Killip-Kimball",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-ci"
+    ],
+    "category": "Escala Pronóstica",
+    "meaning": "Sistema clínico de estratificación de riesgo y mortalidad intrahospitalaria en pacientes con infarto agudo de miocardio según el grado de insuficiencia cardíaca.",
+    "pathophysiology": "Refleja la extensión de la disfunción sistólica y diastólica ventricular izquierda tras la pérdida de masa miocárdica contráctil.",
+    "appearance": "Se divide en Killip I (sin estertores ni S3), Killip II (estertores en < 50% de campos o S3), Killip III (edema pulmonar agudo) y Killip IV (shock cardiogénico con PAS < 90 mmHg)."
+  },
+  {
+    "id": "glos-cir-clasificacion-spaulding",
+    "term": "Clasificación de Spaulding",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-asepsia"
+    ],
+    "category": "Bioseguridad MINSAL",
+    "meaning": "Sistema que divide los dispositivos médicos en críticos, semicríticos y no críticos según el riesgo de transmitir infecciones, determinando el nivel de reprocesamiento requerido.",
+    "pathophysiology": "Los tejidos estériles y el torrente sanguíneo carecen de barreras epiteliales protectoras frente a esporas y virus, exigiendo esterilización completa; las mucosas intactas toleran desinfección de alto nivel.",
+    "appearance": "Instrumental quirúrgico (crítico -> autoclave/esterilización), endoscopios y laringoscopios (semicrítico -> desinfección de alto nivel), estetoscopios y tensiómetros (no crítico -> desinfección de bajo/intermedio nivel)."
+  },
+  {
+    "id": "glos-go-contacto-piel",
+    "term": "Contacto Piel con Piel Inmediato",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-nacer"
+    ],
+    "category": "Normativa / Cuidado Neonatal",
+    "meaning": "Colocación del recién nacido desnudo en posición prona directamente sobre el torso desnudo de su madre inmediatamente tras el nacimiento durante al menos la primera hora de vida.",
+    "pathophysiology": "Regula la temperatura y glucemia neonatal, reduce el cortisol de estrés, coloniza al RN con flora materna benigna y estimula la liberación de oxitocina materna (eyección láctea y retracción uterina).",
+    "appearance": "Recién nacido secado suavemente (cubierto con manta tibia y gorro), alerta y tranquilo sobre el pecho materno, iniciando búsqueda espontánea del pezón dentro de los primeros 60 minutos."
+  },
+  {
+    "id": "glos-go-corioamnionitis",
+    "term": "Corioamnionitis (Infección Intraamniótica)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-sepsis"
+    ],
+    "category": "Patología",
+    "meaning": "Infección aguda de las membranas ovulares, líquido amniótico, placenta o decidua, manifestada por fiebre materna >=38 °C más taquicardia materna/fetal, sensibilidad uterina o líquido fétido.",
+    "pathophysiology": "Ascenso polimicrobiano cervicovaginal (Ureaplasma, Mycoplasma, E. coli, SGB, anaerobios) tras rotura de membranas que desencadena respuesta inflamatoria fetal y materna.",
+    "appearance": "Gestante febril con útero doloroso a la palpación, taquicardia fetal sostenida (>160 lpm) y salida de líquido amniótico turbio o maloliente; requiere antibióticos IV y finalización del embarazo."
+  },
+  {
+    "id": "glos-ped-crisis-febril",
+    "term": "Crisis Febril Simple",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-crisis"
+    ],
+    "category": "Neurología",
+    "meaning": "Convulsión generalizada de duración menor a 15 minutos, única en 24 horas, que ocurre en niños de 6 meses a 5 años con fiebre sin infección del SNC.",
+    "pathophysiology": "Susceptibilidad dependiente de la edad del cerebro inmaduro a la hipertermia y a citocinas proinflamatorias (IL-1beta) que aumentan la excitabilidad neuronal.",
+    "appearance": "Episodio tónico-clónico simétrico breve durante el ascenso térmico inicial, seguido de sueño posictal corto y recuperación neurológica íntegra sin focalidad."
+  },
+  {
+    "id": "tg-glos-defervescencia",
+    "term": "Defervescencia",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-dengue"
+    ],
+    "category": "Evolución clínica / Dengue",
+    "meaning": "Descenso de la temperatura corporal desde niveles febriles hasta <= 37.5–38 °C entre los días 3 y 7 de enfermedad.",
+    "pathophysiology": "En el dengue marca la transición de la fase febril a la fase crítica, coincidiendo con el pico de permeabilidad capilar.",
+    "appearance": "Si al caer la fiebre el paciente presenta dolor abdominal, vómitos o letargo, indica inicio de fase crítica y no curación."
+  },
+  {
+    "id": "tg-glos-drift",
+    "term": "Deriva antigénica (Antigenic Drift)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-influenza"
+    ],
+    "category": "Virología / Influenza",
+    "meaning": "Acumulación gradual de mutaciones puntuales en los genes de hemaglutinina (HA) y neuraminidasa (NA) del virus influenza.",
+    "pathophysiology": "La ARN polimerasa viral carece de corrección de pruebas, generando variantes que escapan parcialmente a la inmunidad previa (ocurre en Influenza A y B).",
+    "appearance": "Origina epidemias estacionales anuales y exige reformular la vacuna contra la influenza cada año."
+  },
+  {
+    "id": "glos-go-desaceleracion-tardia",
+    "term": "Desaceleraciones Tardías de la FCF",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-parto"
+    ],
+    "category": "Monitoreo Fetal",
+    "meaning": "Disminuciones graduales y simétricas de la frecuencia cardíaca fetal cuyo inicio, nadir y recuperación ocurren después del inicio, acmé y fin de la contracción uterina.",
+    "pathophysiology": "Reflejan hipoxemia fetal por insuficiencia uteroplacentaria aguda durante la contracción (disminución del flujo intervelloso) que estimula quimiorreceptores fetales.",
+    "appearance": "En el registro cardiotocográfico se ven caídas suaves en 'U' desfasadas a la derecha respecto a la curva de contracción; si son recurrentes con variabilidad ausente (Categoría III) indican acidemia fetal."
+  },
+  {
+    "id": "glos-cir-desinfeccion-alto-nivel",
+    "term": "Desinfección de Alto Nivel (DAN)",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-asepsia"
+    ],
+    "category": "Bioseguridad MINSAL",
+    "meaning": "Proceso químico o físico que elimina todos los microorganismos vegetativos, micobacterias, hongos y virus, excepto un número elevado de esporas bacterianas.",
+    "pathophysiology": "Agentes alquilantes o oxidantes (glutaraldehído al 2%, ortoftaldehído, ácido peracético) desnaturalizan proteínas y ácidos nucleicos microbianos sin dañar equipos termosensibles.",
+    "appearance": "Se aplica mediante inmersión controlada de endoscopios flexibles u hojas de laringoscopio previamente lavados y secados, con enjuague final en agua estéril."
+  },
+  {
+    "id": "tg-glos-desplazamiento-uterino",
+    "term": "Desplazamiento uterino lateral izquierdo",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-rcp",
+      "go-hpp"
+    ],
+    "category": "RCP Especial / Obstetricia",
+    "meaning": "Maniobra manual para liberar la compresión aortocava durante la RCP en gestantes con útero a nivel o por encima del ombligo.",
+    "pathophysiology": "El útero grávido comprime la vena cava inferior y la aorta en decúbito supino, reduciendo drásticamente el retorno venoso y el gasto cardíaco generado por las compresiones.",
+    "appearance": "Un reanimador tracciona o empuja manualmente el útero hacia la izquierda mientras el equipo mantiene compresiones torácicas en decúbito supino."
+  },
+  {
+    "id": "glos-mi-crisis-hipertensiva",
+    "term": "Emergencia Hipertensiva",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-hta"
+    ],
+    "category": "Síndrome Cardiovascular",
+    "meaning": "Elevación severa de la presión arterial (> 180/120 mmHg) acompañada de daño agudo y progresivo a órgano blanco (cerebro, corazón, riñón, aorta o retina).",
+    "pathophysiology": "La pérdida súbita de la autorregulación arteriolar induce hiperperfusión capilar, lesión endotelial, necrosis fibrinoide arteriolar, activación plaquetaria e isquemia tisular secundaria.",
+    "appearance": "Se manifiesta como encefalopatía hipertensiva (cefalea intensa, confusión, convulsiones), edema pulmonar agudo, síndrome coronario agudo, disección aórtica o retinopatía grado III–IV con papiledema en el fondo de ojo."
+  },
+  {
+    "id": "glos-mi-empiema",
+    "term": "Empiema Pleural",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-neu"
+    ],
+    "category": "Complicación Infecciosa",
+    "meaning": "Acumulación de pus franco o presencia de bacterias en el espacio pleural, habitualmente como complicación de una neumonía bacteriana.",
+    "pathophysiology": "La invasión bacteriana directa de la cavidad pleural induce migración masiva de neutrófilos, consumo de glucosa, producción de ácido láctico (caída del pH) y depósito de fibrina con tabicamiento.",
+    "appearance": "En la toracocentesis se obtiene líquido purulento o turbio con pH < 7.20, glucosa < 40 mg/dL, LDH > 1,000 UI/L o tinción de Gram/cultivo positivo; requiere drenaje con tubo pleural."
+  },
+  {
+    "id": "glos-ped-empiema",
+    "term": "Empiema Pleural",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-nac"
+    ],
+    "category": "Patología",
+    "meaning": "Presencia de pus macroscópico, bacterias o líquido pleural con pH <7.20 y glucosa <40-60 mg/dL en el espacio pleural como complicación de una neumonía.",
+    "pathophysiology": "Invasión bacteriana del derrame paraneumónico exudativo que desencadena migración masiva de neutrófilos, consumo de glucosa, producción de lactato y depósito de bandas de fibrina que tabican el espacio.",
+    "appearance": "Clínicamente cursa con fiebre persistente pese a antibióticos, matidez pétrea y abolición del murmullo vesicular; en la ecografía torácica se ven septos y ecos internos flotantes."
+  },
+  {
+    "id": "glos-go-endometritis",
+    "term": "Endometritis Posparto",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-sepsis"
+    ],
+    "category": "Patología",
+    "meaning": "Infección polimicrobiana de la decidua y miometrio tras el parto o cesárea (principal causa de fiebre puerperal), caracterizada por fiebre, dolor uterino y loquios fétidos.",
+    "pathophysiology": "Inoculación de flora cervicovaginal mixta (aerobios y anaerobios) en el lecho placentario traumatizado, favorecida por cesárea, rotura prolongada de membranas o múltiples tactos.",
+    "appearance": "Puérpera en los días 2-5 posparto con fiebre >38 °C, escalofríos, útero blando, subinvolucionado y doloroso a la movilización, y loquios purulentos de mal olor."
+  },
+  {
+    "id": "tg-glos-eti",
+    "term": "Enfermedad Tipo Influenza (ETI)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-influenza"
+    ],
+    "category": "Vigilancia / Influenza",
+    "meaning": "Definición operativa de vigilancia ambulatoria para infección respiratoria aguda compatible con influenza.",
+    "pathophysiology": "Refleja infección viral aguda del tracto respiratorio superior e inferior con respuesta inflamatoria sistémica febril.",
+    "appearance": "Paciente con fiebre medida >= 38 °C y tos de inicio dentro de los últimos 10 días, atendido de forma ambulatoria."
+  },
+  {
+    "id": "tg-glos-una-salud",
+    "term": "Enfoque 'Una Salud' (One Health)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-ram"
+    ],
+    "category": "Salud Pública / RAM",
+    "meaning": "Estrategia colaborativa multisectorial que reconoce la interconexión entre la salud humana, la sanidad animal y el medio ambiente.",
+    "pathophysiology": "El uso excesivo de antibióticos en humanos y animales selecciona bacterias y genes de resistencia que circulan a través de alimentos, agua y ecosistemas.",
+    "appearance": "Base del Acuerdo 884_v1 del MINSAL para vigilar y contener la RAM de forma conjunta entre hospitales, agricultura y ambiente."
+  },
+  {
+    "id": "tg-glos-vre",
+    "term": "Enterococcus resistente a vancomicina (VRE / ERV)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-ram"
+    ],
+    "category": "Microbiología / RAM",
+    "meaning": "Cepas de *Enterococcus* (principalmente *E. faecium*) resistentes a glucopéptidos como la vancomicina.",
+    "pathophysiology": "Los genes *vanA* o *vanB* sustituyen el dipéptido terminal D-Ala-D-Ala del peptidoglucano por D-Ala-D-Lac, perdiendo la afinidad por vancomicina.",
+    "appearance": "Coloniza el tracto gastrointestinal de pacientes hospitalizados; exige precauciones de contacto y tratamiento con linezolid o daptomicina."
+  },
+  {
+    "id": "glos-mi-curb65",
+    "term": "Escala CURB-65",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-neu"
+    ],
+    "category": "Escala Pronóstica",
+    "meaning": "Regla de predicción clínica de 5 variables para estratificar la mortalidad a 30 días y decidir el sitio de manejo en Neumonía Adquirida en la Comunidad.",
+    "pathophysiology": "Integra marcadores de disfunción orgánica aguda (encefalopatía, hipoperfusión renal, insuficiencia respiratoria, choque) y reserva fisiológica (edad >= 65 años).",
+    "appearance": "Evalúa Confusión, Urea > 42 mg/dL, FR >= 30 rpm, Presión arterial < 90/60 mmHg y edad >= 65 años: 0–1 punto sugiere manejo ambulatorio; 2 hospitalización; >= 3 neumonía grave / UCI."
+  },
+  {
+    "id": "glos-ped-estado-epileptico",
+    "term": "Estado Epiléptico Convulsivo",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-crisis"
+    ],
+    "category": "Urgencias",
+    "meaning": "Crisis convulsiva continua >= 5 minutos o crisis repetidas sin recuperación de la conciencia basal entre ellas.",
+    "pathophysiology": "Falla de los mecanismos inhibitorios GABAérgicos (internalización de receptores GABA-A) y sobreactivación glutamatérgica (receptores NMDA), que tras 30 minutos produce excitotoxicidad y muerte neuronal.",
+    "appearance": "Actividad motora tónico-clónica sostenida con cianosis, taquicardia, hipertensión inicial y riesgo de hipoxemia, acidosis láctica e hipertermia si no se yugula con benzodiacepinas."
+  },
+  {
+    "id": "glos-mi-estado-hiperosmolar",
+    "term": "Estado Hiperosmolar Hiperglucémico (EHH)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-dm"
+    ],
+    "category": "Urgencia Metabólica",
+    "meaning": "Crisis hiperglucémica típica de la DM2 definida por glucemia > 600 mg/dL, osmolaridad plasmática efectiva > 320 mOsm/kg y deshidratación profunda sin cetoacidosis significativa (pH > 7.30).",
+    "pathophysiology": "La insulina residual es suficiente para suprimir la lipólisis y cetogénesis, pero insuficiente para controlar la hiperglucemia; la diuresis osmótica sostenida genera déficit extremo de agua libre (8–12 L).",
+    "appearance": "Se observa en adultos mayores con mucosas secas, hipotensión, taquicardia y deterioro neurológico progresivo (obnubilación, convulsiones focales o coma) proporcional a la hiperosmolaridad."
+  },
+  {
+    "id": "tg-glos-presion-pulso",
+    "term": "Estrechamiento de la presión de pulso",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-dengue"
+    ],
+    "category": "Hemodinamia / Dengue",
+    "meaning": "Diferencia entre la presión arterial sistólica y diastólica igual o menor a 20 mmHg (PAS - PAD <= 20 mmHg).",
+    "pathophysiology": "Refleja vasoconstricción periférica compensatoria intensa (aumento de la PAD) ante caída del volumen sistólico por hipovolemia, constituyendo el marcador temprano de choque compensado.",
+    "appearance": "Paciente con PAS aparentemente normal (ej. 100/85 mmHg), taquicardia, extremidades frías y llenado capilar lento antes de que aparezca hipotensión franca."
+  },
+  {
+    "id": "glos-ped-estridor",
+    "term": "Estridor Inspiratorio",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-ivrs"
+    ],
+    "category": "Semiología",
+    "meaning": "Sonido respiratorio agudo y áspero generado durante la inspiración por flujo aéreo turbulento a través de una vía aérea superior parcialmente obstruida.",
+    "pathophysiology": "El edema inflamatorio o masa en la laringe, subglotis o tráquea extratorácica estrecha el lumen; durante la inspiración, la presión negativa intratraqueal acentúa el colapso dinámico.",
+    "appearance": "Ruido tonal audible sin estetoscopio al inspirar, que en el crup empeora con el llanto o agitación y se acompaña de tos perruna y tiraje supraesternal."
+  },
+  {
+    "id": "tg-glos-islas-blancas",
+    "term": "Exantema en 'islas blancas en un mar rojo'",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-dengue"
+    ],
+    "category": "Dermatología / Dengue",
+    "meaning": "Erupción cutánea característica de la fase de recuperación del dengue.",
+    "pathophysiology": "Corresponde a la resolución de la inflamación dérmica y reabsorción de líquidos en la fase convaleciente.",
+    "appearance": "Eritema macular confluente generalizado con pequeñas áreas redondeadas de piel sana pálida, frecuentemente acompañado de prurito intenso en palmas y plantas."
+  },
+  {
+    "id": "tg-glos-exantema-morbiliforme",
+    "term": "Exantema maculopapular morbiliforme",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-febril"
+    ],
+    "category": "Dermatología / EFE",
+    "meaning": "Erupción cutánea compuesta por máculas y pápulas eritematosas con tendencia a confluir, típica del sarampión.",
+    "pathophysiology": "Respuesta inmunitaria celular mediada por linfocitos T contra células endoteliales y queratinocitos infectados por el virus.",
+    "appearance": "Inicia detrás de las orejas y frente, progresa en sentido cefalocaudal a tronco y extremidades en 3 días, blanquea a la presión inicialmente y deja descamación fina."
+  },
+  {
+    "id": "tg-glos-extravasacion-plasmatica",
+    "term": "Extravasación plasmática",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-dengue"
+    ],
+    "category": "Fisiopatología / Dengue",
+    "meaning": "Salida anormal de plasma y proteínas desde el interior de los vasos sanguíneos hacia el espacio intersticial y las cavidades serosas.",
+    "pathophysiology": "Causada por disfunción endotelial transitoria mediada por citocinas (TNF-α, VEGF) y proteína viral NS1 sin necrosis vascular; ocurre típicamente durante la fase crítica (24–48 horas tras la defervescencia).",
+    "appearance": "Se manifiesta clínicamente por aumento del hematocrito (hemoconcentración), hipoalbuminemia, derrame pleural, ascitis, edema palpebral/periférico y reducción de la presión de pulso."
+  },
+  {
+    "id": "glos-mi-fenomeno-alba",
+    "term": "Fenómeno del Alba",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-dm"
+    ],
+    "category": "Fisiopatología Endocrina",
+    "meaning": "Elevación fisiológica de la glucemia en las primeras horas de la mañana (04:00–08:00 h) en pacientes diabéticos, sin hipoglucemia nocturna previa.",
+    "pathophysiology": "Ocurre por el pico circadiano nocturno de hormona de crecimiento (GH) y cortisol que inducen resistencia transitoria a la insulina y mayor producción hepática de glucosa.",
+    "appearance": "Se manifiesta como hiperglucemia en ayunas matutina persistente con glucemias normales o levemente elevadas a las 03:00 AM, requiriendo ajuste de la insulina basal nocturna."
+  },
+  {
+    "id": "glos-mi-feocromocitoma",
+    "term": "Feocromocitoma",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-hta"
+    ],
+    "category": "Endocrinopatía / HTA Secundaria",
+    "meaning": "Tumor neuroendocrino productor de catecolaminas (adrenalina y noradrenalina) derivado de las células cromafines de la médula suprarrenal.",
+    "pathophysiology": "La descarga paroxística de catecolaminas activa receptores alfa-1 (vasoconstricción intensa) y beta-1 (taquicardia e inotropismo), desencadenando crisis hipertensivas graves.",
+    "appearance": "Se presenta con la tríada clásica de cefalea pulsátil, diaforesis profusa y palpitaciones paroxísticas, acompañadas de HTA lábil o resistente y palidez facial durante los episodios."
+  },
+  {
+    "id": "glos-ped-formula-winter",
+    "term": "Fórmula de Winter",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-electrolitos"
+    ],
+    "category": "Diagnóstico",
+    "meaning": "Ecuación para calcular la PaCO2 compensatoria esperada en la acidosis metabólica: PaCO2 esperada = (1.5 x HCO3-) + 8 +/- 2 mmHg.",
+    "pathophysiology": "La acidemia estimula los quimiorreceptores periféricos carotídeos generando hiperventilación compensatoria (respiración de Kussmaul) para reducir la PaCO2 y amortiguar la caída del pH.",
+    "appearance": "Si la PaCO2 medida en gasometría supera el rango calculado por Winter, revela una acidosis respiratoria mixta concomitante (fatiga ventilatoria)."
+  },
+  {
+    "id": "tg-glos-fraccion-compresion",
+    "term": "Fracción de compresión torácica (FCT)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-rcp"
+    ],
+    "category": "Calidad de RCP / SVB",
+    "meaning": "Porcentaje del tiempo total de la reanimación durante el cual se están realizando compresiones torácicas activas.",
+    "pathophysiology": "Cada pausa interrumpe la presión de perfusión coronaria, la cual tarda varios segundos de compresiones continuas en volver a recuperarse.",
+    "appearance": "Las Guías AHA 2020 recomiendan una FCT mínima del 60% (objetivo ideal >= 80%) minimizando pausas a < 10 segundos."
+  },
+  {
+    "id": "glos-cir-fractura-colles",
+    "term": "Fractura de Colles",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-fracturas"
+    ],
+    "category": "Ortopedia / Trauma MS",
+    "meaning": "Fractura extraarticular de la metáfisis distal del radio con angulación y desplazamiento dorsal del fragmento distal.",
+    "pathophysiology": "Ocurre clásicamente tras caída con apoyo de la palma de la mano y la muñeca en hiperextensión (frecuente en mujeres postmenopáusicas con osteoporosis).",
+    "appearance": "Produce la deformidad característica 'en dorso de tenedor' en la proyección lateral y 'en bayoneta' en la anteroposterior, con dolor, edema e impotencia funcional de la muñeca."
+  },
+  {
+    "id": "tg-glos-hemaglutinina",
+    "term": "Hemaglutinina (HA) y Neuraminidasa (NA)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-influenza"
+    ],
+    "category": "Virología / Influenza",
+    "meaning": "Glicoproteínas de superficie del virus Influenza A que definen su subtipo (ej. H1N1, H3N2).",
+    "pathophysiology": "La HA media la unión al receptor de ácido siálico y la fusión de membrana para entrar a la célula; la NA permite la liberación de la progenie viral.",
+    "appearance": "Constituyen los principales antígenos inductores de anticuerpos neutralizantes en las vacunas estacionales."
+  },
+  {
+    "id": "tg-glos-hemoconcentracion",
+    "term": "Hemoconcentración",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-dengue"
+    ],
+    "category": "Laboratorio / Dengue",
+    "meaning": "Incremento relativo de la concentración de glóbulos rojos en sangre debido a la pérdida de plasma intravascular.",
+    "pathophysiology": "Al fugarse el plasma hacia los tejidos por aumento de la permeabilidad capilar, disminuye el volumen plasmático manteniendo constante la masa eritrocitaria, elevando el hematocrito >= 20% sobre el basal.",
+    "appearance": "Hematocrito elevado progresivamente en controles seriados junto con caída rápida de plaquetas; advierte riesgo inminente de choque hipovolémico."
+  },
+  {
+    "id": "glos-mi-hiperaldosteronismo",
+    "term": "Hiperaldosteronismo Primario (Síndrome de Conn)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-hta"
+    ],
+    "category": "Endocrinopatía / HTA Secundaria",
+    "meaning": "Producción autónoma excesiva de aldosterona por la corteza suprarrenal (adenoma o hiperplasia bilateral), independiente del sistema renina-angiotensina.",
+    "pathophysiology": "La aldosterona estimula la reabsorción de sodio y agua en el túbulo colector cortical mientras incrementa la excreción urinaria de potasio e hidrogeniones, causando expansión de volumen y supresión de renina.",
+    "appearance": "Cursa con hipertensión arterial resistente asociada frecuentemente a hipokalemia espontánea o inducida por diuréticos, alcalosis metabólica, debilidad muscular y relación aldosterona/renina elevada."
+  },
+  {
+    "id": "glos-mi-hiperparatiroidismo-2",
+    "term": "Hiperparatiroidismo Secundario (TMO-ERC)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-irc"
+    ],
+    "category": "Trastorno Metabólico",
+    "meaning": "Hiperplasia y secreción excesiva de hormona paratiroidea (PTH) secundaria a la hipocalcemia, hiperfosfatemia y déficit de calcitriol propios de la ERC.",
+    "pathophysiology": "La caída de la TFG retiene fosfato y reduce la 1-alfa-hidroxilación renal de vitamina D; la hipocalcemia resultante y el FGF-23 elevado estimulan crónicamente la paratiroides, aumentando la resorción ósea.",
+    "appearance": "Bioquímicamente muestra PTH elevada, fosfato alto y calcio bajo/normal; radiológicamente puede verse osteítis fibrosa quística ('cráneo en sal y pimienta', resorción subperióstica) y calcificaciones vasculares."
+  },
+  {
+    "id": "glos-ped-hipsarritmia",
+    "term": "Hipsarritmia",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-crisis"
+    ],
+    "category": "Neurofisiología",
+    "meaning": "Patrón electroencefalográfico caótico característico del síndrome de West (espasmos infantiles), compuesto por ondas lentas de muy alto voltaje y puntas multifocales asíncronas.",
+    "pathophysiology": "Desorganización severa de la actividad eléctrica cortical durante la maduración sináptica temprana asociada a encefalopatía epiléptica.",
+    "appearance": "En el trazado del EEG se observa un registro desordenado de gran amplitud ('montañas rusas') sin ritmo de base normal, correlacionado clínicamente con espasmos en salvas y regresión psicomotora."
+  },
+  {
+    "id": "glos-mi-iamcest",
+    "term": "IAMCEST (Infarto Agudo de Miocardio con Elevación del ST)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-ci"
+    ],
+    "category": "Síndrome Coronario Agudo",
+    "meaning": "Necrosis miocárdica aguda causada por oclusión trombótica completa y persistente de una arteria coronaria epicárdica.",
+    "pathophysiology": "La ruptura o erosión de una placa aterosclerótica vulnerable expone el núcleo lipídico trombogénico, formando un trombo oclusivo rico en fibrina que genera isquemia transmural miocárdica.",
+    "appearance": "Dolor torácico opresivo > 20 minutos con diaforesis y elevación del segmento ST >= 1–2 mm en al menos dos derivaciones contiguas del ECG, acompañado de ascenso de troponinas cardíacas."
+  },
+  {
+    "id": "glos-go-indice-choque",
+    "term": "Índice de Choque Obstétrico (IC)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-hpp"
+    ],
+    "category": "Semiología / Urgencias",
+    "meaning": "Cociente entre la frecuencia cardíaca y la presión arterial sistólica (FC / PAS); predictor temprano de hipovolemia aguda en hemorragia posparto (normal 0.5-0.7; alerta >=0.9; grave >=1.0-1.1).",
+    "pathophysiology": "La hipervolemia fisiológica del embarazo mantiene la PAS normal hasta pérdidas del 25-30%; la taquicardia compensatoria eleva el numerador mucho antes de que aparezca hipotensión manifiesta.",
+    "appearance": "Paciente puérpera con sangrado vaginal que aún conserva PA 100/65 mmHg pero presenta FC 115 lpm (IC = 1.15), indicando choque hipovolémico grave inminente que exige activar Código Rojo."
+  },
+  {
+    "id": "tg-glos-irag",
+    "term": "Infección Respiratoria Aguda Grave (IRAG)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-influenza"
+    ],
+    "category": "Vigilancia / Influenza",
+    "meaning": "Cuadro respiratorio agudo febril de intensidad suficiente para requerir ingreso hospitalario.",
+    "pathophysiology": "Progresión viral hacia bronquiolitis, neumonía viral primaria o sobreinfección bacteriana con compromiso del intercambio gaseoso.",
+    "appearance": "Fiebre o antecedente de fiebre >= 38 °C, tos, inicio <= 10 días y necesidad de hospitalización (disnea, hipoxemia, taquipnea)."
+  },
+  {
+    "id": "tg-glos-manchas-forchheimer",
+    "term": "Manchas de Forchheimer",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-febril"
+    ],
+    "category": "Semiología / Rubéola",
+    "meaning": "Enantema petequial en el paladar blando observado con frecuencia en la rubéola.",
+    "pathophysiology": "Extravasación capilar focal en la mucosa palatina durante la fase prodrómica o inicio del exantema rubéolico (también puede verse ocasionalmente en escarlatina).",
+    "appearance": "Pequeñas máculas o petequias puntiformes rojizas localizadas en el paladar blando y úvula."
+  },
+  {
+    "id": "tg-glos-manchas-koplik",
+    "term": "Manchas de Koplik",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-febril"
+    ],
+    "category": "Semiología / Sarampión",
+    "meaning": "Enantema patognomónico del sarampión que aparece en la fase prodrómica.",
+    "pathophysiology": "Corresponden a focos de necrosis epitelial y exudado submucoso por replicación directa del *Morbillivirus* en la mucosa oral.",
+    "appearance": "Pequeñas pápulas blanco-azuladas de 1–2 mm ('granos de sal') sobre un halo eritematoso en la mucosa yugal frente a los segundos molares superiores, 1–2 días antes del exantema."
+  },
+  {
+    "id": "glos-go-kristeller",
+    "term": "Maniobra de Kristeller (Proscrita)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-nacer",
+      "go-parto"
+    ],
+    "category": "Normativa",
+    "meaning": "Presión manual externa ejercida sobre el fondo uterino durante el período expulsivo para intentar acelerar el nacimiento; práctica expresamente prohibida por la Ley Nacer con Cariño.",
+    "pathophysiology": "Genera picos suprafisiológicos de presión intrauterina que pueden provocar rotura uterina, desprendimiento prematuro de placenta, desgarros perineales graves y traumatismo cerebral fetal.",
+    "appearance": "Compresión violenta del abdomen superior materno con los antebrazos o puños durante la contracción; constituye violencia obstétrica e infracción legal en El Salvador."
+  },
+  {
+    "id": "glos-go-schultze-duncan",
+    "term": "Mecanismos de Schultze y Duncan",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-parto"
+    ],
+    "category": "Fisiología",
+    "meaning": "Las dos formas fisiológicas de desprendimiento placentario en la tercera etapa del parto: central con cara fetal brillante primero (Schultze, 80%) o marginal con cara materna primero (Duncan, 20%).",
+    "pathophysiology": "En Schultze se forma un hematoma retroplacentario central que invierte el saco; en Duncan la placenta se separa por un borde permitiendo salida continua de sangre antes de su expulsión.",
+    "appearance": "En el mecanismo de Schultze aparece primero la superficie fetal lisa con inserción del cordón seguida de un coágulo oscuro; en Duncan aparece la cara materna rugosa de cotiledones sangrantes."
+  },
+  {
+    "id": "glos-ped-holliday-segar",
+    "term": "Método de Holliday-Segar",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-electrolitos"
+    ],
+    "category": "Terapéutica",
+    "meaning": "Fórmula estándar para calcular los requerimientos diarios de líquidos de mantenimiento en pediatría según el peso: 100 mL/kg (primeros 10 kg) + 50 mL/kg (11-20 kg) + 20 mL/kg (>20 kg).",
+    "pathophysiology": "Estima las pérdidas fisiológicas basales de agua (evaporación cutánea/respiratoria y excreción renal) proporcionales al gasto calórico metabólico del niño.",
+    "appearance": "Se expresa como volumen en 24 h o tasa horaria (regla 4-2-1 mL/kg/h), administrando habitualmente solución isotónica (D5% en SSN 0.9% + KCl 20 mEq/L) para evitar hiponatremia."
+  },
+  {
+    "id": "glos-go-movimientos-cardinales",
+    "term": "Movimientos Cardinales del Parto",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-parto"
+    ],
+    "category": "Fisiología",
+    "meaning": "Secuencia de 7 adaptaciones mecánicas del feto en presentación de vértice: encajamiento, descenso, flexión, rotación interna, extensión, rotación externa y expulsión.",
+    "pathophysiology": "Permiten que los diámetros menores de la cabeza y hombros fetales (suboccipitobregmático 9.5 cm) se alineen con los diámetros mayores de cada plano pélvico.",
+    "appearance": "Durante el tacto y la atención del expulsivo se observa el descenso del occipucio rotando hacia el pubis, la coronación con extensión cefálica y la restitución externa hacia un muslo materno."
+  },
+  {
+    "id": "glos-mi-nefropatia-mesoamericana",
+    "term": "Nefropatía Mesoamericana (ERCnt)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-irc"
+    ],
+    "category": "Nefropatía Epidémica",
+    "meaning": "Enfermedad renal crónica de causas no tradicionales (no asociada a diabetes ni hipertensión) altamente prevalente en trabajadores agrícolas de zonas costeras de El Salvador y Centroamérica.",
+    "pathophysiology": "Episodios repetidos de estrés térmico, deshidratación crónica, hiperuricemia, rabdomiólisis subclínica y exposición a tóxicos producen lesión túbulo-intersticial crónica y glomeruloesclerosis isquémica.",
+    "appearance": "Afecta a varones jóvenes trabajadores de caña de azúcar con elevación progresiva de creatinina, sedimento urinario blando, proteinuria ausente o mínima (< 1 g/día) y presión arterial normal inicialmente."
+  },
+  {
+    "id": "glos-ped-neumatocele",
+    "term": "Neumatocele",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-nac"
+    ],
+    "category": "Imagenología",
+    "meaning": "Cavidad quística pulmonar de paredes finas llena de aire que aparece tras neumonía necrosante, clásicamente asociada a Staphylococcus aureus.",
+    "pathophysiology": "Necrosis bronquiolar focal con mecanismo valvular unidireccional que permite la entrada de aire al parénquima durante la inspiración e impide su salida en la espiración.",
+    "appearance": "En la radiografía o TC de tórax se observan imágenes radiolúcidas redondeadas de paredes muy delgadas, únicas o múltiples, que pueden contener niveles hidroaéreos y suelen resolver espontáneamente."
+  },
+  {
+    "id": "tg-glos-ovace",
+    "term": "Obstrucción de la vía aérea por cuerpo extraño (OVACE)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-rcp"
+    ],
+    "category": "Emergencias / Vía Aérea",
+    "meaning": "Bloqueo mecánico parcial o total de la laringe o tráquea por un alimento u objeto.",
+    "pathophysiology": "Impide el flujo aéreo alveolar provocando hipoxemia rápida, hipercapnia y paro cardíaco hipóxico si no se resuelve.",
+    "appearance": "En obstrucción grave: signo universal de asfixia (manos al cuello), tos silenciosa, incapacidad para hablar y cianosis; requiere maniobra de Heimlich en mayores de 1 año o golpes interescapulares/compresiones torácicas en lactantes."
+  },
+  {
+    "id": "glos-mi-ondas-t-picudas",
+    "term": "Ondas T Picudas en Hiperkalemia",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-irc"
+    ],
+    "category": "Hallazgo Electrocardiográfico",
+    "meaning": "Alteración electrocardiográfica inicial y característica de la hiperkalemia aguda (K+ > 5.5–6.0 mEq/L).",
+    "pathophysiology": "El aumento del potasio extracelular acelera la repolarización ventricular (fase 3 del potencial de acción) al incrementar la conductancia de los canales rectificadores de potasio (IKr).",
+    "appearance": "En el ECG se observan ondas T altas, estrechas, simétricas y puntiagudas ('en tienda de campaña'), principalmente en derivaciones precordiales V2–V4, que pueden progresar a QRS ancho y onda sinusoidal."
+  },
+  {
+    "id": "glos-ped-t-picuda",
+    "term": "Ondas T Picudas en Hiperkalemia",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-electrolitos"
+    ],
+    "category": "Electrocardiografía",
+    "meaning": "Alteración electrocardiográfica más precoz de la hiperkalemia (>5.5-6.0 mEq/L), consistente en ondas T altas, estrechas y simétricas ('en tienda de campaña').",
+    "pathophysiology": "El incremento del K+ extracelular aumenta la conductancia de los canales rectificadores de potasio (IKr), acelerando la repolarización ventricular (fase 3 del potencial de acción).",
+    "appearance": "En el ECG de superficie (especialmente derivaciones precordiales V2-V4) se aprecian ondas T puntiagudas de base estrecha que preceden al ensanchamiento del QRS si el potasio continúa subiendo."
+  },
+  {
+    "id": "tg-glos-oseltamivir",
+    "term": "Oseltamivir",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-influenza"
+    ],
+    "category": "Farmacología / Influenza",
+    "meaning": "Antiviral profármaco inhibidor selectivo de la neuraminidasa utilizado como tratamiento de primera línea para Influenza A y B.",
+    "pathophysiology": "Bloquea la enzima neuraminidasa viral, impidiendo la escisión del ácido siálico y atrapando los nuevos viriones en la superficie de la célula infectada.",
+    "appearance": "Se administra por vía oral (75 mg c/12 h por 5 días en adultos); reduce la duración de síntomas y mortalidad en IRAG cuando se inicia precozmente."
+  },
+  {
+    "id": "tg-glos-pees",
+    "term": "Panencefalitis esclerosante subaguda (PEES)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-febril"
+    ],
+    "category": "Neurología / Sarampión",
+    "meaning": "Complicación neurológica tardía, progresiva y casi invariablemente mortal del sarampión.",
+    "pathophysiology": "Persistencia de un virus del sarampión defectuoso en el sistema nervioso central que provoca desmielinización crónica y gliosis 7 a 10 años después de la infección aguda.",
+    "appearance": "Deterioro cognitivo y escolar progresivo, mioclonías, ataxia, convulsiones y estado vegetativo terminal."
+  },
+  {
+    "id": "glos-go-nacer-carino",
+    "term": "Pinzamiento Oportuno del Cordón Umbilical",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-nacer",
+      "go-parto"
+    ],
+    "category": "Normativa / Procedimiento",
+    "meaning": "Espera de 1 a 3 minutos tras el nacimiento (o hasta el cese de las pulsaciones del cordón) antes de pinzar y cortar el cordón umbilical en recién nacidos vigorosos.",
+    "pathophysiology": "Permite la transfusión placentaria fisiológica de 80-100 mL de sangre rica en eritrocitos y hierro hacia el neonato, incrementando las reservas férricas y estabilizando la transición cardiopulmonar.",
+    "appearance": "El recién nacido permanece sobre el abdomen o pecho materno en contacto piel con piel mientras el cordón umbilical late visiblemente y luego se colapsa y blanquea antes del pinzamiento."
+  },
+  {
+    "id": "glos-ped-postura-tripode",
+    "term": "Postura en Trípode",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-ivrs"
+    ],
+    "category": "Semiología",
+    "meaning": "Posición espontánea de defensa adoptada por un niño con obstrucción grave de vía aérea superior (epiglotitis aguda) para maximizar la entrada de aire.",
+    "pathophysiology": "Al inclinarse hacia adelante y extender el cuello ('posición de olfateo'), la epiglotis edematosa y la base de la lengua se desplazan anteriormente por gravedad, abriendo parcialmente el vestíbulo laríngeo.",
+    "appearance": "Niño sentado erguido, inclinado hacia adelante apoyado sobre ambas manos, con el cuello extendido, boca abierta, babeo continuo y expresión de angustia."
+  },
+  {
+    "id": "tg-glos-precauciones-contacto",
+    "term": "Precauciones de contacto",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-ram"
+    ],
+    "category": "Bioseguridad / PCI",
+    "meaning": "Conjunto de barreras físicas y conductuales para evitar la transmisión de patógenos MDR por contacto directo o indirecto.",
+    "pathophysiology": "Las manos del personal y las superficies contaminadas actúan como vectores mecánicos entre pacientes en salas hospitalarias.",
+    "appearance": "Habitación individual o cohorte, uso obligatorio de bata y guantes al entrar, equipo médico exclusivo, limpieza reforzada e higiene de manos estricta."
+  },
+  {
+    "id": "glos-go-preeclampsia",
+    "term": "Preeclampsia con Criterios de Gravedad",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-the"
+    ],
+    "category": "Patología",
+    "meaning": "Trastorno hipertensivo >=20 semanas de gestación con PA >=160/110 mmHg o disfunción de órgano blanco (plaquetas <100,000, AST/ALT >=2x, Cr >1.1, edema pulmonar o síntomas neurológicos/visuales).",
+    "pathophysiology": "Placentación anómala con invasión trofoblástica deficiente de las arterias espirales que induce isquemia placentaria, liberación de factores antiangiogénicos (sFlt-1) y disfunción endotelial sistémica.",
+    "appearance": "Gestante con hipertensión severa, cefalea frontal pulsátil, fosfenos/escotomas, dolor epigástrico en barra (signo de Chaussier) e hiperreflexia osteotendinosa con clonus."
+  },
+  {
+    "id": "tg-glos-proa",
+    "term": "Programa de Optimización de Antimicrobianos (PROA)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-ram"
+    ],
+    "category": "Gestión Clínica / RAM",
+    "meaning": "Programa multidisciplinario hospitalario destinado a asegurar la prescripción óptima de antimicrobianos.",
+    "pathophysiology": "Reduce la presión selectiva antibiótica, previene infecciones por *Clostridioides difficile* y mejora la curación clínica.",
+    "appearance": "Incluye auditoría prospectiva, desescalamiento a las 48–72 horas según cultivos, paso de vía IV a oral y control de profilaxis quirúrgica <= 24 h."
+  },
+  {
+    "id": "glos-cir-efast",
+    "term": "Protocolo eFAST (Extended FAST)",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-trauma"
+    ],
+    "category": "Procedimiento Diagnóstico",
+    "meaning": "Evaluación ecográfica enfocada y extendida al pie de la cama del paciente traumatizado para detectar líquido libre (sangre) o aire en cavidades.",
+    "pathophysiology": "Utiliza ventanas acústicas estandarizadas para identificar hemopericardio, hemoperitoneo (espacios de Morison, esplenorrenal y Douglas) y neumotórax/hemotórax en menos de 3 minutos.",
+    "appearance": "En pantalla ecográfica el líquido libre aparece como una colección anecoica (negra) en zonas declives, y el neumotórax se identifica por ausencia de deslizamiento pleural ('signo del código de barras')."
+  },
+  {
+    "id": "tg-glos-prueba-torniquete",
+    "term": "Prueba del torniquete (Rumpel-Leede)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-dengue"
+    ],
+    "category": "Semiología / Dengue",
+    "meaning": "Prueba clínica de fragilidad capilar utilizada en la evaluación inicial de casos sospechosos de dengue.",
+    "pathophysiology": "El aumento de la presión venosa capilar inducido por el manguito revela fragilidad endotelial y trombocitopenia incipiente al producir microhemorragias cutáneas.",
+    "appearance": "Positiva cuando aparecen >= 20 petequias en un cuadrado de 2.5 × 2.5 cm en el antebrazo tras mantener el manguito insuflado en el punto medio entre PAS y PAD durante 5 minutos (3 min en niños)."
+  },
+  {
+    "id": "glos-cir-punto-donati",
+    "term": "Punto Colchonero Vertical (Donati / Sarnoff)",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-suturas"
+    ],
+    "category": "Técnica Quirúrgica",
+    "meaning": "Técnica de sutura interrumpida en dos planos ('lejos-lejos, cerca-cerca') diseñada para heridas sometidas a tensión moderada o con tendencia a inversión de bordes.",
+    "pathophysiology": "La pasada profunda elimina espacio muerto y distribuye la tensión en la dermis profunda, mientras que la pasada superficial alinea y evierte con precisión los bordes epidérmicos.",
+    "appearance": "Externamente se observan los cabos del nudo a un lado de la incisión con un asa paralela perpendicular a la herida, logrando bordes evertidos y buena hemostasia."
+  },
+  {
+    "id": "tg-glos-respiracion-agonica",
+    "term": "Respiración agónica (Gasping / Boqueo)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-rcp"
+    ],
+    "category": "Reanimación / RCP",
+    "meaning": "Reflejo terminal del tronco encefálico caracterizado por inspiraciones lentas, profundas y ruidosas en ausencia de circulación efectiva.",
+    "pathophysiology": "Hipoxia severa del centro respiratorio bulbar durante los primeros minutos del paro cardíaco; NO proporciona ventilación ni oxigenación útil.",
+    "appearance": "Boqueos irregulares y espaciados que suelen confundirse con respiración normal; exige iniciar RCP inmediatamente si no hay pulso."
+  },
+  {
+    "id": "glos-mi-retinopatia-kwb",
+    "term": "Retinopatía Hipertensiva (Keith-Wagener-Barker)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-hta"
+    ],
+    "category": "Signo Clínico",
+    "meaning": "Espectro de alteraciones microvasculares retinianas secundarias a hipertensión arterial crónica o acelerada, clasificadas en grados I a IV.",
+    "pathophysiology": "El vasoespasmo arteriolar sostenido produce esclerosis hialina de la pared vascular (hilos de cobre/plata), compresión venosa en los cruces AV y, en fases malignas, ruptura de la barrera hematorretiniana.",
+    "appearance": "En la fundoscopia se observan arteriolas estrechadas (grado I), cruces arteriovenosos patológicos (grado II), hemorragias en llama y exudados algodonosos (grado III) y edema de la papila óptica (grado IV)."
+  },
+  {
+    "id": "tg-glos-rce",
+    "term": "Retorno a la circulación espontánea (RCE)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-rcp"
+    ],
+    "category": "Reanimación / Posparo",
+    "meaning": "Restauración de la actividad mecánica cardíaca capaz de sostener un pulso palpable y presión arterial tras el paro.",
+    "pathophysiology": "La perfusión coronaria lograda por RCP de alta calidad y desfibrilación permite la recuperación de la contractilidad miocárdica organizada.",
+    "appearance": "Pulso carotídeo/femoral palpable, aumento abrupto del CO2 espirado (ETCO2 >= 40 mmHg), movimientos espontáneos o respiración."
+  },
+  {
+    "id": "tg-glos-ritmos-desfibrilables",
+    "term": "Ritmos desfibrilables (FV / TVsp)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-rcp"
+    ],
+    "category": "Electrofisiología / RCP",
+    "meaning": "Arritmias ventriculares letales susceptibles de revertirse mediante descarga eléctrica con DEA o desfibrilador manual.",
+    "pathophysiology": "La fibrilación ventricular (FV) produce despolarización caótica sin contracción mecánica; la taquicardia ventricular sin pulso (TVsp) impide el llenado ventricular eficaz.",
+    "appearance": "Ausencia de pulso y respuesta clínica; el DEA analiza el trazado y recomienda administrar descarga seguida de RCP inmediata por 2 minutos."
+  },
+  {
+    "id": "glos-mi-shunt-intrapulmonar",
+    "term": "Shunt Intrapulmonar (Cortocircuito Derecha-Izquierda)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-neu"
+    ],
+    "category": "Fisiopatología Respiratoria",
+    "meaning": "Paso de sangre venosa mixta a través de capilares pulmonares que perfunden alvéolos completamente colapsados o llenos de exudado sin ventilación (relación V/Q = 0).",
+    "pathophysiology": "Al estar el alvéolo ocupado por exudado inflamatorio en la neumonía, el oxígeno inspirado no logra difundir hacia la sangre capilar, produciendo hipoxemia refractaria parcial a la FiO2 elevada.",
+    "appearance": "Clínicamente se manifiesta como hipoxemia marcada (PaO2 baja, gradiente alvéolo-arterial elevado) que mejora solo parcialmente con oxígeno suplementario si el cortocircuito es extenso."
+  },
+  {
+    "id": "glos-cir-signo-blumberg",
+    "term": "Signo de Blumberg (Dolor de Rebote)",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-abdomen"
+    ],
+    "category": "Signo Semiológico",
+    "meaning": "Dolor agudo e intenso desencadenado al retirar bruscamente la mano que comprime la pared abdominal, mayor que el dolor durante la compresión lenta.",
+    "pathophysiology": "La descompresión rápida estira súbitamente el peritoneo parietal inflamado (fibras somáticas A-delta), provocando un estímulo nociceptivo agudo localizado o difuso.",
+    "appearance": "El paciente hace una mueca de dolor, contrae involuntariamente la musculatura abdominal o retira la mano del examinador al soltar la presión en la fosa ilíaca derecha o en el abdomen."
+  },
+  {
+    "id": "glos-cir-signo-jobert",
+    "term": "Signo de Jobert",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-abdomen"
+    ],
+    "category": "Signo Semiológico",
+    "meaning": "Desaparición de la matidez hepática fisiológica a la percusión sobre el hipocondrio derecho, reemplazada por timpanismo.",
+    "pathophysiology": "El aire libre intraperitoneal (neumoperitoneo) secundario a la perforación de una víscera hueca asciende por gravedad y se interpone entre la cara anterior del hígado y la pared abdominal.",
+    "appearance": "Al percutir el área hepática en un paciente con abdomen en tabla, se escucha un sonido timpánico en lugar de mate, confirmándose neumoperitoneo subdiafragmático en la radiografía."
+  },
+  {
+    "id": "glos-ped-signo-aguja",
+    "term": "Signo de la Aguja (Punta de Lápiz)",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-ivrs"
+    ],
+    "category": "Imagenología",
+    "meaning": "Estrechamiento simétrico en forma de embudo de la tráquea subglótica observado en la radiografía anteroposterior de cuello en pacientes con crup viral.",
+    "pathophysiology": "Edema circunferencial de la mucosa laxa subglótica por inflamación viral (parainfluenza) inmediatamente por debajo de las cuerdas vocales.",
+    "appearance": "En la proyección AP de cuello, la columna aérea subglótica pierde sus hombros redondeados normales y se afila progresivamente hacia la glotis como la punta de un lápiz."
+  },
+  {
+    "id": "glos-mi-signo-levine",
+    "term": "Signo de Levine",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-ci"
+    ],
+    "category": "Signo Clínico",
+    "meaning": "Gesto semiológico clásico en el que el paciente coloca su puño cerrado sobre el centro del esternón para describir su dolor torácico.",
+    "pathophysiology": "Refleja la naturaleza visceral profunda, opresiva y mal localizada del dolor isquémico miocárdico mediado por fibras simpáticas aferentes torácicas.",
+    "appearance": "El paciente con angina o infarto agudo señala la región retroesternal con el puño apretado o la palma abierta sobre el pecho, evitando señalar con un solo dedo."
+  },
+  {
+    "id": "glos-cir-signo-murphy",
+    "term": "Signo de Murphy",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-abdomen"
+    ],
+    "category": "Signo Semiológico",
+    "meaning": "Interrupción súbita y dolorosa de la inspiración profunda mientras el examinador palpa debajo del reborde costal derecho (punto cístico).",
+    "pathophysiology": "Durante la inspiración, el descenso del diafragma empuja el hígado y la vesícula biliar inflamada contra los dedos del examinador, generando irritación peritoneal parietal localizada.",
+    "appearance": "El paciente corta bruscamente la respiración con gesto de dolor al momento en que la vesícula desciende y contacta la mano en el hipocondrio derecho; es típico de colecistitis aguda."
+  },
+  {
+    "id": "glos-cir-signo-rovsing",
+    "term": "Signo de Rovsing",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-abdomen"
+    ],
+    "category": "Signo Semiológico",
+    "meaning": "Aparición de dolor en la fosa ilíaca derecha (FID) al realizar palpación profunda en la fosa ilíaca izquierda (FII).",
+    "pathophysiology": "La compresión del colon descendente y sigmoide desplaza retrógradamente el gas intraluminal hacia el ciego y el apéndice inflamado, distendiendo sus paredes e irritando el peritoneo derecho.",
+    "appearance": "Al presionar el cuadrante inferior izquierdo, el paciente señala dolor agudo en el cuadrante inferior derecho, altamente sugestivo de apendicitis aguda."
+  },
+  {
+    "id": "tg-glos-conducto-stenon",
+    "term": "Signo de Stenon y borramiento del ángulo mandibular",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-febril"
+    ],
+    "category": "Semiología / Parotiditis",
+    "meaning": "Hallazgos físicos característicos de la inflamación de la glándula parótida en la parotiditis infecciosa.",
+    "pathophysiology": "Edema intersticial e infiltrado linfocitario glandular por replicación del virus de la parotiditis en el epitelio ductal.",
+    "appearance": "Aumento de volumen doloroso preauricular que borra el ángulo de la mandíbula, eleva el lóbulo de la oreja y muestra eritema/edema del orificio del conducto de Stenon frente al segundo molar superior."
+  },
+  {
+    "id": "glos-ped-signo-pliegue",
+    "term": "Signo del Pliegue Cutáneo (Turgencia Disminuida)",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-gea",
+      "ped-electrolitos"
+    ],
+    "category": "Semiología",
+    "meaning": "Retorno lento (>= 2 segundos) de un pliegue de piel pellizcado suavemente en el abdomen lateral tras soltarlo.",
+    "pathophysiology": "La pérdida de líquido intersticial y colágeno hidratado en la deshidratación moderada a grave reduce la elasticidad dérmica.",
+    "appearance": "Al pellizcar longitudinalmente la piel abdominal entre pulgar e índice durante 1 segundo y soltar, la piel permanece elevada formando una cresta visible por más de 2 segundos."
+  },
+  {
+    "id": "glos-cir-sindrome-compartimental",
+    "term": "Síndrome Compartimental Agudo",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-fracturas"
+    ],
+    "category": "Emergencia Ortopédica",
+    "meaning": "Elevación crítica de la presión dentro de un compartimento osteofascial inextensible que compromete la perfusión microvascular y provoca necrosis muscular y nerviosa.",
+    "pathophysiology": "El edema o sangrado post-fractura (especialmente tibia o antebrazo) eleva la presión intracompartimental (>= 30 mmHg o delta P <= 30 mmHg), colapsando las vénulas y arteriolas antes que las arterias principales.",
+    "appearance": "Se presenta con dolor desproporcionado que no cede con opioides y empeora con el estiramiento pasivo de los dedos, compartimento tenso y parestesias; los pulsos suelen estar presentes al inicio."
+  },
+  {
+    "id": "glos-ped-mielinolisis",
+    "term": "Síndrome de Desmielinización Osmótica",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-electrolitos"
+    ],
+    "category": "Complicación",
+    "meaning": "Lesión neurológica grave (clásicamente mielinólisis pontina central) provocada por la corrección demasiado rápida (>8-10 mEq/L en 24 h) de una hiponatremia crónica.",
+    "pathophysiology": "Las neuronas adaptadas a la hiponatremia crónica perdieron osmoles orgánicos; el aumento brusco del sodio extracelular extrae agua de los oligodendrocitos, causando encogimiento celular y apoptosis mielínica.",
+    "appearance": "Días después de corregir rápidamente el Na+, el paciente desarrolla tetraparesia espástica, disartria, disfagia y síndrome de enclaustramiento; en RM se observa hiperintensidad pontina en T2."
+  },
+  {
+    "id": "glos-mi-sindrome-dressler",
+    "term": "Síndrome de Dressler (Pericarditis Post-IAM Tardía)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-ci"
+    ],
+    "category": "Complicación Cardiovascular",
+    "meaning": "Pericarditis inmunomediada que aparece entre 2 y 10 semanas después de un infarto agudo de miocardio o cirugía cardíaca.",
+    "pathophysiology": "La exposición de antígenos miocárdicos necróticos desencadena una reacción autoinmune con formación de autoanticuerpos y depósito de complejos inmunes en el pericardio.",
+    "appearance": "Cursa con fiebre, dolor torácico pleurítico que alivia al inclinarse hacia adelante, roce pericárdico a la auscultación, leucocitosis, VSG elevada y derrame pericárdico o pleural."
+  },
+  {
+    "id": "glos-cir-embolia-grasa",
+    "term": "Síndrome de Embolia Grasa",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-fracturas"
+    ],
+    "category": "Complicación Sistémica",
+    "meaning": "Síndrome multisistémico grave que aparece 24–72 horas después de fracturas de huesos largos (fémur, tibia) o pelvis.",
+    "pathophysiology": "Glóbulos de grasa medular ingresan a los sinusoides venosos rotos, embolizan la microvasculatura pulmonar y sistémica y liberan ácidos grasos libres tóxicos que causan daño endotelial y neumonitis química.",
+    "appearance": "Tríada clínica clásica de insuficiencia respiratoria aguda (taquipnea, hipoxemia), deterioro neurológico (confusión/agitación) y exantema petequial en tórax anterior, axilas y conjuntivas."
+  },
+  {
+    "id": "glos-ped-disenteria",
+    "term": "Síndrome Disentérico",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-gea"
+    ],
+    "category": "Semiología",
+    "meaning": "Cuadro diarreico agudo caracterizado por evacuaciones frecuentes de escaso volumen con sangre macroscópica, moco, pujo y tenesmo.",
+    "pathophysiology": "Invasión directa de la mucosa colónica por enteropatógenos (Shigella, Campylobacter, E. coli enteroinvasiva o Entamoeba histolytica) con ulceración epitelial y exudado inflamatorio.",
+    "appearance": "Heces escasas teñidas de sangre roja rutilante y moco espeso, acompañadas de fiebre alta, dolor abdominal tipo cólico y llanto o esfuerzo intenso al defecar."
+  },
+  {
+    "id": "glos-go-hellp",
+    "term": "Síndrome HELLP",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-the"
+    ],
+    "category": "Patología",
+    "meaning": "Variante grave de preeclampsia definida por Hemólisis (LDH >=600 UI/L, esquistocitos), Elevación de enzimas hepáticas (AST/ALT >=70 UI/L) y Plaquetopenia (<100,000/mm3).",
+    "pathophysiology": "Daño endotelial microvascular generalizado con depósito de fibrina en sinusoides hepáticos (necrosis periportal y hematoma subcapsular) y destrucción mecánica de eritrocitos y plaquetas.",
+    "appearance": "Gestante del tercer trimestre o puérpera con dolor intenso en epigastrio o hipocondrio derecho, náuseas, malestar general, ictericia leve y orina colúrica."
+  },
+  {
+    "id": "glos-mi-sindrome-uremico",
+    "term": "Síndrome Urémico",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-irc"
+    ],
+    "category": "Síndrome Clínico",
+    "meaning": "Conjunto de manifestaciones clínicas multisistémicas derivadas de la acumulación de toxinas urémicas cuando la tasa de filtración glomerular cae por debajo de 15 mL/min/1.73 m2.",
+    "pathophysiology": "La retención de solutos nitrogenados, alteraciones endocrinas y disfunción metabólica afectan al SNC, serosas, plaquetas, tracto gastrointestinal y médula ósea.",
+    "appearance": "Se manifiesta con anorexia, náuseas matutinas, aliento amoniacal, prurito, asterixis, encefalopatía, roce pericárdico (pericarditis urémica), escarcha urémica y equimosis por disfunción plaquetaria."
+  },
+  {
+    "id": "glos-ped-suh",
+    "term": "Síndrome Urémico Hemolítico (SUH)",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-gea"
+    ],
+    "category": "Complicación",
+    "meaning": "Tríada de anemia hemolítica microangiopática, trombocitopenia e insuficiencia renal aguda, frecuentemente desencadenada por E. coli productora de toxina Shiga (STEC).",
+    "pathophysiology": "La toxina Shiga lesiona el endotelio glomerular y microvascular, desencadenando activación plaquetaria, microtrombos de fibrina y fragmentación mecánica de eritrocitos.",
+    "appearance": "Niño con antecedente de diarrea sanguinolenta afebril que desarrolla palidez súbita, petequias, oliguria/anuria, edema y esquistocitos en frotis de sangre periférica."
+  },
+  {
+    "id": "glos-go-omsofa",
+    "term": "SOFA Obstétrico Modificado (omSOFA)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-sepsis"
+    ],
+    "category": "Diagnóstico",
+    "meaning": "Escala de evaluación de falla orgánica adaptada a los cambios fisiológicos del embarazo para diagnosticar sepsis materna (incremento >= 2 puntos ante infección).",
+    "pathophysiology": "Ajusta los umbrales de creatinina, presión arterial media y recuento plaquetario/respiratorio a la fisiología gestacional para evitar falsos negativos o diagnósticos tardíos.",
+    "appearance": "Herramienta de puntaje clínico-laboratorial aplicada ante fiebre o sospecha infecciosa en gestantes/puérperas para activar inmediatamente el paquete de la Hora Dorada."
+  },
+  {
+    "id": "glos-ped-sro",
+    "term": "Solución de Rehidratación Oral (SRO) de Osmolaridad Reducida",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-gea",
+      "ped-electrolitos"
+    ],
+    "category": "Terapéutica",
+    "meaning": "Fórmula estándar de la OMS/UNICEF con 75 mEq/L de Na+, 75 mmol/L de glucosa y 245 mOsm/L para rehidratación oral en gastroenteritis aguda.",
+    "pathophysiology": "Aprovecha el cotransportador sodio-glucosa SGLT1 del borde en cepillo del enterocito, el cual permanece intacto incluso en diarreas secretoras u osmóticas, permitiendo el arrastre pasivo de agua.",
+    "appearance": "Solución cristalina administrada por vía oral a cucharaditas o jeringa (50-100 mL/kg en 4 horas en Plan B); el niño mejora progresivamente su estado de alerta, humedad de mucosas y diuresis."
+  },
+  {
+    "id": "glos-mi-soplo-tubarico",
+    "term": "Soplo Tubárico (Respiración Bronquial)",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-neu"
+    ],
+    "category": "Signo Semiológico",
+    "meaning": "Ruido respiratorio rudo, intenso y de tono alto auscultado sobre el parénquima pulmonar periférico en presencia de síndrome de condensación.",
+    "pathophysiology": "El exudado alveolar de la neumonía reemplaza el aire por líquido y células, convirtiendo el pulmón en un medio sólido homogéneo que transmite directamente el sonido turbulento de la tráquea y bronquios.",
+    "appearance": "A la auscultación se escucha un sonido similar al que se percibe sobre la tráquea, con fase espiratoria audible igual o mayor que la inspiratoria, acompañado de matidez y egofonía."
+  },
+  {
+    "id": "tg-glos-mrsa",
+    "term": "Staphylococcus aureus resistente a meticilina (MRSA / SARM)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-ram"
+    ],
+    "category": "Microbiología / RAM",
+    "meaning": "Cepas de *S. aureus* resistentes a penicilinas antiestafilocócicas (oxacilina, dicloxacilina) y casi todos los betalactámicos.",
+    "pathophysiology": "Portan el gen *mecA* (en el casete SCC*mec*), que sintetiza la proteína fijadora de penicilina alterada PBP2a, incapaz de ser inhibida por betalactámicos.",
+    "appearance": "En el antibiograma muestra resistencia a cefoxitina (marcador fenotípico); requiere tratamiento con vancomicina, linezolid o daptomicina en infecciones invasivas."
+  },
+  {
+    "id": "glos-go-sulfato-magnesio",
+    "term": "Sulfato de Magnesio (Esquema Zuspan)",
+    "areaIds": [
+      "ginecologia-obstetricia"
+    ],
+    "topicIds": [
+      "go-the"
+    ],
+    "category": "Farmacología",
+    "meaning": "Fármaco de elección para prevenir y tratar convulsiones eclámpticas: dosis de carga 4-6 g IV en 15-20 min seguida de mantenimiento a 1-2 g/h IV.",
+    "pathophysiology": "Actúa como antagonista no competitivo de los receptores NMDA cerebrales, bloquea canales de calcio presinápticos disminuyendo la liberación de acetilcolina y produce vasodilatación cerebral.",
+    "appearance": "Requiere vigilancia horaria estricta de reflejo rotuliano, frecuencia respiratoria (>=16 rpm) y diuresis (>=30 mL/h); su toxicidad se revierte con gluconato de calcio al 10% (1 g IV)."
+  },
+  {
+    "id": "glos-cir-sutura-monofilamento",
+    "term": "Sutura Monofilamento vs. Multifilamento",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-suturas"
+    ],
+    "category": "Material Quirúrgico",
+    "meaning": "Clasificación estructural de las suturas según estén constituidas por una sola hebra lisa (monofilamento) o múltiples fibras trenzadas/torcidas (multifilamento).",
+    "pathophysiology": "Los monofilamentos (nailon, Prolene, PDS) deslizan con mínima fricción y no permiten el ascenso bacteriano capilar ('efecto mecha'); los trenzados (seda, Vicryl) tienen mejor manejo pero albergan bacterias entre sus intersticios.",
+    "appearance": "El monofilamento luce liso, brillante y con mayor 'memoria' (requiere 4–6 seminudos); el multifilamento luce opaco, flexible y con nudos que asientan firmemente con 3 lazadas."
+  },
+  {
+    "id": "glos-ped-taquipnea-oms",
+    "term": "Taquipnea según Puntos de Corte OMS",
+    "areaIds": [
+      "pediatria"
+    ],
+    "topicIds": [
+      "ped-nac"
+    ],
+    "category": "Diagnóstico",
+    "meaning": "Aumento de la frecuencia respiratoria por encima del umbral específico para la edad (>=60 rpm en <2m, >=50 rpm en 2-11m, >=40 rpm en 1-5a).",
+    "pathophysiology": "Mecanismo compensatorio ante la disminución de la distensibilidad pulmonar y la alteración ventilación-perfusión causada por consolidación alveolar o bronquiolitis.",
+    "appearance": "Respiración rápida y superficial contada durante 60 segundos completos con el niño tranquilo; es el signo clínico más sensible para detectar neumonía pediátrica."
+  },
+  {
+    "id": "glos-cir-last",
+    "term": "Toxicidad Sistémica por Anestésicos Locales (LAST)",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-suturas"
+    ],
+    "category": "Urgencia Farmacológica",
+    "meaning": "Reacción sistémica potencialmente fatal secundaria a niveles plasmáticos tóxicos de anestésicos locales por inyección intravascular accidental o sobredosis.",
+    "pathophysiology": "El bloqueo excesivo de canales de sodio dependientes de voltaje en neuronas corticales inhibidoras desencadena excitación del SNC (convulsiones) seguida de depresión, y el bloqueo de canales cardíacos produce arritmias refractarias.",
+    "appearance": "Inicia con sabor metálico, parestesias peribucales, tinnitus y agitación, progresando a convulsiones tónico-clónicas y colapso cardiovascular; se trata con emulsión lipídica al 20% IV."
+  },
+  {
+    "id": "tg-glos-triada-gregg",
+    "term": "Tríada clásica de Gregg (SRC)",
+    "areaIds": [
+      "temas-generales"
+    ],
+    "topicIds": [
+      "tg-febril"
+    ],
+    "category": "Pediatría / Rubéola Congénita",
+    "meaning": "Conjunto de tres malformaciones cardinales del Síndrome de Rubéola Congénita por infección materna en el primer trimestre.",
+    "pathophysiology": "El virus de la rubéola atraviesa la placenta e induce apoptosis, inhibición mitótica e isquemia microvascular en órganos fetales en organogénesis (<12 semanas).",
+    "appearance": "Cardiopatía congénita (persistencia del conducto arterioso o estenosis pulmonar), cataratas congénitas y sordera neurosensorial."
+  },
+  {
+    "id": "glos-cir-triada-beck",
+    "term": "Tríada de Beck",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-trauma"
+    ],
+    "category": "Síndrome Clínico",
+    "meaning": "Tríada semiológica clásica del taponamiento cardíaco agudo.",
+    "pathophysiology": "La acumulación rápida de sangre en el saco pericárdico rígido comprime las cavidades cardíacas derechas, impidiendo el llenado diastólico (bajo gasto e hipotensión), elevando la presión venosa central y amortiguando la transmisión acústica.",
+    "appearance": "Se presenta como hipotensión arterial, ingurgitación venosa yugular y ruidos cardíacos velados o apagados a la auscultación, frecuentemente tras herida penetrante precordial."
+  },
+  {
+    "id": "glos-cir-triada-charcot",
+    "term": "Tríada de Charcot y Péntada de Reynolds",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-abdomen"
+    ],
+    "category": "Síndrome Clínico",
+    "meaning": "Conjunto de signos clínicos que definen la colangitis aguda (Charcot) y su forma supurativa grave con sepsis (Reynolds).",
+    "pathophysiology": "La obstrucción biliar (usualmente por coledocolitiasis) genera estasis e infección bacteriana ascendente con paso de bacterias y endotoxinas a la circulación sistémica (colangiovenosa).",
+    "appearance": "La tríada de Charcot incluye fiebre con escalofríos, ictericia y dolor en hipocondrio derecho; al agregarse hipotensión y alteración del estado mental conforma la péntada de Reynolds."
+  },
+  {
+    "id": "glos-mi-triada-whipple",
+    "term": "Tríada de Whipple",
+    "areaIds": [
+      "medicina-interna"
+    ],
+    "topicIds": [
+      "mi-dm"
+    ],
+    "category": "Criterio Diagnóstico",
+    "meaning": "Conjunto de tres criterios clínicos requeridos para confirmar un episodio verdadero de hipoglucemia.",
+    "pathophysiology": "El descenso de la glucosa plasmática (< 70 mg/dL) activa inicialmente una respuesta simpaticoadrenal de rescate y, si persiste (< 54 mg/dL), priva de sustrato energético al sistema nervioso central.",
+    "appearance": "Consiste en: 1) síntomas compatibles (temblor, diaforesis, palpitaciones o confusión/somnolencia), 2) glucemia plasmática documentada baja, y 3) resolución rápida de los síntomas tras normalizar la glucosa."
+  },
+  {
+    "id": "glos-cir-triada-letal",
+    "term": "Tríada Letal del Trauma",
+    "areaIds": [
+      "cirugia"
+    ],
+    "topicIds": [
+      "cir-trauma"
+    ],
+    "category": "Fisiopatología del Trauma",
+    "meaning": "Círculo vicioso fisiopatológico potencialmente fatal en el paciente traumatizado grave compuesto por hipotermia, acidosis metabólica y coagulopatía.",
+    "pathophysiology": "La hipoperfusión tisular genera acidosis láctica, la pérdida sanguínea y soluciones frías causan hipotermia (< 35°C), y ambas inhiben las enzimas de la cascada de coagulación y la función plaquetaria, perpetuando la hemorragia.",
+    "appearance": "Paciente politraumatizado exanguinado con temperatura < 35°C, lactato elevado/pH < 7.2 y sangrado en napa incoercible; indica cirugía abreviada de control de daños."
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "topicId": "mi-irc",
+  "areaId": "medicina-interna",
+  "title": "IRC (Insuficiencia Renal Crónica)",
+  "bibliography": "Harrison Medicina interna. Loscalzo-Fauci, 21ª. Ed. McGrawHill, 2022. cap. 311",
+  "estimatedMinutes": 55,
+  "learningObjectives": [
+    "Definir y estadificar la Enfermedad Renal Crónica (ERC) según los criterios KDIGO de TFGe (G1–G5) y albuminuria (A1–A3).",
+    "Reconocer la relevancia epidemiológica de la ERC en El Salvador, incluyendo la nefropatía mesoamericana (ERCnt).",
+    "Explicar la fisiopatología de la progresión renal y de las complicaciones sistémicas (anemia, metabolismo óseo-mineral, acidosis, hiperkalemia).",
+    "Implementar estrategias de nefroprotección y ajuste farmacológico según función renal.",
+    "Identificar las indicaciones absolutas de terapia de reemplazo renal urgente (AEIOU) y modalidades crónicas."
+  ],
+  "sections": [
+    {
+      "id": "definicion-epidemiologia",
+      "heading": "1. Definición, Criterios y Contexto en El Salvador",
+      "contentMarkdown": "La **Enfermedad Renal Crónica (ERC / IRC)** se define según KDIGO y Harrison Cap. 311 como la presencia de daño estructural o funcional renal (albuminuria >= 30 mg/g, alteraciones del sedimento, tubulopatías, anomalías histológicas o imagenológicas) **O** una **Tasa de Filtración Glomerular estimada (TFGe) < 60 mL/min/1.73 m2**, persistente por **>= 3 meses**, con implicaciones para la salud.\n\nEn **El Salvador**, la ERC representa un problema prioritario de salud pública con una de las tasas de mortalidad más altas de América. Coexisten dos perfiles epidemiológicos: la **ERC tradicional** secundaria a diabetes mellitus e hipertensión arterial, y la **Nefropatía Mesoamericana o ERC de causas no tradicionales (ERCnt)**, que afecta predominantemente a trabajadores agrícolas jóvenes (caña de azúcar) en zonas costeras cálidas, asociada a episodios repetidos de estrés térmico, deshidratación, exposición a agroquímicos y AINEs, caracterizada por daño túbulo-intersticial crónico sin proteinuria significativa ni HTA severa inicial.",
+      "clinicalPearls": [
+        "La presencia de riñones pequeños (< 9 cm), hiperecogénicos y con pérdida de la relación corticomedular en el ultrasonido renal apoya fuertemente cronicidad frente a lesión renal aguda.",
+        "La ecuación CKD-EPI (sin factor de raza) es el método estándar recomendado para estimar la TFG a partir de la creatinina sérica."
+      ]
+    },
+    {
+      "id": "estadificacion-kdigo",
+      "heading": "2. Estadificación KDIGO (TFGe y Albuminuria)",
+      "contentMarkdown": "La clasificación KDIGO combina la causa, la categoría de TFGe (**G1 a G5**) y la categoría de albuminuria (**A1 a A3**) para predecir el riesgo de progresión a falla renal terminal y mortalidad cardiovascular.",
+      "tables": [
+        {
+          "headers": ["Estadio TFGe", "TFGe (mL/min/1.73 m2)", "Descripción"],
+          "rows": [
+            ["G1", ">= 90", "Normal o alta (requiere marcador de daño renal para ser ERC)"],
+            ["G2", "60 – 89", "Levemente disminuida (requiere marcador de daño renal)"],
+            ["G3a", "45 – 59", "Leve a moderadamente disminuida"],
+            ["G3b", "30 – 44", "Moderada a severamente disminuida"],
+            ["G4", "15 – 29", "Severamente disminuida (preparación para TRR)"],
+            ["G5", "< 15", "Falla renal (ERC terminal / síndrome urémico)"]
+          ]
+        },
+        {
+          "headers": ["Categoría Albuminuria", "RAC (mg/g)", "Descripción"],
+          "rows": [
+            ["A1", "< 30", "Normal a levemente aumentada"],
+            ["A2", "30 – 300", "Moderadamente aumentada (antes microalbuminuria)"],
+            ["A3", "> 300", "Severamente aumentada (antes macroalbuminuria)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisiopatologia-progresion",
+      "heading": "3. Fisiopatología de la Progresión y Síndrome Urémico",
+      "contentMarkdown": "Independientemente de la causa inicial, la pérdida de nefronas funcionales induce **hiperfiltración glomerular compensadora** en las nefronas remanentes mediada por vasodilatación de la arteriola aferente y vasoconstricción de la eferente (angiotensina II). Esta hipertensión intraglomerular genera lesión podocitaria, proteinuria tóxica para el túbulo y glomeruloesclerosis progresiva.\n\nCuando la TFG cae por debajo de 15–20 mL/min, se acumulan toxinas urémicas (urea, guanidinas, beta-2 microglobulina, indoxil sulfato) causando el **síndrome urémico**: anorexia, náuseas, aliento urémico, escarcha urémica, pericarditis urémica, encefalopatía, asterixis y disfunción plaquetaria (tiempo de sangrado prolongado por defecto en adhesión/agregación pese a recuento plaquetario normal).",
+      "clinicalPearls": [
+        "En el paciente urémico con sangrado activo, la desmopresina (DDAVP) y la diálisis corrigen transitoriamente la disfunción plaquetaria inducida por uremia."
+      ]
+    },
+    {
+      "id": "complicaciones-sistemicas",
+      "heading": "4. Complicaciones Sistémicas: Anemia, TMO-ERC y Trastornos Hidroelectrolíticos",
+      "contentMarkdown": "1. **Anemia de la ERC:** Normocítica normocrómica, causada principalmente por **déficit en la síntesis de eritropoyetina (EPO)** por las células peritubulares renales y exceso de hepcidina. Antes de iniciar agentes estimulantes de eritropoyesis (epoetina alfa, darbepoetina), se debe descartar y corregir el déficit de hierro (meta: ferritina > 100–200 ng/mL, saturación de transferrina > 20%). Meta de Hb: **10–11.5 g/dL** (no normalizar > 13 g/dL por riesgo trombótico y cardiovascular).\n2. **Trastorno Mineral y Óseo (TMO-ERC):** Al caer la TFG disminuye la excreción de fosfato (**hiperfosfatemia**) y la actividad de la **1-alfa-hidroxilasa renal** (déficit de calcitriol activo). Esto provoca **hipocalcemia**, estimulando persistentemente la glándula paratiroides -> **hiperparatiroidismo secundario**, que produce osteítis fibrosa quística y calcificaciones vasculares.\n3. **Acidosis Metabólica:** Incapacidad para excretar la carga ácida diaria (menor amoniogénesis), generando acidosis con brecha aniónica normal inicialmente y luego elevada en G5. Tratar con bicarbonato de sodio oral si HCO3- < 22 mEq/L.\n4. **Hiperkalemia:** Aparece en estadios avanzados (G4–G5) o precozmente en hipoaldosteronismo hiporreninémico (DM) o uso de IECA/ARA-II/espironolactona.",
+      "tables": [
+        {
+          "headers": ["Complicación", "Alteración Bioquímica Típica", "Tratamiento Dirigido"],
+          "rows": [
+            ["Anemia renal", "Hb baja, VCM normal, ferritina/TSAT variables", "Hierro IV/VO + EPO subcutánea (meta Hb 10–11.5 g/dL)"],
+            ["Hiperparatiroidismo 2°", "Fosfato alto, Ca2+ bajo/normal, PTH alta, calcitriol bajo", "Dieta baja en fosfato, quelantes (sevelámero, CaCO3), calcitriol"],
+            ["Acidosis metabólica", "HCO3- < 22 mEq/L", "Bicarbonato de sodio oral para mantener HCO3- >= 22"],
+            ["Hiperkalemia aguda", "K+ > 5.5–6.5 mEq/L, ondas T picudas", "Gluconato de calcio IV (estabiliza membrana), insulina+dextrosa, salbutamol, diálisis"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nefroproteccion",
+      "heading": "5. Estrategias de Nefroprotección y Ajuste Farmacológico",
+      "contentMarkdown": "Frenar la progresión de la ERC es la intervención de mayor impacto:\n- **Control de PA:** Meta < 130/80 mmHg (o PAS < 120 mmHg según KDIGO si tolerada). **IECA o ARA-II** son de elección en pacientes con albuminuria (A2–A3) porque dilatan la arteriola eferente y reducen la presión intraglomerular.\n- **Inhibidores SGLT2** (empagliflozina, dapagliflozina): reducen la hiperfiltración mediante retroalimentación tubuloglomerular y disminuyen en ~30–40% el riesgo de progresión renal y mortalidad, tanto en diabéticos como no diabéticos con ERC.\n- **Evitar nefrotóxicos:** Prohibir AINEs, aminoglucósidos salvo indicación estricta y ajustar contraste yodado con hidratación isotónica.\n- **Ajuste de fármacos:** Metformina contraindicada si TFGe < 30; evitar glibenclamida, nitrofurantoína (ineficaz y tóxica si TFGe < 30) y enoxaparina sin ajuste si TFGe < 30.",
+      "redFlags": [
+        "El uso crónico de AINEs en pacientes con ERC estadios 3–5 precipita lesión renal aguda sobreimpuesta, hiperkalemia y retención hidrosalina severa."
+      ]
+    },
+    {
+      "id": "hiperkalemia-urgencia",
+      "heading": "6. Manejo de Emergencia de la Hiperkalemia",
+      "contentMarkdown": "La hiperkalemia severa (K+ >= 6.5 mEq/L o con cambios en el ECG: ondas T picudas y simétricas, prolongación del PR, aplanamiento de P, ensanchamiento del QRS u onda sinusoidal) es una emergencia vital:\n1. **Estabilización de membrana cardíaca (no baja el K+):** **Gluconato de calcio al 10%** 10 mL IV en 2–5 min (inicio en 1–3 min, dura 30–60 min).\n2. **Redistribución intracelular:** **Insulina regular 10 UI IV + Dextrosa 50% 50 mL** (25 g) para evitar hipoglucemia; nebulización con **salbutamol** 10–20 mg; bicarbonato de sodio IV solo si hay acidosis metabólica concomitante.\n3. **Eliminación del potasio corporal:** Diuréticos de asa (furosemida IV si hay diuresis), resinas/quelantes (patiromer, ciclosilicato de sodio y zirconio) o **hemodiálisis de urgencia** (método más rápido y definitivo en paciente anúrico o refractario).",
+      "clinicalPearls": [
+        "El primer fármaco a administrar ante hiperkalemia con cambios electrocardiográficos es siempre el gluconato de calcio IV para prevenir asistolia o fibrilación ventricular."
+      ]
+    },
+    {
+      "id": "terapia-reemplazo-renal",
+      "heading": "7. Terapia de Reemplazo Renal (TRR) e Indicaciones Urgentes",
+      "contentMarkdown": "La preparación para TRR (fístula arteriovenosa nativa preferida en brazo no dominante, o catéter peritoneal) debe iniciarse en estadio G4 (TFGe < 20–30 mL/min). Las modalidades son hemodiálisis, diálisis peritoneal (ambulatoria continua o automatizada) y trasplante renal (mejor supervivencia y calidad de vida).\n\n**Indicaciones de Diálisis de Urgencia (Mnemotecnia AEIOU):**\n- **A**cidosis metabólica severa refractaria (pH < 7.1).\n- **E**lectrolitos: Hiperkalemia severa refractaria a manejo médico.\n- **I**ntoxicaciones dializables (metanol, etilenglicol, litio, salicilatos).\n- **O**verload (Sobrecarga hídrica): Edema pulmonar agudo refractario a diuréticos.\n- **U**remia sintomática: **Pericarditis urémica** (indicación absoluta por riesgo de taponamiento), encefalopatía urémica (convulsiones, coma) o diátesis hemorrágica urémica.",
+      "redFlags": [
+        "La pericarditis urémica con roce pericárdico es indicación absoluta e inmediata de hemodiálisis sin heparina."
+      ]
+    },
+    {
+      "id": "diagnostico-diferencial-referencia",
+      "heading": "8. Diagnóstico Diferencial (LRA vs. ERC) y Criterios de Referencia",
+      "contentMarkdown": "Distinguir Lesión Renal Aguda (LRA) de ERC es fundamental: en la ERC suele haber antecedente de creatininas elevadas previas, anemia normocítica, hiperfosfatemia, hipocalcemia, PTH elevada y **riñones pequeños (< 9 cm) e hiperecogénicos** en ecografía. Excepciones de ERC con riñones de tamaño normal o aumentado: **nefropatía diabética, amiloidosis, poliquistosis renal autosómica dominante, nefropatía por VIH y mieloma múltiple**.\n\n**Criterios de referencia a Nefrología:** TFGe < 30 mL/min/1.73 m2 (G4–G5), albuminuria persistente >= 300 mg/g (A3), caída rápida de TFGe (> 5 mL/min/año), hematuria glomerular con cilindros hemáticos, sospecha de glomerulonefritis o HTA resistente en ERC.",
+      "clinicalPearls": [
+        "Ante un paciente con creatinina elevada y riñones de tamaño conservado, recordar las 5 excepciones clásicas de ERC: Diabetes, Amiloidosis, Poliquistosis, VIH y Mieloma."
+      ]
+    }
+  ]
+}
