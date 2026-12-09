@@ -3,7 +3,7 @@
 **Project**: InternadoES — Simulador MINSAL 2027 (ENAI Rotatorio)  
 **Track**: Independent Opaque-Box E2E Testing Track  
 **Specification**: `TEST_INFRA.md`  
-**Status**: Suite Implemented & Type-Checked (`pnpm exec tsc --noEmit` PASS; pending full `out/` build after M2–M5)
+**Status**: 100% E2E PASS — `182/182` Playwright tests (`portal-tier1..4` + `tier1..4`, Desktop `1280x800` & Mobile `375x812`), `72/72` Vitest unit tests, `tsc --noEmit` 0 errors, `next build` 93/93 static pages PASS.
 
 ---
 

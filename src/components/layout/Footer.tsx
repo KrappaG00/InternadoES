@@ -2,20 +2,23 @@
 
 import { useState } from "react";
 import { clearSession, PRIVACY_NOTICE_SUMMARY } from "@/lib/privacy/session";
+import { usePortal } from "@/lib/portal/store";
 import { PrivacyNoticeModal } from "@/components/ui/PrivacyNoticeModal";
 
 export function Footer() {
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [clearedMsg, setClearedMsg] = useState<string | null>(null);
+  const { clearLocalData } = usePortal();
 
   const handleClearSession = () => {
     clearSession();
-    setClearedMsg("Sesión temporal borrada correctamente de este navegador.");
+    clearLocalData();
+    setClearedMsg("Sesión temporal y datos locales borrados correctamente de este navegador.");
     setTimeout(() => setClearedMsg(null), 5000);
   };
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-900 text-slate-200">
+    <footer className="border-t border-slate-200 bg-slate-900 text-slate-200 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="grid gap-6 md:grid-cols-3">
           <div className="md:col-span-2">
@@ -25,8 +28,8 @@ export function Footer() {
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
               {PRIVACY_NOTICE_SUMMARY.legalBasis} Esta plataforma funciona 100%
               en tu navegador: sin registro, sin{" "}
-              <code className="font-mono text-slate-100">localStorage</code>,
-              sin cookies ni analítica externa.
+              <code className="font-mono text-slate-100">localStorage</code> por
+              defecto, sin cookies ni analítica externa.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <button
@@ -55,14 +58,17 @@ export function Footer() {
             )}
           </div>
 
-          <div className="text-xs leading-relaxed text-slate-400">
-            <p className="font-semibold text-slate-200">
-              InternadoES — Simulador ENAI 2027
+          <div className="space-y-2 text-xs leading-relaxed text-slate-300">
+            <p className="font-semibold text-slate-100">
+              Portal de Estudio Doctorado en Medicina UES (D00101 · 2025)
             </p>
-            <p className="mt-1">
-              Basado en el Temario Oficial para Aspirantes a Internado Rotatorio
-              MINSAL Enero 2027 (El Salvador). Herramienta educativa de apoyo;
-              no sustituye el criterio clínico ni la normativa oficial vigente.
+            <p>
+              Portal académico de apoyo. No sustituye clases, práctica clínica ni
+              fuentes oficiales de la UES.
+            </p>
+            <p className="text-slate-400">
+              Integrado con InternadoES (Temario Oficial MINSAL Enero 2027, El
+              Salvador).
             </p>
           </div>
         </div>

@@ -83,19 +83,21 @@ export function GlossaryClient() {
         </p>
       </div>
 
-      <GlossarySearch
-        query={query}
-        onQueryChange={setQuery}
-        selectedLetter={selectedLetter}
-        onLetterChange={setSelectedLetter}
-        selectedArea={selectedArea}
-        onAreaChange={setSelectedArea}
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
-        categories={categories}
-      />
-
       {loading && <LoadingState message="Cargando glosario médico..." />}
+
+      {!loading && !errorMsg && (
+        <GlossarySearch
+          query={query}
+          onQueryChange={setQuery}
+          selectedLetter={selectedLetter}
+          onLetterChange={setSelectedLetter}
+          selectedArea={selectedArea}
+          onAreaChange={setSelectedArea}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+          categories={categories}
+        />
+      )}
 
       {!loading && errorMsg && (
         <EmptyState

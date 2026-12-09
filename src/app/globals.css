@@ -1,13 +1,45 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --border-subtle: #cbd5e1;
+  --accent-primary: #0f766e;
+  --accent-primary-hover: #115e59;
+  color-scheme: light dark;
+  accent-color: #0f766e;
+}
+
+:root.dark {
+  --bg-page: #020617;
+  --bg-surface: #0f172a;
+  --bg-muted: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-subtle: #334155;
+  --accent-primary: #14b8a6;
+  --accent-primary-hover: #2dd4bf;
+  color-scheme: dark;
+  accent-color: #2dd4bf;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     color-scheme: light;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 3px solid #0f766e;
+    outline: 3px solid var(--accent-primary);
     outline-offset: 2px;
   }
 
@@ -15,6 +47,12 @@
   dialog:modal {
     overscroll-behavior: contain;
     margin: auto;
+  }
+
+  html.dark dialog:modal {
+    background-color: #0f172a;
+    color: #f8fafc;
+    border-color: #334155;
   }
 
   dialog::backdrop {

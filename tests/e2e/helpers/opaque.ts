@@ -248,7 +248,9 @@ export async function startSimulator(page: Page): Promise<void> {
 
 export async function finishSimulator(page: Page): Promise<void> {
   const finishBtn = page
-    .getByRole("button", { name: /finalizar|enviar|calificar|terminar/i })
+    .getByRole("button", {
+      name: /finalizar\s+y\s+evaluar|finalizar\s+simulacro|calificar|terminar/i,
+    })
     .first();
   await expect(finishBtn).toBeVisible();
   await finishBtn.click();
@@ -256,9 +258,10 @@ export async function finishSimulator(page: Page): Promise<void> {
   const confirmBtn = page
     .getByRole("button", { name: /finalizar\s+ahora/i })
     .first();
-  if (await confirmBtn.isVisible().catch(() => false)) {
-    await confirmBtn.click();
-  }
+  await confirmBtn
+    .waitFor({ state: "visible", timeout: 2000 })
+    .then(() => confirmBtn.click())
+    .catch(() => {});
 }
 
 export async function getOptionButtons(page: Page): Promise<Locator> {

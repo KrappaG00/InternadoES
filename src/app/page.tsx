@@ -1,6 +1,5 @@
-import { MANIFEST } from "@/components/data/manifestData";
-import { DashboardClient } from "@/components/home/DashboardClient";
+import { DashboardView } from "@/components/portal/DashboardView";
 
 export default function HomePage() {
-  return <DashboardClient manifest={MANIFEST} />;
+  return <DashboardView />;
 }

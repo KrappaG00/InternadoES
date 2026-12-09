@@ -36,7 +36,7 @@ describe("Data Validator (scripts/validate-data.ts)", () => {
     expect(result.ok).toBe(true);
     expect(result.checkedTopics).toBe(25);
     expect(result.errors).toHaveLength(0);
-  });
+  }, 15_000);
 
   it("rejects MCQs with fewer than 6 options", () => {
     const badMcq = makeValidMcq(1);

@@ -18,8 +18,8 @@ test.describe("Tier 4 — Real-World ENAI 2027 Scenarios (Opaque-Box)", () => {
   }) => {
     const guards = attachOpaqueGuards(page);
 
-    // 1. Open Dashboard
-    await page.goto("/");
+    // 1. Open Internado Hub
+    await page.goto("/internado");
     await expect(page.getByText(/Medicina Interna/i).first()).toBeVisible();
 
     // 2. Study Hipertensión Arterial theory

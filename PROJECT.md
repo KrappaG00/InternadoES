@@ -1,118 +1,117 @@
-# Project: InternadoES — Simulador MINSAL 2027 (ENAI Rotatorio)
+# Project: Portal de Estudio Doctorado en Medicina UES (integrado con InternadoES)
 
 ## Overview
-Stateless, zero-PII, Vercel-ready medical internship entrance simulator for El Salvador's MINSAL 2027 (*Temario ENAI Rotatorio Enero 2027*), featuring 25 topics across 5 clinical areas, ≥50,000 unique 6-option MCQs (≥2,000/topic), 25 exhaustive pedagogical theory modules, 1,200 interactive branching clinical cases with live patient reactions (48/topic), a 3-pillar medical glossary, client-side PDF result export, and full compliance with El Salvador's *Ley para la Protección de Datos Personales* (Decreto Legislativo N.° 144).
+Responsive, offline-capable PWA (**"Portal de Estudio Doctorado en Medicina UES"**) built on Next.js (App Router, `output: "export"`), React 19, TypeScript (`strict: true`), and Tailwind CSS v4 for students, tutors, and administrators of the **Doctorado en Medicina (Plan 2025, Código D00101)** at the **Universidad de El Salvador (Facultad de Medicina)**.
+
+The portal models all **55 official subjects** (**306 UV**, **490 academic credits**, **14 cycles / 7 years**, **min passing grade 6.0**, **min CUM 7.0**, **1-year social service**, **Cycles XIII–XIV = Internado Rotatorio**) extracted faithfully from `D00101 2025 Doctorado en Medicina Malla_Ultima (1).pdf`, provides full editing, importing, APA 7 validation, image licensing, SM-2/FSRS flashcards, simulators, study planning, analytics, and content-completeness gating, and **preserves and integrates** the existing **Simulador de Examen de Admisión al Internado** (`/simulador`, `/casos`, `/glosario`, `/teoria/[topicId]`) via internal Next.js routing (`NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH=/simulador`) without duplicating its logic.
 
 ## Architecture
-- **Platform**: Next.js 15+ (App Router, `output: 'export'`) + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4.
-- **Data Delivery**: Static per-topic JSON chunks in `public/data/` loaded lazily on demand via `fetch()` + in-memory cache (`src/lib/data/loader.ts`). Keeps client JS bundles small and stays well within Vercel's 100 MB static file limit and 16,000 file limit (~50 MB raw, ~15 MB compressed).
-- **Privacy by Design (El Salvador Decreto N.° 144 & Art. 2 Constitution)**: Zero backend, zero database, zero cookies, zero third-party analytics/telemetry. Ephemeral in-memory React state by default, with an opt-in `sessionStorage` toggle (OFF by default) and a one-click *"Borrar sesión"* action.
-- **PDF Export**: 100% client-side generation via dynamically imported `jspdf` + `jspdf-autotable` with Unicode-to-ASCII medical symbol normalization (or embedded Unicode font) so Spanish accents and clinical symbols (`>=`, `<=`, `->`, `+/-`) render cleanly.
-- **Randomization**: Double Fisher-Yates shuffle — first on the filtered question pool, second on each question's 6 options (`A–F`) graded by `correctOptionId` (never positional).
+- **Platform**: Next.js 16.5+ (`output: "export"`, `images: { unoptimized: true }`) + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4 (`@custom-variant dark`).
+- **Static Export & Vercel Budget**:
+  - Zero server routes or SSR-only APIs. Every dynamic route (`/asignatura/[id]` for `1..55` and `/teoria/[topicId]` for 25 Internado topics) implements `generateStaticParams()` and `dynamicParams = false`.
+  - Existing `public/data/` (~55.48 MB) for InternadoES is preserved untouched. New UES Portal data (`src/data/ues-pensum.ts`, `src/data/ues-sample-content.ts`) is compact (< 2 MB) to stay safely under Vercel's 100 MB / 16,000-file static limit.
+- **PWA & Offline Support**: `public/manifest.webmanifest`, `public/sw.js` (caches app shell, static assets, and visited subject theory/flashcards/glossary/notes), and `PwaRegister.tsx`.
+- **Privacy & Persistence Reconciliation (El Salvador Decreto N.° 144)**:
+  - Existing `src/lib/privacy/session.ts` remains in-memory by default (`zero localStorage`, `zero cookies`) when local persistence is not opted in.
+  - New `PortalProvider` (`src/lib/portal/store.ts`) runs in-memory by default and offers an explicit opt-in **"Persistencia local (IndexedDB / localStorage)"** toggle plus one-click JSON backup export/import and `"Borrar datos locales"`. Zero real patient data is ever collected or stored.
+- **Internado Simulator Integration (Module 5.1)**:
+  - Centralized helper `getInternadoSimulatorPath()` reading `process.env.NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH || "/simulador"`.
+  - Linked internally via Next.js `<Link>` / `router.push` from 3 entry points: (1) Student Dashboard (`/`) featured card `"Examen de Admisión al Internado"`, (2) `/internado` & Cycles XIII–XIV Internado Rotatorio section, (3) Main navigation (`"Simulador de Internado"`).
+  - Existing `/simulador`, `/casos`, `/glosario`, `/teoria/[topicId]` routes and logic remain intact.
 
 ## Code Layout
 ```text
 InternadoES/
 ├── public/
-│   └── data/
-│       ├── manifest.json                 # 5 areas, 25 topics, bibliographies, counts, chunk paths
-│       ├── glossary.json                 # Consolidated medical glossary (meaning, why, how it looks)
-│       ├── glossary/
-│       │   ├── medicina-interna.json     # Per-area glossary shards (merged into glossary.json)
-│       │   ├── cirugia.json
-│       │   ├── pediatria.json
-│       │   ├── ginecologia-obstetricia.json
-│       │   └── temas-generales.json
-│       ├── theory/<topicId>.json         # 25 detailed 8-part pedagogical theory modules
-│       ├── mcqs/<topicId>.json           # >=2,000 unique 6-option MCQs per topic (25 files)
-│       └── cases/<topicId>.json          # 48 interactive branching clinical cases per topic (25 files)
-├── scripts/
-│   ├── validate-data.ts                  # Zod schema, >=2000 MCQs/topic, 6 distinct opts, dedup, DAG check
-│   └── merge-glossary.ts                 # Merges public/data/glossary/*.json -> public/data/glossary.json
+│   ├── manifest.webmanifest              # PWA manifest (Spanish, standalone, icons)
+│   ├── sw.js                             # Service worker for offline caching
+│   ├── icons/                            # PWA SVG/PNG icons (192, 512)
+│   └── data/                             # Existing InternadoES 55.48 MB JSON dataset (preserved)
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx                    # Root layout, Spanish metadata, zero-tracking privacy footer
-│   │   ├── page.tsx                      # Dashboard: 5 specialties, 25 topics, mode navigation
-│   │   ├── teoria/[topicId]/page.tsx     # 8-part Pedagogical Theory reader
-│   │   ├── simulador/page.tsx            # Configurable MCQ simulator (10/25/50/100/200/500 + Modo Libre)
-│   │   ├── casos/page.tsx                # 1,200 interactive clinical cases with live PatientMonitor
-│   │   └── glosario/page.tsx             # Searchable 3-pillar medical glossary
+│   │   ├── globals.css                   # Tailwind v4 + @custom-variant dark + WCAG AA tokens
+│   │   ├── layout.tsx                    # Root layout: ThemeProvider, PortalProvider, PwaRegister, Navbar, Footer
+│   │   ├── page.tsx                      # Module 1: Student Dashboard (UES Portal + featured Internado card)
+│   │   ├── malla/page.tsx                # Module 2: Interactive 14-cycle / 7-year Malla Curricular
+│   │   ├── asignatura/[id]/page.tsx      # Module 3: Subject Workspace (Teoría, Preguntas, Flashcards, Glosario)
+│   │   ├── flashcards/page.tsx           # Module 4: Spaced-Repetition Flashcards (SM-2 / FSRS)
+│   │   ├── simuladores/page.tsx          # Module 5: Subject, Cycle, Branched Cases, OSCE & Specialty Simulators
+│   │   ├── internado/page.tsx            # Internado Rotatorio (Cycles XIII-XIV) & 25-topic MINSAL Temario Hub
+│   │   ├── planificador/page.tsx         # Module 6: Study Planner (calendar, goals, Internado mode)
+│   │   ├── progreso/page.tsx             # Module 7: Progress & Analytics (grade 6.0 / CUM 7.0, PDF/CSV export)
+│   │   ├── admin/page.tsx                # Module 8: Admin CRUD, Importers, APA 7, Image Manager, Completeness Gate
+│   │   ├── simulador/page.tsx            # PRESERVED: Existing Internado Admission Simulator
+│   │   ├── casos/page.tsx                # PRESERVED: Existing 1,200 Clinical Cases
+│   │   ├── glosario/page.tsx             # PRESERVED: Existing Medical Glossary
+│   │   └── teoria/[topicId]/page.tsx     # PRESERVED: Existing 25 Internado Theory Modules
 │   ├── components/
-│   │   ├── ui/                           # Accessible primitives (modals, progress, badges, privacy notice)
-│   │   ├── layout/                       # Navbar, Footer with Aviso de Privacidad
-│   │   ├── simulator/                    # ExamConfig, QuestionCard, QuestionGrid, ResultsSummary
-│   │   ├── cases/                        # PatientMonitor (vitals/reactions), DecisionNode, CaseDebrief
-│   │   ├── theory/                       # TheoryReader, SectionOutline, CalloutBlock
-│   │   └── glossary/                     # GlossarySearch, TermCard
+│   │   ├── layout/                       # Navbar, Footer, ThemeToggle, PwaRegister, GlobalSearch
+│   │   ├── portal/                       # Dashboard, Malla, SubjectWorkspace, TheoryReaderEditor, Apa7Manager, ImageManager, Flashcards, Simulators, Planner, Analytics, Admin
+│   │   ├── home/, simulator/, cases/, theory/, glossary/, ui/, data/  # PRESERVED existing components
+│   ├── data/
+│   │   ├── ues-pensum.ts                 # Official D00101 2025 metadata + all 55 subjects (306 UV)
+│   │   └── ues-sample-content.ts         # Sample batch per subject (theory, APA 7 refs, figures, MCQs, flashcards, glossary)
 │   ├── lib/
-│   │   ├── data/loader.ts                # On-demand fetch + in-memory cache for public/data/
-│   │   ├── simulator/engine.ts           # Double Fisher-Yates shuffle, grading, Modo Libre
-│   │   ├── cases/engine.ts               # Clinical case DAG state machine & vital-sign reaction resolver
-│   │   ├── pdf/exportResult.ts           # Dynamic-imported jspdf + jspdf-autotable client exporter
-│   │   └── privacy/session.ts            # Ephemeral state + opt-in sessionStorage helper
+│   │   ├── routes.ts                     # getInternadoSimulatorPath() (NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH || '/simulador')
+│   │   ├── portal/
+│   │   │   ├── prerequisites.ts          # Prerequisite DAG validation, locking, UV & CUM calculations
+│   │   │   ├── apa7.ts                   # APA 7 validator, DOI/URL generator, RIS/BibTeX/plain exporter
+│   │   │   ├── images.ts                 # Image metadata validation (license, attribution, alt_text), auto-numbering
+│   │   │   ├── srs.ts                    # SM-2 & FSRS spaced-repetition scheduler + duplicate/similarity detector
+│   │   │   ├── importers.ts              # CSV, JSON, Markdown, HTML, DOCX, PDF text/table importers + pre-validators
+│   │   │   ├── completeness.ts           # Content-completeness gate (50k words, 3k MCQs, 1760 cards, 150 glossary)
+│   │   │   ├── pdfExport.ts              # Portal PDF exports (theory chapters with cover/TOC, analytics reports)
+│   │   │   └── store.ts                  # PortalProvider (roles, state, opt-in local persistence, JSON backup)
+│   │   └── data/, simulator/, cases/, pdf/, privacy/  # PRESERVED existing libs
 │   └── types/
-│       └── medical.ts                    # TypeScript interfaces & Zod schemas
+│       ├── portal.ts                     # TypeScript interfaces & Zod schemas for UES Portal
+│       └── medical.ts                    # PRESERVED existing InternadoES types
 ├── tests/
-│   ├── unit/                             # Vitest: engine.test.ts, cases.test.ts, pdf.test.ts, privacy.test.ts
-│   └── e2e/                              # Playwright: Tiers 1-4 E2E suite (owned by E2E Testing Track)
-├── next.config.ts
-├── vercel.json
-├── vitest.config.ts
-├── playwright.config.ts
-└── package.json
+│   ├── unit/                             # Vitest unit tests (existing + new portal unit tests)
+│   └── e2e/                              # Playwright E2E suite (Tiers 1-4 + Tier 5, owned by E2E Testing Track)
+└── README.md                             # Installation, usage, admin docs, Internado simulator integration docs
 ```
 
 ## Feature Inventory
-Every Survey feature assigned a milestone (none unassigned).
+Every Survey feature assigned a milestone (none unassigned):
 
 | # | Feature | Description | Milestone | Source |
 |---|---------|-------------|-----------|--------|
-| 1 | Next.js Static Export & Vercel Config | `output: 'export'`, `vercel.json` security/cache headers, TypeScript strict, Tailwind CSS | M1 | Survey 2 |
-| 2 | Core Data Schemas & Validator | `src/types/medical.ts` (Zod + TS), `manifest.json`, `scripts/validate-data.ts`, `scripts/merge-glossary.ts` | M1 | Survey 1, 2 |
-| 3 | Double Fisher-Yates Simulator Engine | Question pool shuffle + 6-option (`A–F`) shuffle, `10/25/50/100/200/500` + `Modo Libre`, grading | M1 | Survey 1, 3 |
-| 4 | Clinical Case Reaction Engine | Multi-step DAG traversal, live `PatientVitals` updates, clinical narrative & salvage/debrief | M1 | Survey 1, 3 |
-| 5 | Client-Side PDF Exporter | Dynamic `jspdf` + `jspdf-autotable`, score summary, topic breakdown, optional missed-question review | M1 | Survey 2, 3 |
-| 6 | El Salvador Privacy-by-Design Layer | Zero backend/cookies/analytics, ephemeral memory default, opt-in `sessionStorage`, clear-session control | M1, M2 | Survey 3 |
-| 7 | Web App UI (5 Routes + Components) | Home, Pedagogical Theory reader, Exam Simulator, Interactive Clinical Cases, Medical Glossary, Aviso de Privacidad | M2 | Survey 2, 3 |
-| 8 | Medicina Interna Content (5 Topics) | Theory + ≥2,000 MCQs/topic (≥10,000) + 48 cases/topic (240) + glossary: HTA, DM, Cardiopatía Isquémica, IRC, Neumonías | M3 | Survey 1 |
-| 9 | Cirugía Content (5 Topics) | Theory + ≥2,000 MCQs/topic (≥10,000) + 48 cases/topic (240) + glossary: Abdomen Agudo, Trauma/Reanimación, Asepsia/Bioseguridad, Fracturas MS/MI, Suturas/Anestésicos | M3 | Survey 1 |
-| 10 | Pediatría Content (5 Topics) | Theory + ≥2,000 MCQs/topic (≥10,000) + 48 cases/topic (240) + glossary: GEA, IVRS, NAC/Derrame/Empiema, Crisis Epilépticas, Electrolitos/Ácido-Base | M4 | Survey 1 |
-| 11 | Ginecología y Obstetricia Content (5 Topics) | Theory + ≥2,000 MCQs/topic (≥10,000) + 48 cases/topic (240) + glossary: Ley Nacer con Cariño, Hemorragia Posparto, Trastornos Hipertensivos, Sepsis Obstétrica, Trabajo de Parto Normal | M4 | Survey 1 |
-| 12 | Temas Generales Content (5 Topics) + Glossary Merge | Theory + ≥2,000 MCQs/topic (≥10,000) + 48 cases/topic (240) + consolidated `glossary.json`: Dengue, Influenza, Enfermedad Febril Eruptiva, RCP SVB AHA 2020, Resistencia Antimicrobiana | M5 | Survey 1 |
-| 13 | Full Integration, E2E Tiers 1–4 & Tier 5 Hardening | Pass 100% E2E suite (`TEST_READY.md`) + adversarial Tier 5 coverage hardening | M6 | Project Pattern |
+| 1 | Data Model & Zod Schemas | `Subject`, `Cycle`, `TheoryChapter`, `Reference`, `Citation`, `Figure`, `Flashcard`, `PortalQuestion`, `GlossaryTerm`, `StudyPlanGoal`, `ContentProgress`, `UserRole` | M1 | Prompt o.pdf p.6-7 |
+| 2 | Official D00101 2025 Pensum (55 Subjects) | Exact 55 subjects, 306 UV, 490 credits, 14 cycles / 7 years, clinical 50-55 (`Clínica Ginecológica y Obstétrica` #51), `"por validar"` support | M1 | Malla PDF + Prompt p.1 |
+| 3 | Prerequisite DAG & CUM Calculator | Automatic prerequisite locking, UV/grade 6.0/CUM 7.0 calculations | M1 | Prompt o.pdf p.1-2 |
+| 4 | Portal Store & Role System | `Estudiante`, `Docente/Tutor`, `Administrador`, `Invitado`, opt-in local persistence, JSON backup/restore, zero patient data | M1 | Prompt o.pdf p.1,7 |
+| 5 | Sample Content Batch per Subject | Starter theory chapter, APA 7 refs, licensed figure, 6-option MCQs, flashcards, glossary terms per subject (no bulk 50k/3k/1760 generation) | M1 | Prompt o.pdf p.1,6,8 |
+| 6 | PWA & Offline Support | `manifest.webmanifest`, `sw.js`, icons, offline caching of theory/notes/flashcards/glossary | M2 | Prompt o.pdf p.7 |
+| 7 | Light/Dark Mode & WCAG AA Shell | Tailwind v4 dark mode, Spanish UI, accessible sidebar/navbar, global search | M2 | Prompt o.pdf p.7 |
+| 8 | Student Dashboard (`/`) | UV/cycle/subject progress, SRS due, streak, blocked-prereq alerts, featured `"Examen de Admisión al Internado"` card -> `/simulador`, content minimums panel | M2 | Prompt o.pdf p.2,4 |
+| 9 | Interactive Malla (`/malla`) | 14 cycles / 7 years, status badges (`no iniciada`, `en curso`, `aprobada`, `bloqueada`), global search, timeline view, links to `/asignatura/[id]` | M2 | Prompt o.pdf p.2 |
+| 10 | Internado Hub (`/internado`) & Route Integration | Preserves `/simulador`, `/casos`, `/glosario`, `/teoria/[topicId]`; `NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH=/simulador`; 3 entry points | M2 | Prompt o.pdf p.4 |
+| 11 | Subject Workspace (`/asignatura/[id]`) | 55 static pages, 4 tabs (`Teoría`, `Preguntas`, `Flashcards`, `Glosario`), totals vs minimums, personal notes, bookmarks, offline toggle | M3 | Prompt o.pdf p.2-3 |
+| 12 | Theory Reader & Editor | Chapters/subchapters (1-4), mandatory sections, reading mode, internal search highlighting, PDF export (cover, TOC, refs), AI draft badge, disclaimer | M3 | Prompt o.pdf p.2,5,6 |
+| 13 | APA 7 Validator, Generator & Bibliography | Parenthetical/narrative/quote validation, uncited/duplicate/DOI checks, publish blocking, DOI/URL generator, RIS/BibTeX/plain export | M3 | Prompt o.pdf p.2-3 |
+| 14 | Image Manager | Mandatory `alt_text`, `caption`, `source`, `author`, `license`, `license_url`, auto-numbering (`Figura N`), lightbox/zoom, clinical warning | M3 | Prompt o.pdf p.3 |
+| 15 | Subject Glossary | Searchable alphabetical glossary, synonyms/abbreviations, APA 7 ref, review status, CSV/PDF export, cross-links | M3 | Prompt o.pdf p.6 |
+| 16 | Spaced-Repetition Flashcards (`/flashcards`) | SM-2 & FSRS algorithms, 5 types (`básica`, `cloze`, `imagen`, `caso`, `definición`), CSV/JSON import/export, duplicate/similarity detection, stats | M4 | Prompt o.pdf p.3,6 |
+| 17 | Subject & Specialized Simulators (`/simuladores`) | 6-option MCQs (A-F), V/F, short answer, branched clinical cases, OSCE rubrics, specialty simulators (anatomy, pharm, ECG/lab, etc.), medical disclaimer | M4 | Prompt o.pdf p.3,5 |
+| 18 | Study Planner (`/planificador`) | Calendar, daily/weekly goals, plans by cycle/exam/Internado, SRS reminders, UV time prediction, Internado mode (XIII-XIV) | M5 | Prompt o.pdf p.4-5 |
+| 19 | Progress & Analytics (`/progreso`) | Per-subject analytics, grade 6.0 / CUM 7.0 comparison, attempt history, error review recommendations, PDF & CSV export | M5 | Prompt o.pdf p.5 |
+| 20 | Admin Panel, Importers & Completeness Gate (`/admin`) | CRUD, PDF/CSV/JSON/Markdown/HTML/DOCX importers + pre-validation, blocks `"contenido completo"` until 50k/3k/1760/150 minimums met, backups, changelog | M5 | Prompt o.pdf p.5-6,8 |
+| 21 | Documentation (`README.md`) | Install, usage, admin guide, and Internado simulator internal route + env var docs | M5 | Prompt o.pdf p.4,8 |
+| 22 | Full E2E Verification & Tier 5 Hardening | Tiers 1-4 E2E suite pass + Tier 5 adversarial hardening + whole-project Forensic Audit | M6 | Project Pattern |
 
 ## Milestones
-
 | # | Name | Scope | Dependencies | Status |
-|---|---|---|---|---|
-| M1 | Core Platform, Privacy & Engines | Next.js/Vercel scaffold, Zod/TS schemas, `manifest.json`, `validate-data.ts`, `loader.ts`, Simulator Engine, Case Reaction Engine, PDF Exporter, Privacy session helper, Vitest unit tests | none | DONE (`pnpm test` 18/18, `tsc`, `pnpm build`, Auditor CLEAN) |
-| M2 | Web App UI & Interactive Modules | App Router pages (`/`, `/teoria/[topicId]`, `/simulador`, `/casos`, `/glosario`), PatientMonitor, QuestionCard/Grid, ResultsSummary + PDF trigger, Aviso de Privacidad, responsive accessible UI | M1 | IN_PROGRESS |
-| M3 | Content Bank: Medicina Interna & Cirugía (10 Topics) | 10 Theory JSONs, 10 MCQ JSONs (≥2,000 each = ≥20,000), 10 Case JSONs (48 each = 480), 2 area glossary JSONs | M1 | IN_PROGRESS |
-| M4 | Content Bank: Pediatría & Ginecología-Obstetricia (10 Topics) | 10 Theory JSONs, 10 MCQ JSONs (≥2,000 each = ≥20,000), 10 Case JSONs (48 each = 480), 2 area glossary JSONs | M1 | IN_PROGRESS |
-| M5 | Content Bank: Temas Generales (5 Topics) & Glossary Consolidation | 5 Theory JSONs, 5 MCQ JSONs (≥2,000 each = ≥10,000), 5 Case JSONs (48 each = 240), `temas-generales.json` + consolidated `glossary.json`, full 25-topic `validate-data.ts` pass | M1 (glossary merge after M3/M4) | IN_PROGRESS |
-| M6 | Final Milestone (E2E Pass + Tier 5 Hardening) | Phase 1: Tiers 1–4 E2E pass (`TEST_READY.md`); Phase 2: Tier 5 adversarial coverage hardening | M2, M3, M4, M5 | PLANNED |
-| E2E | E2E Testing Track (Independent) | `TEST_INFRA.md`, Playwright + Vitest opaque-box E2E suite (Tiers 1–4), `TEST_READY.md` | none (parallel) | IN_PROGRESS |
+|---|------|-------|-------------|--------|
+| M1 | Core Data, 55-Subject D00101 Pensum & Portal Store | `src/types/portal.ts`, `src/data/ues-pensum.ts`, `src/data/ues-sample-content.ts`, `src/lib/portal/prerequisites.ts`, `src/lib/portal/store.ts`, `src/lib/routes.ts`, unit tests | none | DONE (`34/34` unit tests, `31/31` build) |
+| M2 | App Shell, PWA, Dark Mode, Dashboard, Malla & Internado Hub | `public/manifest.webmanifest`, `public/sw.js`, `globals.css`, `layout.tsx`, `Navbar.tsx`, `/`, `/malla`, `/internado` | M1 | DONE (`33/33` build, `70/70` tier1 E2E, Auditor CLEAN) |
+| M3 | Subject Workspace, Theory Reader/Editor, APA 7, Image Manager & Glossary | `/asignatura/[id]`, `apa7.ts`, `images.ts`, `pdfExport.ts`, theory/APA7/image/glossary components, unit tests | M1, M2 | DONE (`56/56` unit tests, `90/90` build, Auditor CLEAN) |
+| M4 | SM-2/FSRS Flashcards & Specialized Simulators | `/flashcards`, `/simuladores`, `srs.ts`, simulator components, unit tests | M1, M2 | DONE (`56/56` unit tests, `90/90` build, Auditor CLEAN) |
+| M5 | Study Planner, Analytics, Admin, Importers, Completeness Gate & README | `/planificador`, `/progreso`, `/admin`, `importers.ts`, `completeness.ts`, `README.md`, unit tests | M1, M2, M3, M4 | DONE (`93/93` build, Auditor CLEAN) |
+| M6 | Final Milestone: E2E Pass (Tiers 1-4) & Tier 5 Hardening | Phase 1: pass 100% E2E tests (`TEST_READY.md`); Phase 2: Tier 5 adversarial hardening + whole-project audit | M1-M5, E2E Track | IN_PROGRESS (Phase 2: 182/182 E2E passed) |
 
 ## Interface Contracts
-
-### `src/types/medical.ts` ↔ `public/data/*.json`
-- **`TopicId` (25 canonical IDs)**:
-  - Medicina Interna (`medicina-interna`): `mi-hta`, `mi-dm`, `mi-ci`, `mi-irc`, `mi-neu`
-  - Cirugía (`cirugia`): `cir-abdomen`, `cir-trauma`, `cir-asepsia`, `cir-fracturas`, `cir-suturas`
-  - Pediatría (`pediatria`): `ped-gea`, `ped-ivrs`, `ped-nac`, `ped-crisis`, `ped-electrolitos`
-  - Ginecología y Obstetricia (`ginecologia-obstetricia`): `go-nacer`, `go-hpp`, `go-the`, `go-sepsis`, `go-parto`
-  - Temas Generales (`temas-generales`): `tg-dengue`, `tg-influenza`, `tg-febril`, `tg-rcp`, `tg-ram`
-- **`MCQ`**: `{ id, topicId, areaId, subtopic, difficulty: 'basico'|'intermedio'|'avanzado', stem, options: { id: string, text: string }[6], correctOptionId: string, explanation, reference }`. Never use positional/referential options ("Todas las anteriores", "A y B").
-- **`ClinicalCase`**: `{ id, topicId, areaId, title, difficulty, setting, patientProfile: { age, sex, context }, initialPresentation, initialVitals: PatientVitals, startNodeId, nodes: Record<string, CaseNode>, finalSummary, reference }`.
-- **`TheoryModule`**: `{ topicId, areaId, title, bibliography, estimatedMinutes, learningObjectives: string[], sections: { id, heading, contentMarkdown, clinicalPearls?: string[], redFlags?: string[], tables?: { headers: string[], rows: string[][] }[] }[] }`.
-- **`GlossaryTerm`**: `{ id, term, areaIds, topicIds, category, meaning, pathophysiology, appearance }`.
-
-### `src/lib/simulator/engine.ts` ↔ `src/components/simulator/*`
-- `createExamSession(questions, config: { count: 10|25|50|100|200|500|'libre', customCount?: number, mode: 'estudio'|'examen', infinite?: boolean })`: Returns shuffled `ExamQuestion[]` where each question's 6 `options` are Fisher-Yates shuffled and mapped to display letters `A–F`.
-- `gradeExamSession(session, answers)`: Computes score %, Salvadoran 0–10 grade, per-area/per-topic breakdown, and missed-question list.
-
-### `src/lib/cases/engine.ts` ↔ `src/components/cases/*`
-- `startCase(clinicalCase)` / `applyCaseDecision(state, optionId)`: Advances `currentNodeId`, updates `currentVitals` with directional deltas, appends to decision timeline, records `patientReaction` and `newFindings`, and detects completion (`nextNodeId === null`).
-
-### `src/lib/pdf/exportResult.ts` ↔ `src/components/simulator/ResultsSummary.tsx`
-- `exportSimulatorResultPdf(result, options: { includeMissedDetails: boolean, displayName?: string })`: Dynamically imports `jspdf` + `jspdf-autotable`, normalizes Unicode medical symbols, generates multi-page PDF, triggers browser download (`Blob`), zero network calls.
+- **`getInternadoSimulatorPath()`** (`src/lib/routes.ts`): Returns `process.env.NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH || "/simulador"`.
+- **`Subject` (`src/types/portal.ts`)**: `{ correlative: number (1..55), code: string, name: string, uv: number, cycle: number (1..14), year: number (1..7), prerequisites: number[], prerequisiteNote?: string, isInternado?: boolean }`.
+- **`ContentProgress` (`src/types/portal.ts`)**: `{ subjectId: number, theoryWordCount: number, theoryTarget: 50000, questionsCount: number, questionsTarget: 3000, flashcardsCount: number, flashcardsTarget: 1760, glossaryCount: number, glossaryTarget: 150, figuresCount: number, referencesCount: number, completionPercentage: number, canMarkComplete: boolean }`.
+- **`usePortal()` (`src/lib/portal/store.ts`)**: Provides `{ state, role, setRole, setSubjectStatus, setSubjectGrade, addTheoryChapter, addReference, addFigure, addFlashcard, reviewFlashcard, addQuestion, addGlossaryTerm, addNote, toggleBookmark, addPlannerGoal, recordSimulatorAttempt, importBatch, exportBackupJson, importBackupJson, clearLocalData, localPersistenceEnabled, setLocalPersistenceEnabled }`.

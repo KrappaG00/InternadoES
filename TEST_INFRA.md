@@ -1,6 +1,6 @@
 # TEST_INFRA.md — Opaque-Box E2E Testing Infrastructure & Specification
 
-**Project**: InternadoES — Simulador MINSAL 2027 (ENAI Rotatorio)  
+**Project**: Portal de Estudio Doctorado en Medicina UES (integrado con InternadoES — Simulador MINSAL 2027)  
 **Track**: Independent Opaque-Box E2E Testing Track  
 **Framework**: Playwright (`@playwright/test`) targeting `/usr/bin/google-chrome`  
 **Target**: Built Next.js static export (`out/`) or running app (`BASE_URL`, default `http://127.0.0.1:3000`)
@@ -12,11 +12,11 @@
 1. **Strict Opaque-Box Isolation**:
    - `tests/e2e/**` MUST NOT import from `src/` (no React components, no engine functions, no Zod schemas).
    - All interactions go strictly through the rendered browser UI (clicks, keyboard input, route navigation, ARIA roles/labels, visible text).
-   - All assertions observe externalized outputs: DOM/ARIA state, `window.sessionStorage` / `window.localStorage` / `document.cookie`, intercepted network requests (`page.on('request')`), browser console/page errors, and downloaded PDF files (`page.waitForEvent('download')`).
+   - All assertions observe externalized outputs: DOM/ARIA state, `window.sessionStorage` / `window.localStorage` / `document.cookie`, intercepted network requests (`page.on('request')`), browser console/page errors, and downloaded PDF/CSV files (`page.waitForEvent('download')`).
 2. **Privacy & Zero-Tracking Invariant (El Salvador Decreto Legislativo N.° 144)**:
    - Every E2E test attaches a network observer verifying **zero** outbound requests to third-party domains, analytics endpoints, CDNs, or backend APIs (only `127.0.0.1`/`localhost` static assets and `data:`/`blob:` URLs are permitted).
    - `document.cookie` MUST remain empty (`""`) across all routes and interactions.
-   - `window.localStorage` MUST remain empty (`length === 0`) across all routes and interactions.
+   - `window.localStorage` MUST remain empty (`length === 0`) across all routes and interactions unless the user explicitly enables opt-in local persistence.
    - `window.sessionStorage` MUST remain empty by default unless the user explicitly enables the opt-in session persistence toggle.
 3. **Runtime & Browser Configuration**:
    - Browser executable: `/usr/bin/google-chrome` (headless in CI/automated runs, `--no-sandbox` if required by container).
@@ -27,31 +27,34 @@
 
 ## 2. Feature Inventory Coverage Matrix
 
-Maps every feature in `PROJECT.md § Feature Inventory` to opaque-box E2E test coverage:
+Maps every feature in `PROJECT.md § Feature Inventory` and preserved InternadoES routes to opaque-box E2E test coverage:
 
 | Feature # | Feature | Routes / Surfaces | Tiers Covered |
 |---|---|---|---|
-| 1 | Next.js Static Export & Vercel Config | All routes (`/`, `/teoria/[topicId]`, `/simulador`, `/casos`, `/glosario`) | Tier 1, Tier 2, Tier 3 |
-| 2 | Core Data & Manifest Integrity | `/`, `public/data/manifest.json` via UI | Tier 1, Tier 2 |
-| 3 | Double Fisher-Yates Simulator Engine | `/simulador` | Tier 1, Tier 2, Tier 3, Tier 4 |
-| 4 | Clinical Case Reaction Engine | `/casos` | Tier 1, Tier 2, Tier 3, Tier 4 |
-| 5 | Client-Side PDF Exporter | `/simulador` (ResultsSummary) | Tier 1, Tier 2, Tier 3, Tier 4 |
-| 6 | El Salvador Privacy-by-Design Layer | All routes + Aviso de Privacidad + Clear Session | Tier 1, Tier 2, Tier 3, Tier 4 |
-| 7 | Web App UI (5 Routes + Components) | `/`, `/teoria/[topicId]`, `/simulador`, `/casos`, `/glosario` | Tier 1, Tier 2, Tier 3, Tier 4 |
-| 8–12 | 25 Topics Content (5 Areas, ≥50k MCQs, 1,200 Cases, Glossary) | `/`, `/teoria/[topicId]`, `/simulador`, `/casos`, `/glosario` | Tier 1, Tier 2, Tier 4 |
+| 1–5 | Core Data, 55-Subject D00101 Pensum (306 UV), Prerequisite DAG, CUM 7.0 / Grade 6.0, Roles & Sample Content | `/`, `/malla`, `/asignatura/[id]`, `/progreso`, `/admin` | Portal Tier 1, Tier 2, Tier 3 |
+| 6–7 | PWA & Offline Support, Light/Dark Mode & WCAG AA Shell | All routes | Portal Tier 1, Tier 3, Tier 4 |
+| 8 | Student Dashboard (`/`) + Featured `"Examen de Admisión al Internado"` Card | `/` | Portal Tier 1, Tier 2, Tier 4 |
+| 9 | Interactive Malla Curricular (14 Cycles / 7 Years, 55 Subjects, Clinical 50–55) | `/malla` | Portal Tier 1, Tier 2, Tier 3 |
+| 10 | Internado Hub (`/internado`) & Preserved Simulator Integration (`NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH=/simulador`) | `/internado`, `/simulador`, `/casos`, `/glosario`, `/teoria/[topicId]` | Tier 1–4 + Portal Tier 1, Tier 4 |
+| 11–15 | Subject Workspace (`Teoría`, `Preguntas`, `Flashcards`, `Glosario`), Theory Reader/Editor, APA 7 Validator, Image Manager | `/asignatura/[id]` | Portal Tier 1, Tier 2, Tier 3 |
+| 16 | Spaced-Repetition Flashcards (SM-2 / FSRS, 5 Types, Duplicate Detection) | `/flashcards` | Portal Tier 1, Tier 2, Tier 3 |
+| 17 | Subject & Specialized Simulators (6-option MCQs, V/F, Short Answer, Branched Cases, OSCE) | `/simuladores` | Portal Tier 1 |
+| 18–19 | Study Planner (`/planificador`) & Progress/Analytics (`/progreso`, PDF/CSV Export) | `/planificador`, `/progreso` | Portal Tier 1, Tier 3, Tier 4 |
+| 20 | Admin Panel, Importers (JSON/CSV/Markdown/HTML/DOCX/PDF) & Completeness Gate (50k/3k/1760/150) | `/admin` | Portal Tier 1, Tier 2, Tier 4 |
+| Preserved | InternadoES Simulator Engine, 1,200 Clinical Cases, 3-Pillar Glossary, 25 Theory Modules, Client PDF Export | `/simulador`, `/casos`, `/glosario`, `/teoria/[topicId]` | Tier 1, Tier 2, Tier 3, Tier 4 |
 
 ---
 
-## 3. Tier 1 — Feature Coverage (`tests/e2e/tier1-features.spec.ts`)
+## 3. Tier 1 — Preserved InternadoES Feature Coverage (`tests/e2e/tier1-features.spec.ts`)
 
 Minimum **5 tests per major feature area**:
 
-### Area A: Dashboard, Navigation & Manifest (`T1-DASH-*`)
-- `T1-DASH-01`: Root `/` renders title, MINSAL 2027 / ENAI branding, and all **5 clinical areas** (*Medicina Interna*, *Cirugía*, *Pediatría*, *Ginecología y Obstetricia*, *Temas Generales*).
-- `T1-DASH-02`: All **25 canonical topics** are discoverable from `/` (5 per area) with links to Theory, Simulator, and Cases.
-- `T1-DASH-03`: Top navigation bar routes cleanly between `/`, `/simulador`, `/casos`, and `/glosario` without page errors or broken assets.
+### Area A: Dashboard, Internado Hub & Navigation (`T1-DASH-*`)
+- `T1-DASH-01`: Root `/` renders `"Examen de Admisión al Internado"` card + `"Ir al simulador"` CTA, and `/internado` renders MINSAL 2027 / ENAI branding and all **5 clinical areas** (*Medicina Interna*, *Cirugía*, *Pediatría*, *Ginecología y Obstetricia*, *Temas Generales*).
+- `T1-DASH-02`: All **25 canonical topics** are discoverable from `/internado` (5 per area) with links to Theory, Simulator, and Cases.
+- `T1-DASH-03`: Top navigation bar routes cleanly between `/`, `/simulador`, `/casos`, `/glosario`, and `/internado` without page errors or broken assets.
 - `T1-DASH-04`: Footer displays *Aviso de Privacidad* (Decreto Legislativo N.° 144 / zero-PII notice) on every route.
-- `T1-DASH-05`: Clicking a topic's Theory link navigates to `/teoria/<topicId>` and loads that topic's content.
+- `T1-DASH-05`: Clicking a topic's Theory link from `/internado` navigates to `/teoria/<topicId>` and loads that topic's content.
 
 ### Area B: Pedagogical Theory Reader (`/teoria/[topicId]`, `T1-THEO-*`)
 - `T1-THEO-01`: Loads `/teoria/mi-hta` with title, Harrison 21ª Ed. bibliography, estimated reading minutes, and learning objectives.
@@ -152,7 +155,39 @@ End-to-end ENAI 2027 medical aspirant workflows:
 
 ---
 
-## 7. File Layout
+## 7. UES Portal E2E Suite (Tiers 1–4)
+
+### Portal Tier 1 — Feature Coverage (`tests/e2e/portal-tier1.spec.ts`)
+- `P1-DASH-01..03`: Student Dashboard (`/`) renders Doctorado en Medicina UES D00101 Plan 2025 metrics (55 subjects, 306 UV, 50k/3k/1,760/150 minimums), featured `"Examen de Admisión al Internado"` card with `"Ir al simulador"` -> `/simulador`, and Navbar `"Simulador de Internado"` -> `/simulador`.
+- `P1-MALLA-01..03`: Interactive `/malla` renders 14 cycles (I–XIV), 306 UV, 55 subjects, clinical subjects 50–55 (including #51 *Clínica Ginecológica y Obstétrica*), status badges, and global search.
+- `P1-ASIG-01/50/03`: Subject workspaces `/asignatura/1` & `/asignatura/50` render all 4 tabs (`Teoría`, `Preguntas`, `Flashcards`, `Glosario`), APA 7 references, licensed figures (`Figura 1`), notes, bookmarks, reading mode, and offline toggle.
+- `P1-FLASH-01`: `/flashcards` exposes SM-2 / FSRS algorithms, 5 card types (`básica`, `cloze`, `imagen`, `caso`, `definición`), and interactive review controls.
+- `P1-SIMS-01`: `/simuladores` exposes 6-option MCQs, V/F, short answer, branched cases, OSCE, and medical disclaimer.
+- `P1-PLAN-01`: `/planificador` renders calendar, daily/weekly goals, and Internado mode.
+- `P1-PROG-01`: `/progreso` renders grade `6.0` / CUM `7.0` targets and PDF/CSV export triggers.
+- `P1-ADMIN-01`: `/admin` renders CRUD/importers (CSV/JSON/Markdown), APA 7 validator, image manager, role selector, and completeness gate.
+- `P1-INT-01`: `/internado` renders Cycles XIII–XIV Internado Rotatorio, 25 MINSAL topics, and internal link to `/simulador`.
+
+### Portal Tier 2 — Boundary & Corner Cases (`tests/e2e/portal-tier2.spec.ts`)
+- `P2-MALLA-01`: Prerequisite locking blocks dependent subjects (`bloqueada`) until prerequisites are approved.
+- `P2-APA-01`: APA 7 validator blocks uncited references and invalid DOI formats.
+- `P2-GATE-01`: Completeness gate disables `"contenido completo"` when `< 50,000` words, `< 3,000` MCQs, `< 1,760` flashcards, or `< 150` glossary terms.
+- `P2-DUP-01`: Duplicate flashcard/MCQ submission triggers duplicate/similarity rejection.
+- `P2-PRIV-01..02`: Zero `localStorage`, zero `document.cookie`, zero `sessionStorage`, and zero external requests across all 10 portal routes; clean boot even when Web Storage throws `SecurityError`.
+
+### Portal Tier 3 — Cross-Feature Combinations (`tests/e2e/portal-tier3.spec.ts`)
+- `P3-COMB-01`: Approve prerequisites in `/malla` -> unlock/study `/asignatura/1` -> review flashcard in `/flashcards` -> verify `/progreso` & `/planificador` -> toggle light/dark mode (`html.dark`).
+- `P3-COMB-02`: Opt-in local persistence toggle + `"Borrar datos locales"` clears stored state cleanly.
+
+### Portal Tier 4 — Real-World Student & Admin Scenarios (`tests/e2e/portal-tier4.spec.ts`)
+- `P4-SCEN-01`: Responsive layout verification on Desktop (`1280x800`) and Mobile (`375x812`) across key portal routes with zero horizontal overflow.
+- `P4-SCEN-02`: Internado rotation student navigates `/internado` (Cycles XIII–XIV) -> `/simulador` -> completes 10-question exam -> exports valid PDF.
+- `P4-SCEN-03`: Admin imports valid JSON batch in `/admin` with pre-validation feedback.
+- `P4-SCEN-04`: Student exports valid `.pdf` and `.csv` analytics reports from `/progreso` with zero network leaks.
+
+---
+
+## 8. File Layout
 
 ```text
 InternadoES/
@@ -162,9 +197,15 @@ InternadoES/
 └── tests/
     └── e2e/
         ├── helpers/
-        │   └── opaque.ts                # Network/storage/console guards, PDF header validator
-        ├── tier1-features.spec.ts       # Tier 1: Feature Coverage (>=35 tests)
-        ├── tier2-boundaries.spec.ts     # Tier 2: Boundary & Corner Cases (>=20 tests)
-        ├── tier3-combinations.spec.ts   # Tier 3: Cross-Feature Combinations (>=5 tests)
-        └── tier4-scenarios.spec.ts      # Tier 4: Real-World ENAI 2027 Scenarios (>=4 tests)
+        │   ├── opaque.ts                # Network/storage/console guards, PDF header validator
+        │   └── portal.ts                # UES Portal routes, cycles, CSV validator, viewport helpers
+        ├── tier1-features.spec.ts       # Preserved InternadoES Tier 1 (T1-DASH-* updated for /internado)
+        ├── tier2-boundaries.spec.ts     # Preserved InternadoES Tier 2
+        ├── tier3-combinations.spec.ts   # Preserved InternadoES Tier 3
+        ├── tier4-scenarios.spec.ts      # Preserved InternadoES Tier 4
+        ├── portal-tier1.spec.ts         # UES Portal Tier 1: Feature Coverage
+        ├── portal-tier2.spec.ts         # UES Portal Tier 2: Boundary & Corner Cases
+        ├── portal-tier3.spec.ts         # UES Portal Tier 3: Cross-Feature Combinations
+        └── portal-tier4.spec.ts         # UES Portal Tier 4: Real-World Student & Admin Scenarios
 ```
+

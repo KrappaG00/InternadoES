@@ -16,13 +16,23 @@ import {
 
 test.describe("Tier 1 — Feature Coverage (Opaque-Box)", () => {
   test.describe("Area A: Dashboard, Navigation & Manifest (T1-DASH-*)", () => {
-    test("T1-DASH-01: Root / renders MINSAL 2027 / ENAI branding and all 5 clinical areas", async ({
+    test("T1-DASH-01: Root / renders Internado card -> /simulador and /internado renders MINSAL 2027 / ENAI branding and all 5 clinical areas", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
       await page.goto("/");
 
-      await expect(page).toHaveTitle(/InternadoES|MINSAL|ENAI/i);
+      await expect(
+        page.getByText(/examen\s+de\s+admisión\s+al\s+internado/i).first()
+      ).toBeVisible();
+      const simBtn = page
+        .getByRole("link", { name: /ir\s+al\s+simulador/i })
+        .or(page.getByRole("button", { name: /ir\s+al\s+simulador/i }))
+        .first();
+      await expect(simBtn).toBeVisible();
+
+      await page.goto("/internado");
+      await expect(page).toHaveTitle(/Internado|MINSAL|ENAI|UES/i);
       const bodyText = await page.locator("body").innerText();
       expect(bodyText).toMatch(/MINSAL|ENAI/i);
 
@@ -36,24 +46,24 @@ test.describe("Tier 1 — Feature Coverage (Opaque-Box)", () => {
       guards.assertAllClean();
     });
 
-    test("T1-DASH-02: All 25 canonical topics are discoverable from /", async ({
+    test("T1-DASH-02: All 25 canonical topics are discoverable from /internado", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
-      await page.goto("/");
+      await page.goto("/internado");
 
       const bodyText = await page.locator("body").innerText();
       for (const topic of CANONICAL_TOPICS) {
         expect(
           bodyText.toLowerCase(),
-          `Topic "${topic.title}" (${topic.id}) should be discoverable on /`
+          `Topic "${topic.title}" (${topic.id}) should be discoverable on /internado`
         ).toContain(topic.title.toLowerCase().slice(0, 12));
       }
 
       guards.assertAllClean();
     });
 
-    test("T1-DASH-03: Top navigation bar routes cleanly between /, /simulador, /casos, and /glosario", async ({
+    test("T1-DASH-03: Top navigation bar routes cleanly between /, /simulador, /casos, /glosario, and /internado", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
@@ -63,7 +73,8 @@ test.describe("Tier 1 — Feature Coverage (Opaque-Box)", () => {
         { label: /simulador/i, path: /\/simulador/ },
         { label: /casos/i, path: /\/casos/ },
         { label: /glosario/i, path: /\/glosario/ },
-        { label: /inicio|dashboard|temario|internadoes/i, path: /\/$/ },
+        { label: /internado/i, path: /\/(internado|simulador)/ },
+        { label: /inicio|dashboard|portal/i, path: /\/$/ },
       ];
 
       for (const route of routes) {
@@ -91,6 +102,7 @@ test.describe("Tier 1 — Feature Coverage (Opaque-Box)", () => {
 
       for (const route of [
         "/",
+        "/internado",
         "/teoria/mi-hta",
         "/simulador",
         "/casos",
@@ -106,11 +118,11 @@ test.describe("Tier 1 — Feature Coverage (Opaque-Box)", () => {
       guards.assertAllClean();
     });
 
-    test("T1-DASH-05: Clicking a topic Theory link navigates to /teoria/<topicId> and loads content", async ({
+    test("T1-DASH-05: Clicking a topic Theory link from /internado navigates to /teoria/<topicId> and loads content", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
-      await page.goto("/");
+      await page.goto("/internado");
 
       const theoryLink = page
         .locator('a[href*="/teoria/mi-hta"]')
