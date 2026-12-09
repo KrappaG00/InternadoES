@@ -15,7 +15,7 @@ import {
   validateCsvDownload,
 } from "./helpers/portal";
 
-test.describe("UES Portal Tier 4 — Real-World Student & Admin Scenarios (Opaque-Box)", () => {
+test.describe("Med8ES Portal Tier 4 — Real-World Student & Admin Scenarios (Opaque-Box)", () => {
   test("P4-SCEN-01: Mobile (375x812) and Desktop (1280x800) responsive layout across key portal routes", async ({
     page,
   }) => {

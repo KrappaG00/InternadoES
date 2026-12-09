@@ -1,5 +1,5 @@
 /**
- * Centralized internal route helpers for the UES Medicine Portal.
+ * Centralized internal route helpers for the Med8ES Portal.
  * Preserves and integrates the existing Internado Admission Exam Simulator
  * without duplicating its logic or treating it as an external site.
  */

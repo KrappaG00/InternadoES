@@ -1,7 +1,7 @@
 {
-  "name": "Portal de Estudio Doctorado en Medicina UES",
-  "short_name": "Medicina UES",
-  "description": "Portal académico PWA para estudiantes del Doctorado en Medicina (Plan D00101 2025) de la Universidad de El Salvador e Internado Rotatorio MINSAL.",
+  "name": "Med8ES",
+  "short_name": "Med8ES",
+  "description": "Portal académico PWA Med8ES para estudiantes del Doctorado en Medicina (Plan D00101 2025) de la Universidad de El Salvador e Internado Rotatorio MINSAL.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

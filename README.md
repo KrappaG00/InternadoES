@@ -1,6 +1,6 @@
-# Portal de Estudio Doctorado en Medicina UES (Plan D00101 · 2025)
+# Med8ES — Doctorado en Medicina (Plan D00101 · 2025)
 
-Aplicación web responsive tipo PWA construida con **Next.js (App Router, `output: "export"`)**, **React 19**, **TypeScript (`strict: true`)** y **Tailwind CSS v4** para estudiantes, docentes y administradores del **Doctorado en Medicina (Código D00101, Plan 2025)** de la **Facultad de Medicina, Universidad de El Salvador (UES)**.
+Aplicación web responsive tipo PWA construida con **Next.js (App Router, `output: "export"`)**, **React 19**, **TypeScript (`strict: true`)** y **Tailwind CSS v4** para estudiantes, docentes y administradores del **Doctorado en Medicina (Código D00101, Plan 2025)** de la **Facultad de Medicina, Universidad de El Salvador**.
 
 Integra de forma nativa el **Simulador de Examen de Admisión al Internado Rotatorio MINSAL 2027 (ENAI)** sin duplicar lógica ni depender de servidores externos.
 
@@ -96,3 +96,32 @@ NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH=/simulador
    - Ninguna asignatura puede marcarse como `"contenido completo"` si tiene menos de **50,000 palabras** de teoría, **3,000 preguntas**, **1,760 flashcards**, **150 términos de glosario**, o si presenta referencias APA 7 sin validar o figuras sin licencia/atribución.
 4. **Respaldos**:
    - Exporta e importa el estado completo del portal en JSON desde la pestaña **Respaldos y Changelog**.
+
+---
+
+## Arquitectura de Contenido Masivo y Despliegue en Vercel
+
+Cada asignatura completa del plan **D00101 2025** exige **50,000 palabras** de teoría, **3,000 preguntas de 6 opciones (A–F)**, **1,760 flashcards** y **150 términos de glosario**. Para evitar saturar `localStorage` (`QuotaExceededError`), el bundle JS o el límite de carga estática de **Vercel Hobby (100 MB)**:
+
+- **Estado del usuario desacoplado (`src/lib/portal/store.ts`)**: `localStorage` (`med8es_state_v1`) almacena únicamente el progreso mutable del estudiante (estados, notas, deltas SM-2/FSRS, marcadores, metas, intentos y elementos creados/importados por el usuario), nunca el contenido estático masivo.
+- **Carga diferida por asignatura y caché offline (`src/lib/portal/contentLoader.ts`)**: El portal lee un índice ligero `manifest.json` para calcular el avance global de las 55 asignaturas y descarga bajo demanda los fragmentos compactos (`subjects/{id}/theory.json`, `mcqs.json`, `flashcards.json`, `glossary.json`), guardándolos en **IndexedDB** cuando se activa el modo offline.
+
+### Estrategia Vercel Hobby (100 MB) vs. Vercel Pro (1 GB)
+
+- **Vercel Hobby (`$0/mes`, límite estático de 100 MB)**:
+  - El repositorio incluye la **Asignatura #1** completa en `public/data/portal/` (junto al dataset base de InternadoES, manteniendo `out/` por debajo de **100 MB**) y `manifest.json` indexando las 55 asignaturas.
+  - Para alojar las **55 asignaturas completas** (~174–273 MB) en Vercel Hobby, genera los archivos fuera de `public/` y súbelos a un almacenamiento estático externo (Cloudflare R2, Vercel Blob o CDN) configurando la variable de entorno:
+    ```bash
+    npm run generate:portal -- --all --out-dir ./portal-cdn-data
+    NEXT_PUBLIC_PORTAL_DATA_BASE_URL=https://tu-cdn.ejemplo.com/portal
+    ```
+- **Vercel Pro (límite estático de 1 GB)**:
+  - Puedes generar las 55 asignaturas directamente dentro de `public/data/portal/` y validar en modo Pro:
+    ```bash
+    npm run generate:portal -- --all
+    npm run validate:portal -- --allow-pro
+    ```
+- **Comandos CLI**:
+  - `npm run generate:portal -- --subjects 1`: genera fragmentos compactos y actualiza `manifest.json`.
+  - `npm run validate:portal`: valida esquemas, mínimos oficiales (50k/3k/1,760/150), balance A–F, APA 7, licencias de figuras y presupuesto `< 100 MB` de Vercel Hobby.
+

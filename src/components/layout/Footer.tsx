@@ -60,11 +60,11 @@ export function Footer() {
 
           <div className="space-y-2 text-xs leading-relaxed text-slate-300">
             <p className="font-semibold text-slate-100">
-              Portal de Estudio Doctorado en Medicina UES (D00101 · 2025)
+              Med8ES — Doctorado en Medicina (D00101 · 2025)
             </p>
             <p>
               Portal académico de apoyo. No sustituye clases, práctica clínica ni
-              fuentes oficiales de la UES.
+              fuentes oficiales del plan de estudios.
             </p>
             <p className="text-slate-400">
               Integrado con InternadoES (Temario Oficial MINSAL Enero 2027, El

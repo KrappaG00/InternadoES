@@ -1,6 +1,6 @@
 import { deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { UES_SUBJECTS } from "@/data/ues-pensum";
+import { MED8ES_SUBJECTS } from "@/data/med8es-pensum";
 import {
   importCurriculumJsonOrCsv,
   importFlashcardsJsonOrCsv,
@@ -165,13 +165,13 @@ describe("Client-side Importers & Pre-validators (src/lib/portal/importers.ts)",
   });
 
   it("importCurriculumJsonOrCsv accepts valid 55-subject / 306 UV D00101 schema and rejects incomplete curriculum", () => {
-    const validRes = importCurriculumJsonOrCsv(JSON.stringify(UES_SUBJECTS));
+    const validRes = importCurriculumJsonOrCsv(JSON.stringify(MED8ES_SUBJECTS));
     expect(validRes.valid).toBe(true);
     expect(validRes.subjects).toHaveLength(55);
     expect(validRes.errors).toHaveLength(0);
 
     const invalidRes = importCurriculumJsonOrCsv(
-      JSON.stringify(UES_SUBJECTS.slice(0, 10))
+      JSON.stringify(MED8ES_SUBJECTS.slice(0, 10))
     );
     expect(invalidRes.valid).toBe(false);
     expect(invalidRes.errors.some((e) => /55 asignaturas/i.test(e))).toBe(true);

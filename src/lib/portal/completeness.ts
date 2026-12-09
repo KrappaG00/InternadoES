@@ -1,4 +1,4 @@
-import { SUBJECT_CONTENT_MINIMUMS } from "@/data/ues-pensum";
+import { SUBJECT_CONTENT_MINIMUMS } from "@/data/med8es-pensum";
 import { validateApa7Chapter } from "@/lib/portal/apa7";
 import { validateFigureMetadata } from "@/lib/portal/images";
 import type {

@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate:data": "tsx scripts/validate-data.ts",
+    "generate:portal": "tsx scripts/generate-portal-content.ts",
+    "validate:portal": "tsx scripts/validate-portal-data.ts",
     "merge:glossary": "tsx scripts/merge-glossary.ts"
   },
   "dependencies": {

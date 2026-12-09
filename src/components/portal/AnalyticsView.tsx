@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { SUBJECT_CONTENT_MINIMUMS, UES_STUDY_PLAN } from "@/data/ues-pensum";
+import {
+  SUBJECT_CONTENT_MINIMUMS,
+  MED8ES_STUDY_PLAN,
+  getStageForYear,
+} from "@/data/med8es-pensum";
 import { sanitizeMedicalTextForPdf } from "@/lib/pdf/exportResult";
 import { computeSubjectContentProgress } from "@/lib/portal/completeness";
 import { downloadBlob } from "@/lib/portal/pdfExport";
@@ -24,6 +28,7 @@ interface SubjectAnalyticsRow {
   name: string;
   cycle: number;
   cycleLabel: string;
+  stageName: string;
   uv: number;
   status: SubjectStatus;
   grade: number | undefined;
@@ -51,7 +56,7 @@ export function AnalyticsView() {
       const grade = state.subjectGrades[subj.correlative];
       const meetsMinGrade =
         typeof grade === "number"
-          ? grade >= UES_STUDY_PLAN.minPassingGrade
+          ? grade >= MED8ES_STUDY_PLAN.minPassingGrade
           : null;
 
       const content = computeSubjectContentProgress(subj.correlative, state);
@@ -85,6 +90,7 @@ export function AnalyticsView() {
         name: subj.name,
         cycle: subj.cycle,
         cycleLabel: subj.cycleLabel ?? String(subj.cycle),
+        stageName: getStageForYear(subj.year).name,
         uv: subj.uv,
         status,
         grade,
@@ -157,7 +163,7 @@ export function AnalyticsView() {
     }
 
     const lowGradeSubjects = subjectRows
-      .filter((r) => typeof r.grade === "number" && r.grade < UES_STUDY_PLAN.minPassingGrade)
+      .filter((r) => typeof r.grade === "number" && r.grade < MED8ES_STUDY_PLAN.minPassingGrade)
       .map((r) => ({
         label: `#${r.correlative} ${r.name} (nota ${r.grade?.toFixed(2)} < 6.0)`,
         href: `/asignatura/${r.correlative}`,
@@ -187,6 +193,7 @@ export function AnalyticsView() {
       "Correlativo",
       "Codigo",
       "Asignatura",
+      "Etapa",
       "Ciclo",
       "UV",
       "Estado",
@@ -204,6 +211,7 @@ export function AnalyticsView() {
         String(r.correlative),
         escapeCell(r.code),
         escapeCell(r.name),
+        escapeCell(r.stageName),
         escapeCell(r.cycleLabel),
         String(r.uv),
         escapeCell(STATUS_LABELS[r.status]),
@@ -219,7 +227,7 @@ export function AnalyticsView() {
 
     const csv = `\uFEFF${[header, ...lines].join("\n")}`;
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    downloadBlob(blob, "progreso-academico-ues.csv");
+    downloadBlob(blob, "progreso-academico-med8es.csv");
   };
 
   const handleExportPdf = async () => {
@@ -243,7 +251,7 @@ export function AnalyticsView() {
       doc.setFontSize(13);
       doc.setTextColor(255, 255, 255);
       doc.text(
-        clean("Portal de Estudio Doctorado en Medicina UES — Reporte de Progreso y Analítica"),
+        clean("Med8ES — Doctorado en Medicina — Reporte de Progreso y Analítica"),
         14,
         11
       );
@@ -264,6 +272,7 @@ export function AnalyticsView() {
             "#",
             "Código",
             "Asignatura",
+            "Etapa",
             "Ciclo",
             "UV",
             "Estado",
@@ -277,6 +286,7 @@ export function AnalyticsView() {
           String(r.correlative),
           clean(r.code),
           clean(r.name),
+          clean(r.stageName),
           clean(r.cycleLabel),
           String(r.uv),
           clean(STATUS_LABELS[r.status]),
@@ -292,7 +302,7 @@ export function AnalyticsView() {
       });
 
       const blob = doc.output("blob");
-      downloadBlob(blob, "progreso-academico-ues.pdf");
+      downloadBlob(blob, "progreso-academico-med8es.pdf");
     } finally {
       setExportingPdf(false);
     }
@@ -309,7 +319,7 @@ export function AnalyticsView() {
               Progreso Académico y Analítica Detallada
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Comparación contra nota mínima ({UES_STUDY_PLAN.minPassingGrade.toFixed(1)}), CUM mínimo ({UES_STUDY_PLAN.minCum.toFixed(1)}), evolución de simuladores y mínimos de contenido.
+              Comparación contra nota mínima ({MED8ES_STUDY_PLAN.minPassingGrade.toFixed(1)}), CUM mínimo ({MED8ES_STUDY_PLAN.minCum.toFixed(1)}), evolución de simuladores y mínimos de contenido.
             </p>
           </div>
 
@@ -544,6 +554,7 @@ export function AnalyticsView() {
               <tr className="border-b border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-200">
                 <th className="px-3 py-2 font-bold">#</th>
                 <th className="px-3 py-2 font-bold">Asignatura</th>
+                <th className="px-3 py-2 font-bold">Etapa</th>
                 <th className="px-3 py-2 font-bold">Ciclo</th>
                 <th className="px-3 py-2 font-bold">UV</th>
                 <th className="px-3 py-2 font-bold">Estado</th>
@@ -573,6 +584,9 @@ export function AnalyticsView() {
                     <span className="ml-1.5 text-[11px] text-slate-500">
                       ({row.code})
                     </span>
+                  </td>
+                  <td className="px-3 py-2 font-medium text-teal-800 dark:text-teal-300">
+                    {row.stageName}
                   </td>
                   <td className="px-3 py-2">{row.cycleLabel}</td>
                   <td className="px-3 py-2 font-semibold">{row.uv}</td>

@@ -10,16 +10,18 @@ import {
   openMobileMenuIfPresent,
 } from "./helpers/portal";
 
-test.describe("UES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
+test.describe("Med8ES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
   test.describe("Module 1 & 5.1: Student Dashboard (/) & Internado Integration", () => {
-    test("P1-DASH-01: Root / renders UES Doctorado en Medicina D00101 Plan 2025 metrics and minimums", async ({
+    test("P1-DASH-01: Root / renders Med8ES Doctorado en Medicina D00101 Plan 2025 metrics and minimums", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
       await page.goto("/");
 
-      await expect(page).toHaveTitle(/Portal de Estudio|Doctorado en Medicina|UES/i);
+      await expect(page).toHaveTitle(/Med8ES|Doctorado en Medicina/i);
       const bodyText = await page.locator("body").innerText();
+      expect(bodyText).toMatch(/Med8ES/);
+      expect(bodyText).not.toMatch(/\bUES\b/i);
       expect(bodyText).toMatch(/Doctorado en Medicina/i);
       expect(bodyText).toMatch(/D00101/i);
       expect(bodyText).toMatch(/306/);
@@ -84,6 +86,10 @@ test.describe("UES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
       expect(mainText).toMatch(/306/);
       expect(mainText).toMatch(/55/);
       expect(mainText).toMatch(/internado\s+rotatorio/i);
+      expect(mainText).toMatch(/Preclínica/);
+      expect(mainText).toMatch(/Externado/);
+      expect(mainText).toMatch(/Internado/);
+      expect(mainText).toMatch(/Servicio\s+social/i);
 
       for (const roman of CYCLE_ROMAN_NUMERALS) {
         expect(mainText).toMatch(new RegExp(`\\b${roman}\\b`));

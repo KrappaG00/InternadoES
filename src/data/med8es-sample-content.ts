@@ -1,4 +1,4 @@
-import { UES_SUBJECTS } from "@/data/ues-pensum";
+import { MED8ES_SUBJECTS } from "@/data/med8es-pensum";
 import type {
   Citation,
   DifficultyLevel,
@@ -343,7 +343,7 @@ function buildSubjectSeed(subject: Subject): {
     review_status: "borrador_ia",
   };
 
-  const firstAuthor = refAuthors[0]?.split(",")[0] ?? "UES";
+  const firstAuthor = refAuthors[0]?.split(",")[0] ?? "Med8ES";
   const citation: Citation = {
     id: `cit-${subject.code.toLowerCase()}-1`,
     chapterId,
@@ -359,7 +359,7 @@ function buildSubjectSeed(subject: Subject): {
   const keyConcepts = spec?.keyConcepts ?? [
     `Bases conceptuales de ${subject.name}`,
     `Criterios de evaluación y razonamiento en ${subject.code}`,
-    `Integración con el perfil del Doctor(a) en Medicina UES`,
+    `Integración con el perfil del Doctor(a) en Medicina Med8ES`,
   ];
   const clinicalNote =
     spec?.clinicalNote ??
@@ -400,7 +400,7 @@ function buildSubjectSeed(subject: Subject): {
     wordCount,
     status: "borrador_ia",
     version: "1.0.0",
-    authorId: "sistema-ues-seed",
+    authorId: "sistema-med8es-seed",
     aiAssisted: true,
   };
 
@@ -413,8 +413,8 @@ function buildSubjectSeed(subject: Subject): {
     alt_text: `Esquema de tres bloques para ${subject.name} (${subject.code}): Fundamento, Integración y Evaluación.`,
     caption: `Figura 1. Mapa de progresión académica sugerido para ${subject.name} (${subject.code}).`,
     file_url: buildSvgDataUrl(subject),
-    source: "Elaboración propia — Portal de Estudio Doctorado en Medicina UES",
-    author: "Equipo Académico UES",
+    source: "Elaboración propia — Med8ES",
+    author: "Equipo Académico Med8ES",
     license: "CC BY-NC-SA 4.0",
     license_url: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     review_status: "borrador_ia",
@@ -437,7 +437,7 @@ function buildSubjectSeed(subject: Subject): {
   };
 
   const q2Spec = spec?.mcq2 ?? {
-    stem: `Según el Plan de Estudio D00101 2025 de la UES, ¿cuál es el requisito académico mínimo aplicable a ${subject.name} (${subject.code}, ${subject.uv} UV) para su aprobación?`,
+    stem: `Según el Plan de Estudio D00101 2025, ¿cuál es el requisito académico mínimo aplicable a ${subject.name} (${subject.code}, ${subject.uv} UV) para su aprobación?`,
     options: {
       A: "Nota mínima de 5.0 sin requisito de CUM",
       B: "Nota mínima de 6.0 en la asignatura y CUM mínimo de carrera de 7.0",
@@ -464,7 +464,7 @@ function buildSubjectSeed(subject: Subject): {
       cognitiveLevel: "comprender",
       source: reference.apa_formatted,
       reviewStatus: "borrador_ia",
-      author: "Equipo Académico UES",
+      author: "Equipo Académico Med8ES",
       createdAt: CREATED_AT,
     },
     {
@@ -477,9 +477,9 @@ function buildSubjectSeed(subject: Subject): {
       explanation: q2Spec.explanation,
       difficulty: q2Spec.diff,
       cognitiveLevel: "aplicar",
-      source: "Malla Curricular Oficial D00101 2025, UES",
+      source: "Malla Curricular Oficial D00101 2025",
       reviewStatus: "borrador_ia",
-      author: "Equipo Académico UES",
+      author: "Equipo Académico Med8ES",
       createdAt: CREATED_AT,
     },
   ];
@@ -531,7 +531,7 @@ function buildSubjectSeed(subject: Subject): {
     {
       term: `Unidad Valorativa (${subject.code})`,
       def: `Medida académica oficial del esfuerzo de estudio asignado a ${subject.name}: ${subject.uv} UV en el plan D00101 2025.`,
-      syn: ["Crédito académico UES"],
+      syn: ["Crédito académico Med8ES"],
       abbr: ["UV"],
     },
   ];
@@ -560,12 +560,12 @@ function buildSubjectSeed(subject: Subject): {
   };
 }
 
-const builtSeeds = UES_SUBJECTS.map(buildSubjectSeed);
+const builtSeeds = MED8ES_SUBJECTS.map(buildSubjectSeed);
 
-export const UES_SAMPLE_CHAPTERS: TheoryChapter[] = builtSeeds.map((s) => s.chapter);
-export const UES_SAMPLE_REFERENCES: Reference[] = builtSeeds.map((s) => s.reference);
-export const UES_SAMPLE_CITATIONS: Citation[] = builtSeeds.map((s) => s.citation);
-export const UES_SAMPLE_FIGURES: Figure[] = builtSeeds.map((s) => s.figure);
-export const UES_SAMPLE_QUESTIONS: PortalQuestion[] = builtSeeds.flatMap((s) => s.questions);
-export const UES_SAMPLE_FLASHCARDS: Flashcard[] = builtSeeds.flatMap((s) => s.flashcards);
-export const UES_SAMPLE_GLOSSARY: GlossaryTerm[] = builtSeeds.flatMap((s) => s.glossary);
+export const MED8ES_SAMPLE_CHAPTERS: TheoryChapter[] = builtSeeds.map((s) => s.chapter);
+export const MED8ES_SAMPLE_REFERENCES: Reference[] = builtSeeds.map((s) => s.reference);
+export const MED8ES_SAMPLE_CITATIONS: Citation[] = builtSeeds.map((s) => s.citation);
+export const MED8ES_SAMPLE_FIGURES: Figure[] = builtSeeds.map((s) => s.figure);
+export const MED8ES_SAMPLE_QUESTIONS: PortalQuestion[] = builtSeeds.flatMap((s) => s.questions);
+export const MED8ES_SAMPLE_FLASHCARDS: Flashcard[] = builtSeeds.flatMap((s) => s.flashcards);
+export const MED8ES_SAMPLE_GLOSSARY: GlossaryTerm[] = builtSeeds.flatMap((s) => s.glossary);

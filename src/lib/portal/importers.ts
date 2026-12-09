@@ -229,7 +229,7 @@ function validateAndBuildQuestion(
           ? raw.source.trim()
           : "Importación validada",
       reviewStatus: "borrador",
-      author: "Importador Portal UES",
+      author: "Importador Med8ES",
       createdAt: nowIso,
     },
   };

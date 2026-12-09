@@ -1,6 +1,6 @@
 # TEST_INFRA.md — Opaque-Box E2E Testing Infrastructure & Specification
 
-**Project**: Portal de Estudio Doctorado en Medicina UES (integrado con InternadoES — Simulador MINSAL 2027)  
+**Project**: Med8ES — Doctorado en Medicina (integrado con InternadoES — Simulador MINSAL 2027)  
 **Track**: Independent Opaque-Box E2E Testing Track  
 **Framework**: Playwright (`@playwright/test`) targeting `/usr/bin/google-chrome`  
 **Target**: Built Next.js static export (`out/`) or running app (`BASE_URL`, default `http://127.0.0.1:3000`)
@@ -155,10 +155,10 @@ End-to-end ENAI 2027 medical aspirant workflows:
 
 ---
 
-## 7. UES Portal E2E Suite (Tiers 1–4)
+## 7. Med8ES Portal E2E Suite (Tiers 1–4)
 
 ### Portal Tier 1 — Feature Coverage (`tests/e2e/portal-tier1.spec.ts`)
-- `P1-DASH-01..03`: Student Dashboard (`/`) renders Doctorado en Medicina UES D00101 Plan 2025 metrics (55 subjects, 306 UV, 50k/3k/1,760/150 minimums), featured `"Examen de Admisión al Internado"` card with `"Ir al simulador"` -> `/simulador`, and Navbar `"Simulador de Internado"` -> `/simulador`.
+- `P1-DASH-01..03`: Student Dashboard (`/`) renders Med8ES Doctorado en Medicina D00101 Plan 2025 metrics (55 subjects, 306 UV, 50k/3k/1,760/150 minimums), featured `"Examen de Admisión al Internado"` card with `"Ir al simulador"` -> `/simulador`, and Navbar `"Simulador de Internado"` -> `/simulador`.
 - `P1-MALLA-01..03`: Interactive `/malla` renders 14 cycles (I–XIV), 306 UV, 55 subjects, clinical subjects 50–55 (including #51 *Clínica Ginecológica y Obstétrica*), status badges, and global search.
 - `P1-ASIG-01/50/03`: Subject workspaces `/asignatura/1` & `/asignatura/50` render all 4 tabs (`Teoría`, `Preguntas`, `Flashcards`, `Glosario`), APA 7 references, licensed figures (`Figura 1`), notes, bookmarks, reading mode, and offline toggle.
 - `P1-FLASH-01`: `/flashcards` exposes SM-2 / FSRS algorithms, 5 card types (`básica`, `cloze`, `imagen`, `caso`, `definición`), and interactive review controls.
@@ -198,14 +198,14 @@ InternadoES/
     └── e2e/
         ├── helpers/
         │   ├── opaque.ts                # Network/storage/console guards, PDF header validator
-        │   └── portal.ts                # UES Portal routes, cycles, CSV validator, viewport helpers
+        │   └── portal.ts                # Med8ES Portal routes, cycles, CSV validator, viewport helpers
         ├── tier1-features.spec.ts       # Preserved InternadoES Tier 1 (T1-DASH-* updated for /internado)
         ├── tier2-boundaries.spec.ts     # Preserved InternadoES Tier 2
         ├── tier3-combinations.spec.ts   # Preserved InternadoES Tier 3
         ├── tier4-scenarios.spec.ts      # Preserved InternadoES Tier 4
-        ├── portal-tier1.spec.ts         # UES Portal Tier 1: Feature Coverage
-        ├── portal-tier2.spec.ts         # UES Portal Tier 2: Boundary & Corner Cases
-        ├── portal-tier3.spec.ts         # UES Portal Tier 3: Cross-Feature Combinations
-        └── portal-tier4.spec.ts         # UES Portal Tier 4: Real-World Student & Admin Scenarios
+        ├── portal-tier1.spec.ts         # Med8ES Portal Tier 1: Feature Coverage
+        ├── portal-tier2.spec.ts         # Med8ES Portal Tier 2: Boundary & Corner Cases
+        ├── portal-tier3.spec.ts         # Med8ES Portal Tier 3: Cross-Feature Combinations
+        └── portal-tier4.spec.ts         # Med8ES Portal Tier 4: Real-World Student & Admin Scenarios
 ```
 

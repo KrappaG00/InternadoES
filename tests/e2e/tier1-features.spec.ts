@@ -32,7 +32,7 @@ test.describe("Tier 1 — Feature Coverage (Opaque-Box)", () => {
       await expect(simBtn).toBeVisible();
 
       await page.goto("/internado");
-      await expect(page).toHaveTitle(/Internado|MINSAL|ENAI|UES/i);
+      await expect(page).toHaveTitle(/Internado|MINSAL|ENAI|Med8ES/i);
       const bodyText = await page.locator("body").innerText();
       expect(bodyText).toMatch(/MINSAL|ENAI/i);
 

@@ -33,8 +33,25 @@ export const ReviewStatusSchema = z.enum(REVIEW_STATUSES);
 export type ReviewStatus = z.infer<typeof ReviewStatusSchema>;
 
 // ============================================================================
-// Study Plan, Cycles & Subjects (D00101 2025)
+// Career Stages, Study Plan, Cycles & Subjects (D00101 2025)
 // ============================================================================
+
+export const CAREER_STAGE_IDS = [
+  "preclinica",
+  "externado",
+  "internado",
+  "servicio_social",
+] as const;
+export const CareerStageIdSchema = z.enum(CAREER_STAGE_IDS);
+export type CareerStageId = z.infer<typeof CareerStageIdSchema>;
+
+export const CareerStageSchema = z.object({
+  id: CareerStageIdSchema,
+  name: z.string().min(1),
+  years: z.array(z.number().int().min(1).max(8)).min(1),
+  description: z.string().min(1),
+});
+export type CareerStage = z.infer<typeof CareerStageSchema>;
 
 export const CycleSchema = z.object({
   number: z.number().int().min(1).max(14),
@@ -398,3 +415,126 @@ export const AuditLogEntrySchema = z.object({
   summary: z.string().min(1),
 });
 export type AuditLogEntry = z.infer<typeof AuditLogEntrySchema>;
+
+// ============================================================================
+// Static Portal Manifest & Compact Lazy-Loaded Subject Chunks (M9)
+// ============================================================================
+
+export const PortalManifestSubjectSchema = z.object({
+  subjectId: z.number().int().min(1).max(55),
+  code: z.string().min(1),
+  name: z.string().min(1),
+  hasStaticData: z.boolean(),
+  theoryWordCount: z.number().int().min(0),
+  questionsCount: z.number().int().min(0),
+  flashcardsCount: z.number().int().min(0),
+  glossaryCount: z.number().int().min(0),
+  figuresCount: z.number().int().min(0),
+  referencesCount: z.number().int().min(0),
+  unvalidatedReferencesCount: z.number().int().min(0).default(0),
+  unlicensedFiguresCount: z.number().int().min(0).default(0),
+  hasChapterApa7Errors: z.boolean().default(false),
+  canMarkComplete: z.boolean(),
+});
+export type PortalManifestSubject = z.infer<typeof PortalManifestSubjectSchema>;
+
+export const PortalManifestSchema = z.object({
+  schemaVersion: z.number().int().positive(),
+  generatedAt: z.string().min(1),
+  totalSubjects: z.number().int().min(1).max(55),
+  subjects: z.array(PortalManifestSubjectSchema),
+});
+export type PortalManifest = z.infer<typeof PortalManifestSchema>;
+
+export const CompactTheoryChunkSchema = z.object({
+  subjectId: z.number().int().min(1).max(55),
+  chapters: z.array(TheoryChapterSchema),
+  references: z.array(ReferenceSchema),
+  citations: z.array(CitationSchema),
+  figures: z.array(FigureSchema),
+});
+export type CompactTheoryChunk = z.infer<typeof CompactTheoryChunkSchema>;
+
+export const CompactMcqItemSchema = z.object({
+  id: z.string().min(1),
+  t: z.string().optional(),
+  s: z.string().min(1),
+  o: z.tuple([
+    z.string().min(1),
+    z.string().min(1),
+    z.string().min(1),
+    z.string().min(1),
+    z.string().min(1),
+    z.string().min(1),
+  ]),
+  c: OptionLetterSchema,
+  e: z.string().min(1),
+  d: DifficultyLevelSchema,
+  l: CognitiveLevelSchema,
+  src: z.string().min(1),
+  r: ReviewStatusSchema.optional(),
+  a: z.string().optional(),
+  dt: z.string().optional(),
+});
+export type CompactMcqItem = z.infer<typeof CompactMcqItemSchema>;
+
+export const CompactMcqChunkSchema = z.object({
+  subjectId: z.number().int().min(1).max(55),
+  items: z.array(CompactMcqItemSchema),
+});
+export type CompactMcqChunk = z.infer<typeof CompactMcqChunkSchema>;
+
+export const CompactFlashcardItemSchema = z.object({
+  id: z.string().min(1),
+  t: z.string().optional(),
+  y: FlashcardTypeSchema,
+  f: z.string().min(1),
+  b: z.string().min(1),
+  img: z.string().optional(),
+  g: z.array(z.string()).optional(),
+  d: DifficultyLevelSchema,
+  src: z.string().min(1),
+  r: ReviewStatusSchema.optional(),
+  dt: z.string().optional(),
+});
+export type CompactFlashcardItem = z.infer<typeof CompactFlashcardItemSchema>;
+
+export const CompactFlashcardChunkSchema = z.object({
+  subjectId: z.number().int().min(1).max(55),
+  items: z.array(CompactFlashcardItemSchema),
+});
+export type CompactFlashcardChunk = z.infer<typeof CompactFlashcardChunkSchema>;
+
+export const CompactGlossaryItemSchema = z.object({
+  id: z.string().min(1),
+  m: z.string().min(1),
+  df: z.string().min(1),
+  syn: z.array(z.string()).optional(),
+  abbr: z.array(z.string()).optional(),
+  t: z.string().optional(),
+  ref: z.string().optional(),
+  r: ReviewStatusSchema.optional(),
+  dt: z.string().optional(),
+});
+export type CompactGlossaryItem = z.infer<typeof CompactGlossaryItemSchema>;
+
+export const CompactGlossaryChunkSchema = z.object({
+  subjectId: z.number().int().min(1).max(55),
+  items: z.array(CompactGlossaryItemSchema),
+});
+export type CompactGlossaryChunk = z.infer<typeof CompactGlossaryChunkSchema>;
+
+export const FlashcardSrsDeltaSchema = z.object({
+  algorithm: z.enum(["sm2", "fsrs"]).optional(),
+  easeFactor: z.number().min(1.3).optional(),
+  interval: z.number().min(0).optional(),
+  repetitions: z.number().int().min(0).optional(),
+  dueDate: z.string().min(1).optional(),
+  lastReviewedAt: z.string().optional(),
+  lapses: z.number().int().min(0).optional(),
+  stability: z.number().min(0).optional(),
+  difficultyFsrs: z.number().min(0).max(10).optional(),
+  state: z.enum(["new", "learning", "review", "relearning"]).optional(),
+});
+export type FlashcardSrsDelta = z.infer<typeof FlashcardSrsDeltaSchema>;
+

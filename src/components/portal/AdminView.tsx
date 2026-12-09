@@ -1,10 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { SUBJECT_CONTENT_MINIMUMS } from "@/data/ues-pensum";
+import { useEffect, useMemo, useState } from "react";
+import { SUBJECT_CONTENT_MINIMUMS } from "@/data/med8es-pensum";
 import { isValidDoiFormat, validateApa7Chapter } from "@/lib/portal/apa7";
 import {
-  computeSubjectContentProgress,
   getCompletenessBlockers,
 } from "@/lib/portal/completeness";
 import { validateFigureMetadata } from "@/lib/portal/images";
@@ -68,6 +67,8 @@ export function AdminView() {
     addQuestion,
     addGlossaryTerm,
     importBatch,
+    getSubjectContentProgress,
+    ensureSubjectLoaded,
     markSubjectContentComplete,
     exportBackupJson,
     importBackupJson,
@@ -129,6 +130,10 @@ export function AdminView() {
   const [backupJsonInput, setBackupJsonInput] = useState("");
   const [backupFeedback, setBackupFeedback] = useState<string | null>(null);
 
+  useEffect(() => {
+    void ensureSubjectLoaded(selectedSubjectId);
+  }, [selectedSubjectId, ensureSubjectLoaded]);
+
   const selectedSubject = useMemo(
     () =>
       state.subjects.find((s) => s.correlative === selectedSubjectId) ??
@@ -137,8 +142,8 @@ export function AdminView() {
   );
 
   const subjectProgress = useMemo(
-    () => computeSubjectContentProgress(selectedSubjectId, state),
-    [selectedSubjectId, state]
+    () => getSubjectContentProgress(selectedSubjectId),
+    [selectedSubjectId, getSubjectContentProgress]
   );
 
   const completenessBlockers = useMemo(
@@ -438,7 +443,7 @@ export function AdminView() {
         back: f2,
         tags: [],
         difficulty: "basica",
-        source: "Administración Portal UES",
+        source: "Administración Med8ES",
         review_status: "validado",
         created_at: now,
         algorithm: "sm2",
@@ -477,7 +482,7 @@ export function AdminView() {
         explanation: f2,
         difficulty: "intermedia",
         cognitiveLevel: "aplicar",
-        source: "Administración Portal UES",
+        source: "Administración Med8ES",
         reviewStatus: "borrador",
         author: role,
         createdAt: now,
@@ -1179,7 +1184,7 @@ export function AdminView() {
               onClick={() => {
                 const json = exportBackupJson();
                 const blob = new Blob([json], { type: "application/json" });
-                downloadBlob(blob, "ues-portal-respaldo.json");
+                downloadBlob(blob, "med8es-respaldo.json");
                 setBackupFeedback("Respaldo JSON exportado.");
               }}
               className="min-h-9 rounded-xl bg-teal-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-teal-800 dark:bg-teal-600"

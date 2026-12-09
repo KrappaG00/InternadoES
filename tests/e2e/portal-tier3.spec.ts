@@ -5,7 +5,7 @@ import {
 } from "./helpers/opaque";
 import { openMobileMenuIfPresent } from "./helpers/portal";
 
-test.describe("UES Portal Tier 3 — Cross-Feature Combinations (Opaque-Box)", () => {
+test.describe("Med8ES Portal Tier 3 — Cross-Feature Combinations (Opaque-Box)", () => {
   test("P3-COMB-01: Approve prerequisites in /malla -> unlock dependent subject -> study /asignatura/[id] -> review /flashcards -> check /progreso & /planificador -> light/dark toggle", async ({
     page,
   }) => {

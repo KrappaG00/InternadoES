@@ -1,4 +1,4 @@
-const CACHE_NAME = "ues-medicina-portal-v1";
+const CACHE_NAME = "med8es-portal-v1";
 const APP_SHELL_URLS = [
   "/",
   "/malla",

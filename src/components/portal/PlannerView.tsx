@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { UES_CYCLES, UES_STUDY_PLAN } from "@/data/ues-pensum";
+import { MED8ES_CYCLES, MED8ES_STUDY_PLAN, getStageForYear } from "@/data/med8es-pensum";
 import { usePortal } from "@/lib/portal/store";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 import { Badge } from "@/components/ui/Badge";
@@ -82,7 +82,7 @@ export function PlannerView() {
     const cyclesRemaining = remainingUv === 0 ? 0 : Math.ceil(remainingUv / safePace);
     const yearsAcademic = Math.round((cyclesRemaining / 2) * 10) / 10;
     const totalYearsWithSocialService =
-      Math.round((yearsAcademic + UES_STUDY_PLAN.socialServiceYears) * 10) / 10;
+      Math.round((yearsAcademic + MED8ES_STUDY_PLAN.socialServiceYears) * 10) / 10;
     const estimatedWeeklyHours = remainingUv === 0 ? 0 : Math.round(safePace * 1.5);
     return {
       remainingUv,
@@ -199,7 +199,7 @@ export function PlannerView() {
               Planificador de Estudio y Predicción de Graduación
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Organiza tu calendario semanal, metas diarias/semanales, recordatorios de repetición espaciada (SRS) y ruta hacia las {UES_STUDY_PLAN.totalUv} UV.
+              Organiza tu calendario semanal, metas diarias/semanales, recordatorios de repetición espaciada (SRS) y ruta hacia las {MED8ES_STUDY_PLAN.totalUv} UV.
             </p>
           </div>
 
@@ -231,7 +231,7 @@ export function PlannerView() {
         {/* Graduation Prediction */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            Estimación de Tiempo y Graduación ({UES_STUDY_PLAN.totalUv} UV)
+            Estimación de Tiempo y Graduación ({MED8ES_STUDY_PLAN.totalUv} UV)
           </h2>
           <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
             <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70">
@@ -380,9 +380,9 @@ export function PlannerView() {
               onChange={(e) => setSelectedCyclePlan(Number(e.target.value))}
               className="mt-3 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             >
-              {UES_CYCLES.map((c) => (
+              {MED8ES_CYCLES.map((c) => (
                 <option key={c.number} value={c.number}>
-                  {c.name}
+                  {getStageForYear(c.year).name} · {c.name}
                 </option>
               ))}
             </select>

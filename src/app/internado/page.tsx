@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Internado Rotatorio (Ciclos XIII–XIV) y Temario MINSAL 2027 — UES",
+  title: "Internado Rotatorio (Ciclos XIII–XIV) y Temario MINSAL 2027 — Med8ES",
   description:
     "Hub del Internado Rotatorio (Ciclos XIII-XIV) y Temario Oficial MINSAL 2027 con 5 áreas clínicas, 25 temas, 50,000+ preguntas y 1,200 casos clínicos.",
 };
@@ -29,7 +29,7 @@ export default function InternadoHubPage() {
                   Ciclos XIII y XIV · Año 7
                 </Badge>
                 <Badge className="border-teal-400/40 bg-teal-950/50 text-teal-100">
-                  Plan D00101 UES · MINSAL 2027
+                  Plan D00101 Med8ES · MINSAL 2027
                 </Badge>
               </div>
               <h1

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { SUBJECT_CONTENT_MINIMUMS, UES_CYCLES } from "@/data/ues-pensum";
+import { SUBJECT_CONTENT_MINIMUMS, MED8ES_CYCLES, getStageForYear } from "@/data/med8es-pensum";
 import { usePortal } from "@/lib/portal/store";
 import {
   detectDuplicateFlashcards,
@@ -69,7 +69,14 @@ function triggerTextDownload(
 }
 
 export function FlashcardsView() {
-  const { state, addFlashcard, reviewFlashcard, importBatch } = usePortal();
+  const {
+    state,
+    addFlashcard,
+    reviewFlashcard,
+    importBatch,
+    ensureSubjectLoaded,
+    ensureSubjectsLoaded,
+  } = usePortal();
 
   const [activeTab, setActiveTab] = useState<ViewTab>("estudiar");
   const [selectedCycle, setSelectedCycle] = useState<number | "all">("all");
@@ -111,6 +118,25 @@ export function FlashcardsView() {
     rejectedDuplicates: number;
     errors: string[];
   } | null>(null);
+
+  useEffect(() => {
+    if (selectedSubject !== "all") {
+      void ensureSubjectLoaded(selectedSubject);
+    } else if (selectedCycle !== "all") {
+      const cycleIds = state.subjects
+        .filter((s) => s.cycle === selectedCycle)
+        .map((s) => s.correlative);
+      void ensureSubjectsLoaded(cycleIds);
+    } else {
+      void ensureSubjectLoaded(1);
+    }
+  }, [
+    selectedSubject,
+    selectedCycle,
+    state.subjects,
+    ensureSubjectLoaded,
+    ensureSubjectsLoaded,
+  ]);
 
   useEffect(() => {
     if (activeTab !== "estudiar") return;
@@ -298,7 +324,7 @@ export function FlashcardsView() {
         back: backTrimmed,
         imageUrl: formImageUrl.trim() || undefined,
         tags,
-        source: formSource.trim() || "Edición manual UES",
+        source: formSource.trim() || "Edición manual Med8ES",
         review_status: "en_revision",
       });
       setFormMessage({
@@ -316,7 +342,7 @@ export function FlashcardsView() {
         imageUrl: formImageUrl.trim() || undefined,
         tags,
         difficulty: formDifficulty,
-        source: formSource.trim() || "Creación manual UES",
+        source: formSource.trim() || "Creación manual Med8ES",
         review_status: "borrador",
         created_at: nowIso,
         algorithm,
@@ -486,7 +512,7 @@ export function FlashcardsView() {
               <Badge variant="estable">5 Tipos de Tarjeta</Badge>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Flashcards Médicas UES (SM-2 / FSRS)
+              Flashcards Médicas Med8ES (SM-2 / FSRS)
             </h1>
             <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-300">
               Estudia mazos por asignatura y ciclo con algoritmos SM-2 o FSRS,
@@ -677,9 +703,9 @@ export function FlashcardsView() {
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             <option value="all">Todos los ciclos</option>
-            {UES_CYCLES.map((c) => (
+            {MED8ES_CYCLES.map((c) => (
               <option key={c.number} value={c.number}>
-                Ciclo {c.roman} (Año {c.year})
+                {getStageForYear(c.year).name} · Ciclo {c.roman} (Año {c.year})
               </option>
             ))}
           </select>
@@ -1352,7 +1378,7 @@ export function FlashcardsView() {
                 onClick={() =>
                   triggerTextDownload(
                     exportFlashcardsCsv(filteredCards),
-                    "flashcards-ues.csv",
+                    "flashcards-med8es.csv",
                     "text/csv;charset=utf-8;"
                   )
                 }
@@ -1365,7 +1391,7 @@ export function FlashcardsView() {
                 onClick={() =>
                   triggerTextDownload(
                     exportFlashcardsJson(filteredCards),
-                    "flashcards-ues.json",
+                    "flashcards-med8es.json",
                     "application/json;charset=utf-8;"
                   )
                 }

@@ -7,9 +7,9 @@ import { PortalProvider } from "@/lib/portal/store";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Portal de Estudio Doctorado en Medicina UES — Plan D00101 2025",
+  title: "Med8ES — Doctorado en Medicina (Plan D00101 2025)",
   description:
-    "Portal académico PWA para el Doctorado en Medicina (Plan 2025, D00101) de la Universidad de El Salvador e Internado Rotatorio MINSAL.",
+    "Portal académico PWA Med8ES para el Doctorado en Medicina (Plan 2025, D00101) de la Universidad de El Salvador e Internado Rotatorio MINSAL.",
   manifest: "/manifest.webmanifest",
 };
 

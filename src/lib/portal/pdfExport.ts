@@ -282,7 +282,7 @@ export async function exportGlossaryPdf(
   doc.setFontSize(9);
   doc.setTextColor(71, 85, 105);
   doc.text(
-    clean(`Doctorado en Medicina UES (D00101 2025) | ${terms.length} término(s)`),
+    clean(`Med8ES — Doctorado en Medicina (D00101 2025) | ${terms.length} término(s)`),
     14,
     24
   );

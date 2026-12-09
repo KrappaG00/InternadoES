@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SUBJECT_CONTENT_MINIMUMS } from "@/data/ues-pensum";
+import { SUBJECT_CONTENT_MINIMUMS } from "@/data/med8es-pensum";
 import {
   computeSubjectContentProgress,
   getCompletenessBlockers,

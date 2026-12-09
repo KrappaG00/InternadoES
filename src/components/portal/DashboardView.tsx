@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { SUBJECT_CONTENT_MINIMUMS, UES_STUDY_PLAN } from "@/data/ues-pensum";
+import { SUBJECT_CONTENT_MINIMUMS, MED8ES_STUDY_PLAN } from "@/data/med8es-pensum";
+import { calculateStageProgress } from "@/lib/portal/prerequisites";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 import { usePortal } from "@/lib/portal/store";
 import { Badge } from "@/components/ui/Badge";
@@ -106,44 +107,44 @@ export function DashboardView() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Official UES D00101 2025 Header */}
+      {/* Official Med8ES D00101 2025 Header */}
       <section className="rounded-2xl border border-teal-200 bg-gradient-to-br from-white via-teal-50/40 to-sky-50/50 p-6 shadow-xs dark:border-teal-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-teal-950/30 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="teal">
-              {UES_STUDY_PLAN.university} · {UES_STUDY_PLAN.faculty}
+              {MED8ES_STUDY_PLAN.university} · {MED8ES_STUDY_PLAN.faculty}
             </Badge>
             <Badge variant="neutral">
-              Código {UES_STUDY_PLAN.code} · Plan {UES_STUDY_PLAN.planYear}
+              Código {MED8ES_STUDY_PLAN.code} · Plan {MED8ES_STUDY_PLAN.planYear}
             </Badge>
           </div>
           <PrivacyBadge />
         </div>
 
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-          Portal de Estudio — {UES_STUDY_PLAN.career} UES
+          Med8ES — {MED8ES_STUDY_PLAN.career}
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-          Plan oficial {UES_STUDY_PLAN.code} ({UES_STUDY_PLAN.planYear}, modalidad{" "}
-          {UES_STUDY_PLAN.modality.toLowerCase()}):{" "}
+          Plan oficial {MED8ES_STUDY_PLAN.code} ({MED8ES_STUDY_PLAN.planYear}, modalidad{" "}
+          {MED8ES_STUDY_PLAN.modality.toLowerCase()}):{" "}
           <strong className="text-slate-900 dark:text-white">
-            {UES_STUDY_PLAN.totalSubjects} asignaturas
+            {MED8ES_STUDY_PLAN.totalSubjects} asignaturas
           </strong>
           ,{" "}
           <strong className="text-slate-900 dark:text-white">
-            {UES_STUDY_PLAN.totalUv} UV
+            {MED8ES_STUDY_PLAN.totalUv} UV
           </strong>{" "}
-          ({UES_STUDY_PLAN.academicCredits} créditos académicos),{" "}
-          {UES_STUDY_PLAN.totalCycles} ciclos / {UES_STUDY_PLAN.totalYears} años,
+          ({MED8ES_STUDY_PLAN.academicCredits} créditos académicos),{" "}
+          {MED8ES_STUDY_PLAN.totalCycles} ciclos / {MED8ES_STUDY_PLAN.totalYears} años,
           nota mínima{" "}
           <strong className="text-slate-900 dark:text-white">
-            {UES_STUDY_PLAN.minPassingGrade.toFixed(1)}
+            {MED8ES_STUDY_PLAN.minPassingGrade.toFixed(1)}
           </strong>{" "}
           y CUM mínimo{" "}
           <strong className="text-slate-900 dark:text-white">
-            {UES_STUDY_PLAN.minCum.toFixed(1)}
+            {MED8ES_STUDY_PLAN.minCum.toFixed(1)}
           </strong>
-          . Título: {UES_STUDY_PLAN.degreeTitle}.
+          . Título: {MED8ES_STUDY_PLAN.degreeTitle}.
         </p>
 
         {/* Primary Quick Actions */}
@@ -212,8 +213,8 @@ export function DashboardView() {
               {cumSummary.cum.toFixed(2)}
             </dd>
             <p className="text-[11px] text-slate-600 dark:text-slate-400">
-              Meta CUM {UES_STUDY_PLAN.minCum.toFixed(1)} · Mín{" "}
-              {UES_STUDY_PLAN.minPassingGrade.toFixed(1)}
+              Meta CUM {MED8ES_STUDY_PLAN.minCum.toFixed(1)} · Mín{" "}
+              {MED8ES_STUDY_PLAN.minPassingGrade.toFixed(1)}
             </p>
           </div>
 
@@ -253,6 +254,46 @@ export function DashboardView() {
             </p>
           </div>
         </dl>
+
+        {/* Compact 4-Stage Progression Summary */}
+        <div className="mt-4 grid grid-cols-2 gap-3 border-t border-teal-200/70 pt-4 dark:border-slate-800 lg:grid-cols-4">
+          {calculateStageProgress(state.subjects, subjectStatuses).map((stage) => {
+            const yearsLabel =
+              stage.years.length > 1
+                ? `Años ${stage.years[0]}–${stage.years[stage.years.length - 1]}`
+                : `Año ${stage.years[0]}`;
+            return (
+              <div
+                key={stage.id}
+                className="rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-900/80"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-teal-800 dark:text-teal-300">
+                    {stage.name}
+                  </span>
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    {yearsLabel}
+                  </span>
+                </div>
+                {stage.id === "servicio_social" ? (
+                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    {stage.unlocked ? "Desbloqueado" : "Pendiente de Internado"}
+                  </p>
+                ) : (
+                  <>
+                    <p className="mt-1 text-xs font-bold text-slate-900 dark:text-white">
+                      {stage.approvedSubjects}/{stage.totalSubjects} asig. · {stage.earnedUv}/
+                      {stage.totalUv} UV
+                    </p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {stage.completionPercentage}% completado
+                    </p>
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </section>
 
       {/* Featured Card (Module 5.1): Examen de Admisión al Internado */}

@@ -1,6 +1,50 @@
-import type { Cycle, StudyPlan, Subject } from "@/types/portal";
+import type { CareerStage, Cycle, StudyPlan, Subject } from "@/types/portal";
 
-export const UES_CYCLES: Cycle[] = [
+const STAGE_PRECLINICA: CareerStage = {
+  id: "preclinica",
+  name: "Preclínica",
+  years: [1, 2, 3],
+  description: "Ciencias básicas y preclínicas (Años 1–3 · Ciclos I–VI)",
+};
+
+const STAGE_EXTERNADO: CareerStage = {
+  id: "externado",
+  name: "Externado",
+  years: [4, 5, 6],
+  description: "Ciencias clínicas y rotaciones hospitalarias (Años 4–6 · Ciclos VII–XII)",
+};
+
+const STAGE_INTERNADO: CareerStage = {
+  id: "internado",
+  name: "Internado",
+  years: [7],
+  description: "Internado Rotatorio (Año 7 · Ciclos XIII–XIV)",
+};
+
+const STAGE_SERVICIO_SOCIAL: CareerStage = {
+  id: "servicio_social",
+  name: "Servicio social",
+  years: [8],
+  description: "Año de Servicio Social obligatorio (Año 8 · posterior al Internado Rotatorio)",
+};
+
+export const CAREER_STAGES: CareerStage[] = [
+  STAGE_PRECLINICA,
+  STAGE_EXTERNADO,
+  STAGE_INTERNADO,
+  STAGE_SERVICIO_SOCIAL,
+];
+
+export function getStageForYear(year: number): CareerStage {
+  const match = CAREER_STAGES.find((stage) => stage.years.includes(year));
+  if (match) return match;
+  if (year <= 3) return STAGE_PRECLINICA;
+  if (year <= 6) return STAGE_EXTERNADO;
+  if (year === 7) return STAGE_INTERNADO;
+  return STAGE_SERVICIO_SOCIAL;
+}
+
+export const MED8ES_CYCLES: Cycle[] = [
   { number: 1, roman: "I", year: 1, name: "Ciclo I (Año 1)", isInternado: false },
   { number: 2, roman: "II", year: 1, name: "Ciclo II (Año 1)", isInternado: false },
   { number: 3, roman: "III", year: 2, name: "Ciclo III (Año 2)", isInternado: false },
@@ -29,7 +73,7 @@ export const UES_CYCLES: Cycle[] = [
   },
 ];
 
-export const UES_SUBJECTS: Subject[] = [
+export const MED8ES_SUBJECTS: Subject[] = [
   // Año 1 — Ciclo I
   {
     correlative: 1,
@@ -656,7 +700,7 @@ export const UES_SUBJECTS: Subject[] = [
   },
 ];
 
-export const UES_STUDY_PLAN: StudyPlan = {
+export const MED8ES_STUDY_PLAN: StudyPlan = {
   university: "Universidad de El Salvador",
   faculty: "Facultad de Medicina",
   career: "Doctorado en Medicina",
@@ -676,8 +720,8 @@ export const UES_STUDY_PLAN: StudyPlan = {
   approvalAgreement:
     "Aprobado según Acuerdo de Consejo Superior Universitario, Sesión Ordinaria N° 047-2023-2025 (V-1.3), de fecha 30 de enero de 2025.",
   officialStampDate: "07 AGO 2025",
-  cycles: UES_CYCLES,
-  subjects: UES_SUBJECTS,
+  cycles: MED8ES_CYCLES,
+  subjects: MED8ES_SUBJECTS,
 };
 
 export const SUBJECT_CONTENT_MINIMUMS = {

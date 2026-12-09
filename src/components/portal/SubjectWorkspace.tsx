@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SubjectGlossary } from "@/components/portal/SubjectGlossary";
 import { TheoryReaderEditor } from "@/components/portal/TheoryReaderEditor";
 import { Badge } from "@/components/ui/Badge";
+import { getStageForYear } from "@/data/med8es-pensum";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 import { usePortal } from "@/lib/portal/store";
 import type {
@@ -17,6 +18,7 @@ import type {
 type WorkspaceTab = "teoria" | "preguntas" | "flashcards" | "glosario";
 
 const TAB_ORDER: WorkspaceTab[] = ["teoria", "preguntas", "flashcards", "glosario"];
+const ITEMS_PER_PAGE = 25;
 
 const STATUS_BADGE: Record<SubjectStatus, { label: string; variant: "neutral" | "teal" | "estable" | "critico" }> = {
   no_iniciada: { label: "No iniciada", variant: "neutral" },
@@ -29,6 +31,8 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
   const {
     state,
     subjectStatuses,
+    loadingSubjects,
+    ensureSubjectLoaded,
     getSubjectContentProgress,
     addTheoryChapter,
     addReference,
@@ -40,18 +44,24 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
     toggleOfflineSubject,
   } = usePortal();
 
+  useEffect(() => {
+    void ensureSubjectLoaded(subjectId);
+  }, [subjectId, ensureSubjectLoaded]);
+
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("teoria");
 
-  // Preguntas filters
+  // Preguntas filters & pagination
   const [qSearch, setQSearch] = useState("");
   const [qDifficulty, setQDifficulty] = useState<DifficultyLevel | "ALL">("ALL");
   const [qCognitive, setQCognitive] = useState<CognitiveLevel | "ALL">("ALL");
+  const [qPage, setQPage] = useState(1);
   const [revealedQuestions, setRevealedQuestions] = useState<Record<string, boolean>>({});
 
-  // Flashcards filters
+  // Flashcards filters & pagination
   const [fcSearch, setFcSearch] = useState("");
   const [fcType, setFcType] = useState<FlashcardType | "ALL">("ALL");
   const [fcDifficulty, setFcDifficulty] = useState<DifficultyLevel | "ALL">("ALL");
+  const [fcPage, setFcPage] = useState(1);
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
 
   const subject = useMemo(
@@ -123,6 +133,28 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
     });
   }, [subjectFlashcards, fcSearch, fcType, fcDifficulty]);
 
+  const qTotalPages = Math.max(1, Math.ceil(filteredQuestions.length / ITEMS_PER_PAGE));
+  const safeQPage = Math.min(qPage, qTotalPages);
+  const paginatedQuestions = useMemo(() => {
+    const start = (safeQPage - 1) * ITEMS_PER_PAGE;
+    return filteredQuestions.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredQuestions, safeQPage]);
+
+  const fcTotalPages = Math.max(1, Math.ceil(filteredFlashcards.length / ITEMS_PER_PAGE));
+  const safeFcPage = Math.min(fcPage, fcTotalPages);
+  const paginatedFlashcards = useMemo(() => {
+    const start = (safeFcPage - 1) * ITEMS_PER_PAGE;
+    return filteredFlashcards.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredFlashcards, safeFcPage]);
+
+  useEffect(() => {
+    setQPage(1);
+  }, [qSearch, qDifficulty, qCognitive, subjectId]);
+
+  useEffect(() => {
+    setFcPage(1);
+  }, [fcSearch, fcType, fcDifficulty, subjectId]);
+
   if (!subject) {
     return (
       <div className="mx-auto max-w-4xl p-6">
@@ -180,12 +212,16 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="teal">#{subject.correlative}</Badge>
               <Badge variant="neutral">{subject.code}</Badge>
+              <Badge variant="teal">{getStageForYear(subject.year).name}</Badge>
               <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>
               {subject.isInternado && (
                 <Badge variant="alerta">Internado Rotatorio (Ciclos XIII–XIV)</Badge>
               )}
               {subject.porValidar && (
                 <Badge variant="neutral">Correlativo por validar</Badge>
+              )}
+              {loadingSubjects[subject.correlative] && (
+                <Badge variant="teal">Cargando contenido...</Badge>
               )}
             </div>
 
@@ -394,8 +430,9 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
           </div>
 
           <div className="space-y-3">
-            {filteredQuestions.map((q, idx) => {
+            {paginatedQuestions.map((q, idx) => {
               const revealed = Boolean(revealedQuestions[q.id]);
+              const globalIdx = (safeQPage - 1) * ITEMS_PER_PAGE + idx + 1;
               return (
                 <article
                   key={q.id}
@@ -403,7 +440,7 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
-                      <Badge variant="teal">#{idx + 1}</Badge>
+                      <Badge variant="teal">#{globalIdx}</Badge>
                       <Badge variant="neutral">{q.difficulty}</Badge>
                       <Badge variant="neutral">{q.cognitiveLevel}</Badge>
                       <Badge variant="alerta">{q.reviewStatus}</Badge>
@@ -442,6 +479,35 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
               );
             })}
           </div>
+
+          {qTotalPages > 1 && (
+            <nav
+              aria-label="Paginación de preguntas"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs dark:border-slate-800 dark:bg-slate-900"
+            >
+              <span className="text-slate-600 dark:text-slate-400">
+                Página <strong>{safeQPage}</strong> de <strong>{qTotalPages}</strong> ({filteredQuestions.length.toLocaleString("es-ES")} preguntas)
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={safeQPage <= 1}
+                  onClick={() => setQPage((p) => Math.max(1, p - 1))}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Anterior
+                </button>
+                <button
+                  type="button"
+                  disabled={safeQPage >= qTotalPages}
+                  onClick={() => setQPage((p) => Math.min(qTotalPages, p + 1))}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Siguiente
+                </button>
+              </div>
+            </nav>
+          )}
         </div>
       )}
 
@@ -502,7 +568,7 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {filteredFlashcards.map((fc) => {
+            {paginatedFlashcards.map((fc) => {
               const flipped = Boolean(flippedCards[fc.id]);
               return (
                 <article
@@ -542,6 +608,35 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
               );
             })}
           </div>
+
+          {fcTotalPages > 1 && (
+            <nav
+              aria-label="Paginación de flashcards"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs dark:border-slate-800 dark:bg-slate-900"
+            >
+              <span className="text-slate-600 dark:text-slate-400">
+                Página <strong>{safeFcPage}</strong> de <strong>{fcTotalPages}</strong> ({filteredFlashcards.length.toLocaleString("es-ES")} flashcards)
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={safeFcPage <= 1}
+                  onClick={() => setFcPage((p) => Math.max(1, p - 1))}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Anterior
+                </button>
+                <button
+                  type="button"
+                  disabled={safeFcPage >= fcTotalPages}
+                  onClick={() => setFcPage((p) => Math.min(fcTotalPages, p + 1))}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Siguiente
+                </button>
+              </div>
+            </nav>
+          )}
         </div>
       )}
 

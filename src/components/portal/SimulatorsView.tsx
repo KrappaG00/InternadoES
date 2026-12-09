@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { UES_CYCLES } from "@/data/ues-pensum";
+import { MED8ES_CYCLES, getStageForYear } from "@/data/med8es-pensum";
 import { usePortal } from "@/lib/portal/store";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 import {
@@ -381,7 +381,12 @@ function normalizeAnswer(text: string): string {
 }
 
 export function SimulatorsView() {
-  const { state, recordSimulatorAttempt } = usePortal();
+  const {
+    state,
+    recordSimulatorAttempt,
+    ensureSubjectLoaded,
+    ensureSubjectsLoaded,
+  } = usePortal();
   const internadoSimPath = getInternadoSimulatorPath();
 
   const [mode, setMode] = useState<SimulatorMode>("practica_asignatura");
@@ -410,6 +415,28 @@ export function SimulatorsView() {
   const [activeOsceId, setActiveOsceId] = useState<string>(OSCE_STATIONS[0]?.id ?? "osce-cardio");
   const [osceChecked, setOsceChecked] = useState<Record<string, boolean>>({});
   const [osceSubmitted, setOsceSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (mode === "practica_asignatura") {
+      void ensureSubjectLoaded(selectedSubjectId);
+    } else if (mode === "simulacro_ciclo") {
+      const cycleIds = state.subjects
+        .filter((s) => s.cycle === selectedCycle)
+        .map((s) => s.correlative);
+      void ensureSubjectsLoaded(cycleIds);
+    } else if (mode === "especializados") {
+      const spec = SPECIALTY_AREAS.find((a) => a.id === selectedSpecialtyId);
+      if (spec) void ensureSubjectsLoaded(spec.subjectIds);
+    }
+  }, [
+    mode,
+    selectedSubjectId,
+    selectedCycle,
+    selectedSpecialtyId,
+    state.subjects,
+    ensureSubjectLoaded,
+    ensureSubjectsLoaded,
+  ]);
 
   useEffect(() => {
     if (!sessionActive || submitted) return;
@@ -569,7 +596,7 @@ export function SimulatorsView() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="teal">Simuladores UES</Badge>
+              <Badge variant="teal">Simuladores Med8ES</Badge>
               <Badge variant="neutral">Opción múltiple (6 opciones A–F)</Badge>
               <Badge variant="recuperacion">V/F · Respuesta corta · Casos · OSCE</Badge>
             </div>
@@ -873,9 +900,9 @@ export function SimulatorsView() {
                   onChange={(e) => setSelectedCycle(Number(e.target.value))}
                   className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"
                 >
-                  {UES_CYCLES.map((c) => (
+                  {MED8ES_CYCLES.map((c) => (
                     <option key={c.number} value={c.number}>
-                      Ciclo {c.roman} — Año {c.year}
+                      {getStageForYear(c.year).name} · Ciclo {c.roman} — Año {c.year}
                     </option>
                   ))}
                 </select>

@@ -1,5 +1,5 @@
-import { UES_STUDY_PLAN } from "@/data/ues-pensum";
-import type { Subject, SubjectStatus } from "@/types/portal";
+import { CAREER_STAGES, MED8ES_STUDY_PLAN } from "@/data/med8es-pensum";
+import type { CareerStageId, Subject, SubjectStatus } from "@/types/portal";
 
 export interface DagValidationResult {
   valid: boolean;
@@ -36,6 +36,18 @@ export interface CycleProgressSummary {
   earnedUv: number;
   totalUv: number;
   completionPercentage: number;
+}
+
+export interface StageProgressSummary {
+  id: CareerStageId;
+  name: string;
+  years: number[];
+  totalSubjects: number;
+  approvedSubjects: number;
+  earnedUv: number;
+  totalUv: number;
+  completionPercentage: number;
+  unlocked: boolean;
 }
 
 /**
@@ -280,8 +292,8 @@ export function calculateCum(
   subjects: Subject[],
   statuses: Record<number, SubjectStatus>,
   grades: Record<number, number>,
-  minPassingGrade: number = UES_STUDY_PLAN.minPassingGrade,
-  minCum: number = UES_STUDY_PLAN.minCum
+  minPassingGrade: number = MED8ES_STUDY_PLAN.minPassingGrade,
+  minCum: number = MED8ES_STUDY_PLAN.minCum
 ): CumSummary {
   let totalMeritUnits = 0;
   let gradedUv = 0;
@@ -378,4 +390,76 @@ export function isInternadoUnlocked(
   return internadoSubjects.every((subject) =>
     subject.prerequisites.every((prereqId) => statuses[prereqId] === "aprobada")
   );
+}
+
+/**
+ * Checks whether Year 8 "Servicio social" is unlocked.
+ * Requires all Internado Rotatorio subjects (#50-#55) to be "aprobada".
+ */
+export function isServicioSocialUnlocked(
+  subjects: Subject[],
+  statuses: Record<number, SubjectStatus>
+): boolean {
+  const internadoSubjects = subjects.filter((s) => s.isInternado || s.correlative >= 50);
+  if (internadoSubjects.length === 0) return false;
+
+  return internadoSubjects.every((subject) => statuses[subject.correlative] === "aprobada");
+}
+
+/**
+ * Calculates progress grouped by the 4 career stages:
+ * Preclínica (Y1-3), Externado (Y4-6), Internado (Y7), Servicio social (Y8).
+ */
+export function calculateStageProgress(
+  subjects: Subject[],
+  statuses: Record<number, SubjectStatus>
+): StageProgressSummary[] {
+  const internadoUnlocked = isInternadoUnlocked(subjects, statuses);
+  const servicioSocialUnlocked = isServicioSocialUnlocked(subjects, statuses);
+
+  return CAREER_STAGES.map((stage) => {
+    if (stage.id === "servicio_social") {
+      return {
+        id: stage.id,
+        name: stage.name,
+        years: stage.years,
+        totalSubjects: 0,
+        approvedSubjects: 0,
+        earnedUv: 0,
+        totalUv: 0,
+        completionPercentage: 0,
+        unlocked: servicioSocialUnlocked,
+      };
+    }
+
+    const stageSubjects = subjects.filter((s) => stage.years.includes(s.year));
+    const totalSubjects = stageSubjects.length;
+    const approvedSubjects = stageSubjects.filter(
+      (s) => statuses[s.correlative] === "aprobada"
+    ).length;
+    const totalUv = stageSubjects.reduce((sum, s) => sum + s.uv, 0);
+    const earnedUv = stageSubjects
+      .filter((s) => statuses[s.correlative] === "aprobada")
+      .reduce((sum, s) => sum + s.uv, 0);
+
+    let unlocked = true;
+    if (stage.id === "externado") {
+      unlocked = stageSubjects.some((s) => statuses[s.correlative] !== "bloqueada");
+    } else if (stage.id === "internado") {
+      unlocked = internadoUnlocked;
+    }
+
+    return {
+      id: stage.id,
+      name: stage.name,
+      years: stage.years,
+      totalSubjects,
+      approvedSubjects,
+      earnedUv,
+      totalUv,
+      completionPercentage:
+        totalUv > 0 ? Math.round((earnedUv / totalUv) * 10000) / 100 : 0,
+      unlocked,
+    };
+  });
 }

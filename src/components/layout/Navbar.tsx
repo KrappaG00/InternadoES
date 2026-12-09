@@ -59,11 +59,11 @@ export function Navbar() {
               aria-hidden="true"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-xs font-extrabold text-white shadow-xs dark:bg-teal-600"
             >
-              UES
+              M8
             </span>
             <span className="flex flex-col">
               <span className="text-sm font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-base">
-                Portal Medicina UES
+                Med8ES
               </span>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300">
                 Plan D00101 · 2025

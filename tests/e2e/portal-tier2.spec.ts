@@ -5,7 +5,7 @@ import {
 } from "./helpers/opaque";
 import { PORTAL_ROUTES } from "./helpers/portal";
 
-test.describe("UES Portal Tier 2 — Boundary & Corner Cases (Opaque-Box)", () => {
+test.describe("Med8ES Portal Tier 2 — Boundary & Corner Cases (Opaque-Box)", () => {
   test("P2-MALLA-01: Prerequisite locking blocks dependent subjects until prerequisites are approved", async ({
     page,
   }) => {
