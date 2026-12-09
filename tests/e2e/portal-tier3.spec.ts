@@ -22,7 +22,7 @@ test.describe("Med8ES Portal Tier 3 — Cross-Feature Combinations (Opaque-Box)"
       }
     }
 
-    // Verify at least one subject shows aprobada and/or UV progress increased
+    // Verify at least one subject shows aprobada
     await expect(page.getByText(/aprobada/i).first()).toBeVisible();
 
     // 2. Navigate to /asignatura/1 via in-app link (preserves in-memory PortalProvider state)
@@ -71,7 +71,7 @@ test.describe("Med8ES Portal Tier 3 — Cross-Feature Combinations (Opaque-Box)"
       .first()
       .click();
     await expect(page).toHaveURL(/\/progreso/);
-    await expect(page.getByText(/CUM/i).first()).toBeVisible();
+    await expect(page.getByText(/Asignaturas Aprobadas/i).first()).toBeVisible();
 
     // 5. Navigate to /planificador via Navbar
     await openMobileMenuIfPresent(page);

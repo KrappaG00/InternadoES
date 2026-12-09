@@ -1,31 +1,31 @@
-import type { CareerStage, Cycle, StudyPlan, Subject } from "@/types/portal";
+import type { CareerStage, StudyPlan, Subject } from "@/types/portal";
 
 const STAGE_PRECLINICA: CareerStage = {
   id: "preclinica",
   name: "Preclínica",
   years: [1, 2, 3],
-  description: "Ciencias básicas y preclínicas (Años 1–3 · Ciclos I–VI)",
+  description: "Ciencias básicas y preclínicas (Años 1–3)",
 };
 
 const STAGE_EXTERNADO: CareerStage = {
   id: "externado",
   name: "Externado",
   years: [4, 5, 6],
-  description: "Ciencias clínicas y rotaciones hospitalarias (Años 4–6 · Ciclos VII–XII)",
+  description: "Ciencias clínicas y rotaciones hospitalarias (Años 4–6)",
 };
 
 const STAGE_INTERNADO: CareerStage = {
   id: "internado",
   name: "Internado",
   years: [7],
-  description: "Internado Rotatorio (Año 7 · Ciclos XIII–XIV)",
+  description: "Internado Rotatorio (Año 7)",
 };
 
 const STAGE_SERVICIO_SOCIAL: CareerStage = {
   id: "servicio_social",
   name: "Servicio social",
   years: [8],
-  description: "Año de Servicio Social obligatorio (Año 8 · posterior al Internado Rotatorio)",
+  description: "Año de Servicio Social obligatorio (posterior al Internado Rotatorio)",
 };
 
 export const CAREER_STAGES: CareerStage[] = [
@@ -43,35 +43,6 @@ export function getStageForYear(year: number): CareerStage {
   if (year === 7) return STAGE_INTERNADO;
   return STAGE_SERVICIO_SOCIAL;
 }
-
-export const MED8ES_CYCLES: Cycle[] = [
-  { number: 1, roman: "I", year: 1, name: "Ciclo I (Año 1)", isInternado: false },
-  { number: 2, roman: "II", year: 1, name: "Ciclo II (Año 1)", isInternado: false },
-  { number: 3, roman: "III", year: 2, name: "Ciclo III (Año 2)", isInternado: false },
-  { number: 4, roman: "IV", year: 2, name: "Ciclo IV (Año 2)", isInternado: false },
-  { number: 5, roman: "V", year: 3, name: "Ciclo V (Año 3)", isInternado: false },
-  { number: 6, roman: "VI", year: 3, name: "Ciclo VI (Año 3)", isInternado: false },
-  { number: 7, roman: "VII", year: 4, name: "Ciclo VII (Año 4)", isInternado: false },
-  { number: 8, roman: "VIII", year: 4, name: "Ciclo VIII (Año 4)", isInternado: false },
-  { number: 9, roman: "IX", year: 5, name: "Ciclo IX (Año 5)", isInternado: false },
-  { number: 10, roman: "X", year: 5, name: "Ciclo X (Año 5)", isInternado: false },
-  { number: 11, roman: "XI", year: 6, name: "Ciclo XI (Año 6)", isInternado: false },
-  { number: 12, roman: "XII", year: 6, name: "Ciclo XII (Año 6)", isInternado: false },
-  {
-    number: 13,
-    roman: "XIII",
-    year: 7,
-    name: "Ciclo XIII — Internado Rotatorio (Año 7)",
-    isInternado: true,
-  },
-  {
-    number: 14,
-    roman: "XIV",
-    year: 7,
-    name: "Ciclo XIV — Internado Rotatorio (Año 7)",
-    isInternado: true,
-  },
-];
 
 export const MED8ES_SUBJECTS: Subject[] = [
   // Año 1 — Ciclo I
@@ -625,7 +596,7 @@ export const MED8ES_SUBJECTS: Subject[] = [
     prerequisites: [42, 43, 44, 45],
     prerequisiteNote: "GYO7201, PED7201, PSI7101, MEL7101",
   },
-  // Año 7 — Ciclos XIII y XIV (Internado Rotatorio)
+  // Año 7 — Internado Rotatorio
   {
     correlative: 50,
     code: "CPE7101",
@@ -701,26 +672,7 @@ export const MED8ES_SUBJECTS: Subject[] = [
 ];
 
 export const MED8ES_STUDY_PLAN: StudyPlan = {
-  university: "Universidad de El Salvador",
-  faculty: "Facultad de Medicina",
   career: "Doctorado en Medicina",
-  code: "D00101",
-  planYear: 2025,
-  modality: "Presencial",
-  totalSubjects: 55,
-  totalUv: 306,
-  academicCredits: 490,
-  minPassingGrade: 6.0,
-  minCum: 7.0,
-  totalCycles: 14,
-  totalYears: 7,
-  socialServiceYears: 1,
-  internadoCycles: [13, 14],
-  degreeTitle: "Doctor(a) en Medicina",
-  approvalAgreement:
-    "Aprobado según Acuerdo de Consejo Superior Universitario, Sesión Ordinaria N° 047-2023-2025 (V-1.3), de fecha 30 de enero de 2025.",
-  officialStampDate: "07 AGO 2025",
-  cycles: MED8ES_CYCLES,
   subjects: MED8ES_SUBJECTS,
 };
 

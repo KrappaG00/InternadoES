@@ -215,7 +215,7 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
               <Badge variant="teal">{getStageForYear(subject.year).name}</Badge>
               <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>
               {subject.isInternado && (
-                <Badge variant="alerta">Internado Rotatorio (Ciclos XIII–XIV)</Badge>
+                <Badge variant="alerta">Internado Rotatorio</Badge>
               )}
               {subject.porValidar && (
                 <Badge variant="neutral">Correlativo por validar</Badge>
@@ -229,8 +229,7 @@ export function SubjectWorkspace({ subjectId }: { subjectId: number }) {
               {subject.name}
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Ciclo {subject.cycleLabel ?? subject.cycle} (Año {subject.year}) •{" "}
-              <strong>{subject.uv} UV</strong> • Prerrequisitos:{" "}
+              {getStageForYear(subject.year).name} • Prerrequisitos:{" "}
               {subject.prerequisiteNote ??
                 (subject.prerequisites.length > 0
                   ? subject.prerequisites.join(", ")

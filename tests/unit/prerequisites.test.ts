@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { MED8ES_SUBJECTS } from "@/data/med8es-pensum";
 import {
-  calculateCum,
-  calculateCycleProgress,
   calculateStageProgress,
-  calculateUvProgress,
+  calculateSubjectProgress,
   computeSubjectStatuses,
   getBlockingPrerequisites,
   isInternadoUnlocked,
@@ -15,7 +13,7 @@ import {
 import { getInternadoSimulatorPath } from "@/lib/routes";
 import type { Subject, SubjectStatus } from "@/types/portal";
 
-describe("Prerequisite Engine, UV/CUM Calculator & Internado Route Helper", () => {
+describe("Prerequisite Engine, Stage Progress & Internado Route Helper", () => {
   const originalEnvPath = process.env.NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH;
 
   afterEach(() => {
@@ -82,46 +80,17 @@ describe("Prerequisite Engine, UV/CUM Calculator & Internado Route Helper", () =
     expect(result.errors.length).toBeGreaterThan(0);
   });
 
-  it("calculates earned, in-progress, and remaining UV accurately", () => {
+  it("calculates approved, in-progress, blocked, and not-started subject progress accurately", () => {
     const statuses = computeSubjectStatuses(MED8ES_SUBJECTS, {
-      1: "aprobada", // 4 UV
-      2: "aprobada", // 4 UV
-      3: "en_curso", // 5 UV
+      1: "aprobada",
+      2: "aprobada",
+      3: "en_curso",
     });
-    const uv = calculateUvProgress(MED8ES_SUBJECTS, statuses);
-    expect(uv.earnedUv).toBe(8);
-    expect(uv.inProgressUv).toBe(5);
-    expect(uv.totalUv).toBe(306);
-    expect(uv.remainingUv).toBe(298);
-    expect(uv.approvedSubjects).toBe(2);
-    expect(uv.inProgressSubjects).toBe(1);
-  });
-
-  it("calculates weighted CUM by UV and compares against min grade 6.0 and min CUM 7.0", () => {
-    const statuses = computeSubjectStatuses(MED8ES_SUBJECTS, {
-      1: "aprobada", // 4 UV
-      2: "aprobada", // 4 UV
-      3: "aprobada", // 5 UV
-    });
-    const grades: Record<number, number> = {
-      1: 8.0, // 32
-      2: 7.0, // 28
-      3: 6.0, // 30 -> sum = 90 / 13 = 6.92
-    };
-    const cumLow = calculateCum(MED8ES_SUBJECTS, statuses, grades);
-    expect(cumLow.gradedUv).toBe(13);
-    expect(cumLow.cum).toBe(6.92);
-    expect(cumLow.meetsMinCum).toBe(false);
-    expect(cumLow.passingCount).toBe(3);
-    expect(cumLow.failingCount).toBe(0);
-
-    const cumHigh = calculateCum(MED8ES_SUBJECTS, statuses, {
-      1: 8.5, // 34
-      2: 8.0, // 32
-      3: 7.5, // 37.5 -> sum = 103.5 / 13 = 7.96
-    });
-    expect(cumHigh.cum).toBe(7.96);
-    expect(cumHigh.meetsMinCum).toBe(true);
+    const progress = calculateSubjectProgress(MED8ES_SUBJECTS, statuses);
+    expect(progress.approvedSubjects).toBe(2);
+    expect(progress.inProgressSubjects).toBe(1);
+    expect(progress.totalSubjects).toBe(55);
+    expect(progress.completionPercentage).toBeCloseTo((2 / 55) * 100, 1);
   });
 
   it("checks Internado Rotatorio unlock when subjects 46-49 are aprobada", () => {
@@ -138,9 +107,6 @@ describe("Prerequisite Engine, UV/CUM Calculator & Internado Route Helper", () =
     expect(isInternadoUnlocked(MED8ES_SUBJECTS, fullResolved)).toBe(true);
     expect(fullResolved[50]).toBe("no_iniciada");
     expect(fullResolved[55]).toBe("no_iniciada");
-
-    const cycles = calculateCycleProgress(MED8ES_SUBJECTS, fullResolved);
-    expect(cycles.length).toBeGreaterThanOrEqual(13);
   });
 
   it("resolves getInternadoSimulatorPath() from env var with '/simulador' fallback", () => {
@@ -149,40 +115,6 @@ describe("Prerequisite Engine, UV/CUM Calculator & Internado Route Helper", () =
 
     process.env.NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH = "/custom-simulador";
     expect(getInternadoSimulatorPath()).toBe("/custom-simulador");
-  });
-
-  it("excludes bloqueada subjects from calculateCum even when stale grades exist", () => {
-    const directLockedCum = calculateCum(
-      MED8ES_SUBJECTS,
-      { 50: "bloqueada" },
-      { 50: 9.0 }
-    );
-    expect(directLockedCum.gradedSubjectsCount).toBe(0);
-    expect(directLockedCum.gradedUv).toBe(0);
-    expect(directLockedCum.cum).toBe(0);
-    expect(directLockedCum.passingCount).toBe(0);
-    expect(directLockedCum.failingCount).toBe(0);
-    expect(directLockedCum.meetsMinCum).toBe(false);
-
-    // Subject 5 (4 UV) depends on 1 (4 UV) and 2 (4 UV).
-    // Revoking #1 re-locks #5 to "bloqueada" and must exclude #5's stale grade from CUM.
-    const statusesAfterRevoke = computeSubjectStatuses(MED8ES_SUBJECTS, {
-      1: "no_iniciada",
-      2: "aprobada",
-      5: "aprobada",
-    });
-    expect(statusesAfterRevoke[5]).toBe("bloqueada");
-
-    const cumAfterRevoke = calculateCum(MED8ES_SUBJECTS, statusesAfterRevoke, {
-      2: 8.0,
-      5: 5.0, // stale failing grade on now-locked subject
-    });
-    expect(cumAfterRevoke.gradedSubjectsCount).toBe(1);
-    expect(cumAfterRevoke.gradedUv).toBe(4);
-    expect(cumAfterRevoke.cum).toBe(8.0);
-    expect(cumAfterRevoke.passingCount).toBe(1);
-    expect(cumAfterRevoke.failingCount).toBe(0);
-    expect(cumAfterRevoke.meetsMinCum).toBe(true);
   });
 
   it("returns false for unrecognized subjectId in isSubjectUnlocked", () => {
@@ -250,7 +182,6 @@ describe("Prerequisite Engine, UV/CUM Calculator & Internado Route Helper", () =
     expect(externado.totalSubjects).toBe(25);
     expect(internado.totalSubjects).toBe(6);
     expect(servicioSocial.totalSubjects).toBe(0);
-    expect(preclinica.totalUv + externado.totalUv + internado.totalUv).toBe(306);
     expect(preclinica.unlocked).toBe(true);
     expect(externado.unlocked).toBe(false);
     expect(internado.unlocked).toBe(false);

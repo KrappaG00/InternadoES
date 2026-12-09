@@ -3,11 +3,12 @@
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { MED8ES_CYCLES, getStageForYear } from "@/data/med8es-pensum";
+import { CAREER_STAGES, getStageForYear } from "@/data/med8es-pensum";
 import { usePortal } from "@/lib/portal/store";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 import {
   OPTION_LETTERS,
+  type CareerStageId,
   type DifficultyLevel,
   type OptionLetter,
   type PortalQuestion,
@@ -16,7 +17,7 @@ import {
 type SimulatorMode =
   | "practica_asignatura"
   | "examen_cronometrado"
-  | "simulacro_ciclo"
+  | "simulacro_etapa"
   | "casos_ramificados"
   | "osce"
   | "especializados";
@@ -34,7 +35,7 @@ const SIMULATOR_MODES: ModeMeta[] = [
   {
     id: "practica_asignatura",
     label: "Práctica por asignatura",
-    description: "Evalúa cualquiera de las 55 asignaturas del Plan D00101.",
+    description: "Evalúa cualquiera de las asignaturas de Doctorado en Medicina.",
   },
   {
     id: "examen_cronometrado",
@@ -42,9 +43,9 @@ const SIMULATOR_MODES: ModeMeta[] = [
     description: "Sesión con temporizador activo y registro de desempeño.",
   },
   {
-    id: "simulacro_ciclo",
-    label: "Simulacro global por ciclo",
-    description: "Integra preguntas de todas las asignaturas de un ciclo (I–XIV).",
+    id: "simulacro_etapa",
+    label: "Simulacro global por etapa",
+    description: "Integra preguntas de las asignaturas de una etapa (Preclínica, Externado, Internado).",
   },
   {
     id: "casos_ramificados",
@@ -391,7 +392,7 @@ export function SimulatorsView() {
 
   const [mode, setMode] = useState<SimulatorMode>("practica_asignatura");
   const [selectedSubjectId, setSelectedSubjectId] = useState<number>(1);
-  const [selectedCycle, setSelectedCycle] = useState<number>(1);
+  const [selectedStage, setSelectedStage] = useState<CareerStageId>("preclinica");
   const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<string>("anatomia");
   const [questionFormat, setQuestionFormat] = useState<QuestionFormat>("mixto");
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyLevel | "all">("all");
@@ -419,11 +420,11 @@ export function SimulatorsView() {
   useEffect(() => {
     if (mode === "practica_asignatura") {
       void ensureSubjectLoaded(selectedSubjectId);
-    } else if (mode === "simulacro_ciclo") {
-      const cycleIds = state.subjects
-        .filter((s) => s.cycle === selectedCycle)
+    } else if (mode === "simulacro_etapa") {
+      const stageIds = state.subjects
+        .filter((s) => getStageForYear(s.year).id === selectedStage)
         .map((s) => s.correlative);
-      void ensureSubjectsLoaded(cycleIds);
+      void ensureSubjectsLoaded(stageIds);
     } else if (mode === "especializados") {
       const spec = SPECIALTY_AREAS.find((a) => a.id === selectedSpecialtyId);
       if (spec) void ensureSubjectsLoaded(spec.subjectIds);
@@ -431,7 +432,7 @@ export function SimulatorsView() {
   }, [
     mode,
     selectedSubjectId,
-    selectedCycle,
+    selectedStage,
     selectedSpecialtyId,
     state.subjects,
     ensureSubjectLoaded,
@@ -458,10 +459,10 @@ export function SimulatorsView() {
     let targetSubjectIds: Set<number>;
     if (mode === "practica_asignatura") {
       targetSubjectIds = new Set([selectedSubjectId]);
-    } else if (mode === "simulacro_ciclo") {
+    } else if (mode === "simulacro_etapa") {
       targetSubjectIds = new Set(
         state.subjects
-          .filter((s) => s.cycle === selectedCycle)
+          .filter((s) => getStageForYear(s.year).id === selectedStage)
           .map((s) => s.correlative)
       );
     } else if (mode === "especializados") {
@@ -549,7 +550,7 @@ export function SimulatorsView() {
     recordSimulatorAttempt({
       id: `sim-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       subjectId: mode === "practica_asignatura" ? selectedSubjectId : undefined,
-      cycle: mode === "simulacro_ciclo" ? selectedCycle : undefined,
+      stageId: mode === "simulacro_etapa" ? selectedStage : undefined,
       mode,
       totalQuestions: sessionItems.length,
       correctCount,
@@ -886,23 +887,23 @@ export function SimulatorsView() {
               </div>
             )}
 
-            {mode === "simulacro_ciclo" && (
+            {mode === "simulacro_etapa" && (
               <div>
                 <label
                   htmlFor="sim-cycle"
                   className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300"
                 >
-                  Ciclo (I–XIV)
+                  Etapa
                 </label>
                 <select
                   id="sim-cycle"
-                  value={selectedCycle}
-                  onChange={(e) => setSelectedCycle(Number(e.target.value))}
+                  value={selectedStage}
+                  onChange={(e) => setSelectedStage(e.target.value as CareerStageId)}
                   className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"
                 >
-                  {MED8ES_CYCLES.map((c) => (
-                    <option key={c.number} value={c.number}>
-                      {getStageForYear(c.year).name} · Ciclo {c.roman} — Año {c.year}
+                  {CAREER_STAGES.filter((st) => st.id !== "servicio_social").map((st) => (
+                    <option key={st.id} value={st.id}>
+                      {st.name}
                     </option>
                   ))}
                 </select>

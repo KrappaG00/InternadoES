@@ -164,17 +164,24 @@ describe("Client-side Importers & Pre-validators (src/lib/portal/importers.ts)",
     expect(res.errors).toHaveLength(1);
   });
 
-  it("importCurriculumJsonOrCsv accepts valid 55-subject / 306 UV D00101 schema and rejects incomplete curriculum", () => {
+  it("importCurriculumJsonOrCsv accepts valid subject schema and rejects empty or cyclic curriculum", () => {
     const validRes = importCurriculumJsonOrCsv(JSON.stringify(MED8ES_SUBJECTS));
     expect(validRes.valid).toBe(true);
     expect(validRes.subjects).toHaveLength(55);
     expect(validRes.errors).toHaveLength(0);
 
-    const invalidRes = importCurriculumJsonOrCsv(
-      JSON.stringify(MED8ES_SUBJECTS.slice(0, 10))
+    const emptyRes = importCurriculumJsonOrCsv("[]");
+    expect(emptyRes.valid).toBe(false);
+    expect(emptyRes.errors.length).toBeGreaterThan(0);
+
+    const cyclicRes = importCurriculumJsonOrCsv(
+      JSON.stringify([
+        { correlative: 1, code: "A101", name: "A", uv: 4, cycle: 1, year: 1, prerequisites: [2] },
+        { correlative: 2, code: "B101", name: "B", uv: 4, cycle: 1, year: 1, prerequisites: [1] },
+      ])
     );
-    expect(invalidRes.valid).toBe(false);
-    expect(invalidRes.errors.some((e) => /55 asignaturas/i.test(e))).toBe(true);
+    expect(cyclicRes.valid).toBe(false);
+    expect(cyclicRes.errors.some((e) => /ciclo/i.test(e))).toBe(true);
   });
 
   it("importTheoryMarkdown preserves chapters, subchapters (#, ##, ###) and extracts references", () => {

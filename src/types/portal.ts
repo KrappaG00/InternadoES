@@ -33,7 +33,7 @@ export const ReviewStatusSchema = z.enum(REVIEW_STATUSES);
 export type ReviewStatus = z.infer<typeof ReviewStatusSchema>;
 
 // ============================================================================
-// Career Stages, Study Plan, Cycles & Subjects (D00101 2025)
+// Career Stages & Subjects (Doctorado en Medicina)
 // ============================================================================
 
 export const CAREER_STAGE_IDS = [
@@ -78,25 +78,7 @@ export const SubjectSchema = z.object({
 export type Subject = z.infer<typeof SubjectSchema>;
 
 export const StudyPlanSchema = z.object({
-  university: z.string().min(1),
-  faculty: z.string().min(1),
   career: z.string().min(1),
-  code: z.string().min(1),
-  planYear: z.number().int(),
-  modality: z.string().min(1),
-  totalSubjects: z.number().int().positive(),
-  totalUv: z.number().int().positive(),
-  academicCredits: z.number().int().positive(),
-  minPassingGrade: z.number().positive(),
-  minCum: z.number().positive(),
-  totalCycles: z.number().int().positive(),
-  totalYears: z.number().int().positive(),
-  socialServiceYears: z.number().int().positive(),
-  internadoCycles: z.array(z.number().int()),
-  degreeTitle: z.string().min(1),
-  approvalAgreement: z.string().min(1),
-  officialStampDate: z.string().min(1),
-  cycles: z.array(CycleSchema),
   subjects: z.array(SubjectSchema),
 });
 export type StudyPlan = z.infer<typeof StudyPlanSchema>;
@@ -335,6 +317,7 @@ export type PortalQuestion = z.infer<typeof PortalQuestionSchema>;
 export const SimulatorAttemptSchema = z.object({
   id: z.string().min(1),
   subjectId: z.number().int().min(1).max(55).optional(),
+  stageId: CareerStageIdSchema.optional(),
   cycle: z.number().int().min(1).max(14).optional(),
   mode: z.string().min(1),
   totalQuestions: z.number().int().min(1),
@@ -368,6 +351,7 @@ export const StudyPlanGoalSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   subjectId: z.number().int().min(1).max(55).optional(),
+  stageId: CareerStageIdSchema.optional(),
   cycle: z.number().int().min(1).max(14).optional(),
   targetDate: z.string().optional(),
   targetHours: z.number().min(0).optional(),

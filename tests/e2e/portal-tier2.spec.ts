@@ -66,6 +66,11 @@ test.describe("Med8ES Portal Tier 2 — Boundary & Corner Cases (Opaque-Box)", (
     const guards = attachOpaqueGuards(page);
     await page.goto("/admin");
 
+    const subjectSelect = page.locator("#admin-subject-select");
+    if (await subjectSelect.isVisible().catch(() => false)) {
+      await subjectSelect.selectOption("2");
+    }
+
     const gateTab = page
       .getByRole("tab", { name: /completitud|mínimos|calidad|estado/i })
       .or(page.getByRole("button", { name: /completitud|mínimos|calidad|estado/i }))

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MED8ES_SUBJECTS, SUBJECT_CONTENT_MINIMUMS } from "../src/data/med8es-pensum";
+import { MED8ES_SUBJECTS, SUBJECT_CONTENT_MINIMUMS, getStageForYear } from "../src/data/med8es-pensum";
 import {
   MED8ES_SAMPLE_CHAPTERS,
   MED8ES_SAMPLE_CITATIONS,
@@ -140,13 +140,14 @@ function generateTheoryChunk(subject: Subject): CompactTheoryChunk {
         ? seedChapters[0].title
         : `Unidad ${chIdx + 1}: ${topicA} y ${topicB}`;
 
+    const stage = getStageForYear(subject.year);
     const sections: string[] = [];
     sections.push(`# ${chTitle}\n`);
     sections.push(
       `## Introducción y relevancia clínica en ${subject.name} (${subject.code})\n`
     );
     sections.push(
-      `En el marco del Doctorado en Medicina (Plan D00101 2025, Ciclo ${subject.cycleLabel ?? subject.cycle}, Año ${subject.year}, ${subject.uv} UV), el dominio de **${topicA}** y **${topicB}** constituye un pilar formativo indispensable ${inTextCite}. Esta unidad desarrolla los fundamentos teóricos, mecanismos cuantitativos, correlaciones fisiopatológicas y aplicaciones clínicas orientadas a la práctica médica integral.\n`
+      `En el marco del Doctorado en Medicina (etapa ${stage.name}), el dominio de **${topicA}** y **${topicB}** constituye un pilar formativo indispensable ${inTextCite}. Esta unidad desarrolla los fundamentos teóricos, mecanismos cuantitativos, correlaciones fisiopatológicas y aplicaciones clínicas orientadas a la práctica médica integral.\n`
     );
 
     let currentWords = countWords(sections.join("\n"));
@@ -179,7 +180,7 @@ function generateTheoryChunk(subject: Subject): CompactTheoryChunk {
         `Correlacionar ${topicB} con la toma de decisiones clínicas en ${subject.code}.`,
       ],
       development: `Desarrollo completo en formato Markdown (${wordCount} palabras) con citas ${inTextCite}.`,
-      keyConcepts: [topicA, topicB, `${subject.code} — Ciclo ${subject.cycle}`],
+      keyConcepts: [topicA, topicB, `${subject.code} — ${stage.name}`],
       clinicalExamples: [
         `Caso integrador de ${topicA} en el contexto de ${subject.name}.`,
       ],
@@ -400,7 +401,7 @@ function generateFlashcardChunk(
       y: cardType,
       f: front,
       b: back,
-      g: [subject.code, `ciclo-${subject.cycle}`],
+      g: [subject.code, getStageForYear(subject.year).id],
       d: diff,
       src: refSource,
       r: "validado",

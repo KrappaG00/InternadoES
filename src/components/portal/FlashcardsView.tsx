@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { SUBJECT_CONTENT_MINIMUMS, MED8ES_CYCLES, getStageForYear } from "@/data/med8es-pensum";
+import { SUBJECT_CONTENT_MINIMUMS, CAREER_STAGES, getStageForYear } from "@/data/med8es-pensum";
 import { usePortal } from "@/lib/portal/store";
 import {
   detectDuplicateFlashcards,
@@ -17,6 +17,7 @@ import {
   type Sm2Quality,
 } from "@/lib/portal/srs";
 import type {
+  CareerStageId,
   DifficultyLevel,
   Flashcard,
   FlashcardType,
@@ -79,7 +80,7 @@ export function FlashcardsView() {
   } = usePortal();
 
   const [activeTab, setActiveTab] = useState<ViewTab>("estudiar");
-  const [selectedCycle, setSelectedCycle] = useState<number | "all">("all");
+  const [selectedStage, setSelectedStage] = useState<CareerStageId | "all">("all");
   const [selectedSubject, setSelectedSubject] = useState<number | "all">("all");
   const [selectedType, setSelectedType] = useState<FlashcardType | "all">("all");
   const [algorithm, setAlgorithm] = useState<SrsAlgorithm>("sm2");
@@ -122,17 +123,17 @@ export function FlashcardsView() {
   useEffect(() => {
     if (selectedSubject !== "all") {
       void ensureSubjectLoaded(selectedSubject);
-    } else if (selectedCycle !== "all") {
-      const cycleIds = state.subjects
-        .filter((s) => s.cycle === selectedCycle)
+    } else if (selectedStage !== "all") {
+      const stageIds = state.subjects
+        .filter((s) => getStageForYear(s.year).id === selectedStage)
         .map((s) => s.correlative);
-      void ensureSubjectsLoaded(cycleIds);
+      void ensureSubjectsLoaded(stageIds);
     } else {
       void ensureSubjectLoaded(1);
     }
   }, [
     selectedSubject,
-    selectedCycle,
+    selectedStage,
     state.subjects,
     ensureSubjectLoaded,
     ensureSubjectsLoaded,
@@ -160,7 +161,7 @@ export function FlashcardsView() {
 
     return state.flashcards.filter((card) => {
       const subj = subjectMap.get(card.subjectId);
-      if (selectedCycle !== "all" && subj?.cycle !== selectedCycle) {
+      if (selectedStage !== "all" && (!subj || getStageForYear(subj.year).id !== selectedStage)) {
         return false;
       }
       if (selectedSubject !== "all" && card.subjectId !== selectedSubject) {
@@ -184,7 +185,7 @@ export function FlashcardsView() {
   }, [
     state.flashcards,
     subjectMap,
-    selectedCycle,
+    selectedStage,
     selectedSubject,
     selectedType,
     dueOnly,
@@ -515,7 +516,7 @@ export function FlashcardsView() {
               Flashcards Médicas Med8ES (SM-2 / FSRS)
             </h1>
             <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-              Estudia mazos por asignatura y ciclo con algoritmos SM-2 o FSRS,
+              Estudia mazos por asignatura y etapa con algoritmos SM-2 o FSRS,
               detección automática de duplicados e importación/exportación CSV y JSON.
             </p>
           </div>
@@ -689,23 +690,23 @@ export function FlashcardsView() {
             htmlFor="flash-filter-cycle"
             className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300"
           >
-            Ciclo (I–XIV)
+            Etapa
           </label>
           <select
             id="flash-filter-cycle"
-            value={selectedCycle}
+            value={selectedStage}
             onChange={(e) => {
               const val = e.target.value;
-              setSelectedCycle(val === "all" ? "all" : Number(val));
+              setSelectedStage(val === "all" ? "all" : (val as CareerStageId));
               setCardIndex(0);
               setIsRevealed(false);
             }}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
-            <option value="all">Todos los ciclos</option>
-            {MED8ES_CYCLES.map((c) => (
-              <option key={c.number} value={c.number}>
-                {getStageForYear(c.year).name} · Ciclo {c.roman} (Año {c.year})
+            <option value="all">Todas las etapas</option>
+            {CAREER_STAGES.filter((st) => st.id !== "servicio_social").map((st) => (
+              <option key={st.id} value={st.id}>
+                {st.name}
               </option>
             ))}
           </select>
@@ -716,7 +717,7 @@ export function FlashcardsView() {
             htmlFor="flash-filter-subject"
             className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300"
           >
-            Asignatura (1–55)
+            Asignatura
           </label>
           <select
             id="flash-filter-subject"
@@ -1002,7 +1003,7 @@ export function FlashcardsView() {
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCycle("all");
+                  setSelectedStage("all");
                   setSelectedSubject("all");
                   setSelectedType("all");
                   setSearchQuery("");

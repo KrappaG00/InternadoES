@@ -44,14 +44,14 @@ test.describe("Med8ES Portal Tier 4 — Real-World Student & Admin Scenarios (Op
     guards.assertAllClean();
   });
 
-  test("P4-SCEN-02: Internado rotation student navigates Cycles XIII-XIV (/internado) -> /simulador -> PDF export", async ({
+  test("P4-SCEN-02: Internado rotation student navigates /internado -> /simulador -> PDF export", async ({
     page,
   }) => {
     const guards = attachOpaqueGuards(page);
 
     await page.goto("/internado");
     await expect(
-      page.getByText(/XIII|XIV|Internado\s+Rotatorio/i).first()
+      page.getByText(/Internado\s+Rotatorio/i).first()
     ).toBeVisible();
 
     const simLink = page.locator('main a[href*="/simulador"]').first();

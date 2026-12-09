@@ -4,12 +4,9 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   CAREER_STAGES,
-  MED8ES_CYCLES,
-  MED8ES_STUDY_PLAN,
   getStageForYear,
 } from "@/data/med8es-pensum";
 import {
-  calculateStageProgress,
   getBlockingPrerequisites,
   isServicioSocialUnlocked,
 } from "@/lib/portal/prerequisites";
@@ -56,19 +53,17 @@ export function MallaView() {
   const {
     state,
     subjectStatuses,
-    uvProgress,
-    cumSummary,
+    subjectProgress,
+    stageProgress,
     internadoUnlocked,
     setSubjectStatus,
-    setSubjectGrade,
     getSubjectContentProgress,
   } = usePortal();
 
   const [query, setQuery] = useState("");
   const [selectedStage, setSelectedStage] = useState<CareerStageId | "all">("all");
-  const [selectedCycle, setSelectedCycle] = useState<number | "all">("all");
   const [selectedStatus, setSelectedStatus] = useState<SubjectStatus | "all">("all");
-  const [viewMode, setViewMode] = useState<"cycles" | "timeline">("cycles");
+  const [viewMode, setViewMode] = useState<"stages" | "timeline">("stages");
 
   const simulatorPath = getInternadoSimulatorPath();
 
@@ -77,10 +72,10 @@ export function MallaView() {
     [state.subjects]
   );
 
-  const stageProgressMap = useMemo(() => {
-    const progress = calculateStageProgress(state.subjects, subjectStatuses);
-    return new Map(progress.map((p) => [p.id, p]));
-  }, [state.subjects, subjectStatuses]);
+  const stageProgressMap = useMemo(
+    () => new Map(stageProgress.map((p) => [p.id, p])),
+    [stageProgress]
+  );
 
   const servicioSocialUnlocked = useMemo(
     () => isServicioSocialUnlocked(state.subjects, subjectStatuses),
@@ -97,15 +92,6 @@ export function MallaView() {
         if (getStageForYear(subject.year).id !== selectedStage) return false;
       }
 
-      if (selectedCycle !== "all") {
-        // Subjects 50-55 span Cycles XIII and XIV
-        if (selectedCycle === 14) {
-          if (!subject.isInternado && subject.cycle !== 14) return false;
-        } else if (subject.cycle !== selectedCycle) {
-          return false;
-        }
-      }
-
       if (!q) return true;
       return (
         normalizeText(subject.code).includes(q) ||
@@ -114,11 +100,11 @@ export function MallaView() {
         String(subject.correlative) === q
       );
     });
-  }, [state.subjects, subjectStatuses, selectedStage, selectedCycle, selectedStatus, query]);
+  }, [state.subjects, subjectStatuses, selectedStage, selectedStatus, query]);
 
   const groupedByStage = useMemo(() => {
     const hasNarrowFilter =
-      query.trim().length > 0 || selectedCycle !== "all" || selectedStatus !== "all";
+      query.trim().length > 0 || selectedStatus !== "all";
 
     return CAREER_STAGES.filter(
       (stage) => selectedStage === "all" || stage.id === selectedStage
@@ -129,42 +115,20 @@ export function MallaView() {
             selectedStage === "servicio_social" || !hasNarrowFilter;
           return {
             stage,
-            years: showSocialService
-              ? [{ year: 8, cyclesInYear: [], totalYearSubjects: 0 }]
-              : [],
+            subjects: [] as Subject[],
             showSocialService,
           };
         }
 
-        const years = stage.years
-          .map((year) => {
-            const cyclesInYear = MED8ES_CYCLES.filter((c) => c.year === year).map(
-              (cycle) => {
-                const subjects =
-                  cycle.number === 14
-                    ? [] // Cycle XIII-XIV Internado subjects are grouped under Cycle XIII-XIV below
-                    : filteredSubjects.filter((s) => s.cycle === cycle.number);
-                return { cycle, subjects };
-              }
-            );
-            const totalYearSubjects = cyclesInYear.reduce(
-              (sum, c) => sum + c.subjects.length,
-              0
-            );
-            return { year, cyclesInYear, totalYearSubjects };
-          })
-          .filter(
-            (y) => y.totalYearSubjects > 0 || (selectedCycle === 14 && y.year === 7)
-          );
-
+        const subjects = filteredSubjects.filter((s) => stage.years.includes(s.year));
         return {
           stage,
-          years,
+          subjects,
           showSocialService: false,
         };
       })
-      .filter((entry) => entry.years.length > 0 || entry.showSocialService);
-  }, [filteredSubjects, selectedStage, selectedCycle, selectedStatus, query]);
+      .filter((entry) => entry.subjects.length > 0 || entry.showSocialService);
+  }, [filteredSubjects, selectedStage, selectedStatus, query]);
 
   const renderSubjectCard = (subject: Subject) => {
     const status = subjectStatuses[subject.correlative] ?? "no_iniciada";
@@ -173,8 +137,8 @@ export function MallaView() {
     const blockingPrereqs = isBlocked
       ? getBlockingPrerequisites(subject.correlative, state.subjects, subjectStatuses)
       : [];
-    const grade = state.subjectGrades[subject.correlative];
     const contentProgress = getSubjectContentProgress(subject.correlative);
+    const stageName = getStageForYear(subject.year).name;
 
     return (
       <article
@@ -188,7 +152,6 @@ export function MallaView() {
               #{subject.correlative} · {subject.code}
             </span>
             <div className="flex items-center gap-1.5">
-              <Badge variant="neutral">{subject.uv} UV</Badge>
               <Badge variant={meta.badge}>{meta.label}</Badge>
             </div>
           </div>
@@ -204,7 +167,7 @@ export function MallaView() {
           </h3>
 
           <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
-            Ciclo {subject.cycleLabel ?? subject.cycle} · Año {subject.year}
+            Etapa: {stageName}
             {subject.porValidar ? " · Por validar" : ""}
           </p>
 
@@ -212,7 +175,7 @@ export function MallaView() {
           <div className="mt-2.5 flex flex-wrap gap-1">
             {subject.prerequisites.length === 0 ? (
               <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                Prerreq: {subject.prerequisiteNote ?? "Bachiller (Br.)"}
+                Prerreq: {subject.prerequisiteNote ?? "Ninguno"}
               </span>
             ) : (
               subject.prerequisites.map((prereqId) => {
@@ -242,63 +205,30 @@ export function MallaView() {
           )}
         </div>
 
-        {/* Interactive Status & Grade Controls */}
+        {/* Interactive Status Controls */}
         <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3 dark:border-slate-800">
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label
-                htmlFor={`status-${subject.correlative}`}
-                className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400"
-              >
-                Estado
-              </label>
-              <select
-                id={`status-${subject.correlative}`}
-                disabled={isBlocked}
-                aria-disabled={isBlocked || undefined}
-                value={status}
-                onChange={(e) =>
-                  setSubjectStatus(subject.correlative, e.target.value as SubjectStatus)
-                }
-                className="mt-0.5 min-h-8 w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-900 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-              >
-                {isBlocked && <option value="bloqueada">Bloqueada</option>}
-                <option value="no_iniciada">No iniciada</option>
-                <option value="en_curso">En curso</option>
-                <option value="aprobada">Aprobada</option>
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor={`grade-${subject.correlative}`}
-                className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400"
-              >
-                Nota (0–10)
-              </label>
-              <input
-                id={`grade-${subject.correlative}`}
-                type="number"
-                min={0}
-                max={10}
-                step={0.1}
-                disabled={isBlocked}
-                value={typeof grade === "number" ? grade : ""}
-                placeholder="6.0+"
-                onChange={(e) => {
-                  const val = e.target.value.trim();
-                  if (val === "") {
-                    setSubjectGrade(subject.correlative, null);
-                  } else {
-                    const parsed = Number(val);
-                    if (!Number.isNaN(parsed)) {
-                      setSubjectGrade(subject.correlative, parsed);
-                    }
-                  }
-                }}
-                className="mt-0.5 min-h-8 w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-900 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-              />
-            </div>
+          <div>
+            <label
+              htmlFor={`status-${subject.correlative}`}
+              className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+            >
+              Estado
+            </label>
+            <select
+              id={`status-${subject.correlative}`}
+              disabled={isBlocked}
+              aria-disabled={isBlocked || undefined}
+              value={status}
+              onChange={(e) =>
+                setSubjectStatus(subject.correlative, e.target.value as SubjectStatus)
+              }
+              className="mt-0.5 min-h-8 w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-900 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            >
+              {isBlocked && <option value="bloqueada">Bloqueada</option>}
+              <option value="no_iniciada">No iniciada</option>
+              <option value="en_curso">En curso</option>
+              <option value="aprobada">Aprobada</option>
+            </select>
           </div>
 
           <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
@@ -326,44 +256,41 @@ export function MallaView() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="teal">
-                Malla Curricular Oficial {MED8ES_STUDY_PLAN.code} · {MED8ES_STUDY_PLAN.planYear}
-              </Badge>
+              <Badge variant="teal">Doctorado en Medicina</Badge>
               <Badge variant="neutral">
-                {MED8ES_STUDY_PLAN.totalSubjects} asignaturas · {MED8ES_STUDY_PLAN.totalUv} UV
+                {subjectProgress.approvedSubjects} / {subjectProgress.totalSubjects} aprobadas
               </Badge>
-              <Badge variant={uvProgress.blockedSubjects > 0 ? "alerta" : "estable"}>
-                {uvProgress.blockedSubjects} bloqueadas
+              <Badge variant={subjectProgress.blockedSubjects > 0 ? "alerta" : "estable"}>
+                {subjectProgress.blockedSubjects} bloqueadas
               </Badge>
             </div>
             <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              Malla Curricular Interactiva (14 Ciclos / 8 Años)
+              Asignaturas — Doctorado en Medicina
             </h1>
             <p className="mt-1 text-xs font-semibold text-teal-800 dark:text-teal-300">
-              7 años académicos + 1 año Servicio Social (8 años) · Preclínica, Externado,
-              Internado y Servicio social
+              Etapas: Preclínica, Externado, Internado y Servicio social
             </p>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-              Avance actual: <strong>{uvProgress.earnedUv} / 306 UV</strong> (
-              {uvProgress.approvedSubjects} / 55 aprobadas) · CUM:{" "}
-              <strong>{cumSummary.cum.toFixed(2)}</strong> (mínimo{" "}
-              {MED8ES_STUDY_PLAN.minCum.toFixed(1)}, nota mínima{" "}
-              {MED8ES_STUDY_PLAN.minPassingGrade.toFixed(1)}).
+              Avance actual:{" "}
+              <strong>
+                {subjectProgress.approvedSubjects} / {subjectProgress.totalSubjects} asignaturas aprobadas
+              </strong>{" "}
+              ({subjectProgress.completionPercentage}%).
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setViewMode("cycles")}
-              aria-pressed={viewMode === "cycles"}
+              onClick={() => setViewMode("stages")}
+              aria-pressed={viewMode === "stages"}
               className={`min-h-10 rounded-xl border px-4 py-2 text-xs font-bold transition ${
-                viewMode === "cycles"
+                viewMode === "stages"
                   ? "border-teal-700 bg-teal-700 text-white dark:border-teal-500 dark:bg-teal-600"
                   : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               }`}
             >
-              Vista por Ciclos (I–XIV)
+              Vista por Etapas
             </button>
             <button
               type="button"
@@ -429,32 +356,6 @@ export function MallaView() {
 
           <div>
             <label
-              htmlFor="malla-cycle-filter"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
-            >
-              Filtrar por ciclo
-            </label>
-            <select
-              id="malla-cycle-filter"
-              value={selectedCycle}
-              onChange={(e) =>
-                setSelectedCycle(
-                  e.target.value === "all" ? "all" : Number(e.target.value)
-                )
-              }
-              className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-            >
-              <option value="all">Todos los ciclos (I–XIV)</option>
-              {MED8ES_CYCLES.map((c) => (
-                <option key={c.number} value={c.number}>
-                  {getStageForYear(c.year).name} · {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label
               htmlFor="malla-status-filter"
               className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
             >
@@ -468,7 +369,7 @@ export function MallaView() {
               }
               className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
-              <option value="all">Todos los estados (55)</option>
+              <option value="all">Todos los estados</option>
               <option value="no_iniciada">No iniciada</option>
               <option value="en_curso">En curso</option>
               <option value="aprobada">Aprobada</option>
@@ -478,7 +379,7 @@ export function MallaView() {
         </div>
       </section>
 
-      {/* Internado Rotatorio Highlight Banner (Cycles XIII-XIV) */}
+      {/* Internado Rotatorio Highlight Banner */}
       <section
         aria-labelledby="malla-internado-banner"
         className="rounded-2xl border border-teal-300 bg-gradient-to-r from-teal-50 via-white to-sky-50 p-5 shadow-xs dark:border-teal-800 dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-900 sm:p-6"
@@ -486,9 +387,9 @@ export function MallaView() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="teal">Ciclos XIII y XIV · Año 7</Badge>
+              <Badge variant="teal">Etapa Internado</Badge>
               <Badge variant={internadoUnlocked ? "estable" : "alerta"}>
-                {internadoUnlocked ? "Desbloqueado" : "Bloqueado hasta aprobar Año 6"}
+                {internadoUnlocked ? "Desbloqueado" : "Bloqueado hasta aprobar Externado"}
               </Badge>
             </div>
             <h2
@@ -521,7 +422,7 @@ export function MallaView() {
         </div>
       </section>
 
-      {/* Main Content: Cycles View or Timeline View */}
+      {/* Main Content: Stages View or Timeline View */}
       {groupedByStage.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
           <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -532,7 +433,6 @@ export function MallaView() {
             onClick={() => {
               setQuery("");
               setSelectedStage("all");
-              setSelectedCycle("all");
               setSelectedStatus("all");
             }}
             className="mt-3 rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-100"
@@ -542,55 +442,44 @@ export function MallaView() {
         </div>
       ) : viewMode === "timeline" ? (
         <section
-          aria-label="Línea de tiempo de progresión curricular"
+          aria-label="Línea de tiempo de progresión por etapas"
           className="space-y-4"
         >
           <ol className="relative space-y-6 border-l-2 border-teal-500/40 pl-6">
-            {MED8ES_CYCLES.map((cycle) => {
-              const stage = getStageForYear(cycle.year);
-              if (selectedStage !== "all" && stage.id !== selectedStage) {
-                return null;
-              }
-              const items =
-                cycle.number === 13
-                  ? filteredSubjects.filter((s) => s.cycle === 13)
-                  : cycle.number === 14
-                    ? []
-                    : filteredSubjects.filter((s) => s.cycle === cycle.number);
-              if (cycle.number === 14 && selectedCycle !== 14 && items.length === 0) {
-                if (query.trim().length > 0 || selectedStatus !== "all") {
-                  return null;
-                }
+            {groupedByStage.map(({ stage, subjects, showSocialService }) => {
+              if (showSocialService) {
                 return (
-                  <li key={cycle.number} className="relative">
+                  <li key={stage.id} className="relative">
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-teal-700 dark:border-slate-950"
+                      className="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-700 dark:border-slate-950"
                     />
-                    <div className="rounded-xl border border-teal-200 bg-teal-50/40 p-4 dark:border-teal-900 dark:bg-teal-950/20">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="teal">{stage.name}</Badge>
-                        <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                          Ciclo {cycle.roman} — Internado Rotatorio (Continuación Año 7)
-                        </h2>
+                    <div className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4 dark:border-emerald-900 dark:bg-emerald-950/20">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge variant="teal">Servicio social</Badge>
+                          <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                            Servicio social
+                          </h2>
+                        </div>
+                        <Badge variant={servicioSocialUnlocked ? "estable" : "alerta"}>
+                          {servicioSocialUnlocked ? "Desbloqueado" : "Pendiente de Internado"}
+                        </Badge>
                       </div>
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                        Rotaciones clínicas anuales (#50–#55) distribuidas entre los
-                        Ciclos XIII y XIV previo al año de Servicio Social.
+                      <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">
+                        Prerrequisito: aprobar el Internado Rotatorio (asignaturas #50–#55).
                       </p>
                     </div>
                   </li>
                 );
               }
-              if (items.length === 0) return null;
 
-              const cycleUv = items.reduce((sum, s) => sum + s.uv, 0);
-              const approved = items.filter(
+              const approved = subjects.filter(
                 (s) => subjectStatuses[s.correlative] === "aprobada"
               ).length;
 
               return (
-                <li key={cycle.number} className="relative">
+                <li key={stage.id} className="relative">
                   <span
                     aria-hidden="true"
                     className="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-teal-700 dark:border-slate-950"
@@ -600,54 +489,25 @@ export function MallaView() {
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge variant="teal">{stage.name}</Badge>
                         <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                          Ciclo {cycle.roman} · Año {cycle.year}
+                          {stage.description}
                         </h2>
                       </div>
                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                        {approved} / {items.length} aprobadas · {cycleUv} UV
+                        {approved} / {subjects.length} aprobadas
                       </span>
                     </div>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                      {items.map(renderSubjectCard)}
+                      {subjects.map(renderSubjectCard)}
                     </div>
                   </div>
                 </li>
               );
             })}
-
-            {(selectedStage === "all" || selectedStage === "servicio_social") &&
-              selectedCycle === "all" &&
-              selectedStatus === "all" &&
-              !query.trim() && (
-                <li className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-700 dark:border-slate-950"
-                  />
-                  <div className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4 dark:border-emerald-900 dark:bg-emerald-950/20">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="teal">Servicio social</Badge>
-                        <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                          Año 8 — Servicio social
-                        </h2>
-                      </div>
-                      <Badge variant={servicioSocialUnlocked ? "estable" : "alerta"}>
-                        {servicioSocialUnlocked ? "Desbloqueado" : "Pendiente de Internado"}
-                      </Badge>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">
-                      Prerrequisito: aprobar el Internado Rotatorio / Año 7 (asignaturas
-                      #50–#55).
-                    </p>
-                  </div>
-                </li>
-              )}
           </ol>
         </section>
       ) : (
         <div className="space-y-10">
-          {groupedByStage.map(({ stage, years, showSocialService }) => {
+          {groupedByStage.map(({ stage, subjects, showSocialService }) => {
             const stageStats = stageProgressMap.get(stage.id);
             const yearsLabel =
               stage.years.length > 1
@@ -668,7 +528,7 @@ export function MallaView() {
                         <Badge variant={internadoUnlocked ? "estable" : "alerta"}>
                           {internadoUnlocked
                             ? "Internado Rotatorio desbloqueado"
-                            : "Pendiente de Externado (Año 6)"}
+                            : "Pendiente de Externado"}
                         </Badge>
                       )}
                       {stage.id === "servicio_social" && (
@@ -697,8 +557,7 @@ export function MallaView() {
                         asignaturas aprobadas
                       </p>
                       <p className="text-slate-500 dark:text-slate-400">
-                        {stageStats.earnedUv} / {stageStats.totalUv} UV (
-                        {stageStats.completionPercentage}%)
+                        {stageStats.completionPercentage}% completado
                       </p>
                     </div>
                   )}
@@ -708,7 +567,7 @@ export function MallaView() {
                   <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/40">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-                        Año 8 — Servicio social
+                        Servicio social
                       </h3>
                       <Badge variant={servicioSocialUnlocked ? "estable" : "alerta"}>
                         {servicioSocialUnlocked
@@ -717,80 +576,16 @@ export function MallaView() {
                       </Badge>
                     </div>
                     <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-                      Prerrequisito oficial: aprobar todas las rotaciones del{" "}
-                      <strong>Internado Rotatorio / Año 7</strong> (asignaturas #50–#55,
-                      100 UV).
+                      Prerrequisito: aprobar todas las rotaciones del{" "}
+                      <strong>Internado Rotatorio</strong> (asignaturas #50–#55).
                     </p>
                     <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                      El Servicio Social corresponde al año 8 obligatorio de la carrera
-                      Doctorado en Medicina (7 años académicos + 1 año de Servicio Social).
+                      Etapa posterior al Internado Rotatorio en Doctorado en Medicina.
                     </p>
                   </div>
                 ) : (
-                  <div className="space-y-6">
-                    {years.map(({ year, cyclesInYear }) => (
-                      <section
-                        key={year}
-                        aria-labelledby={`year-${year}-heading`}
-                        className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/40 sm:p-5"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
-                          <h3
-                            id={`year-${year}-heading`}
-                            className="text-base font-extrabold text-slate-900 dark:text-white"
-                          >
-                            Año {year} {year === 7 ? "— Internado Rotatorio" : ""}
-                          </h3>
-                          <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                            {year === 7 ? "Ciclos XIII y XIV" : "2 ciclos académicos"}
-                          </span>
-                        </div>
-
-                        <div className="space-y-6">
-                          {cyclesInYear.map(({ cycle, subjects }) => {
-                            if (cycle.number === 14) {
-                              return (
-                                <div
-                                  key={cycle.number}
-                                  className="rounded-xl border border-dashed border-teal-300 bg-teal-50/50 p-4 dark:border-teal-800 dark:bg-teal-950/20"
-                                >
-                                  <h4 className="text-sm font-extrabold text-teal-900 dark:text-teal-300">
-                                    Ciclo XIV — Continuación Internado Rotatorio (Año 7)
-                                  </h4>
-                                  <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">
-                                    Las 6 rotaciones clínicas anuales (#50 a #55, 80 UV
-                                    totales) se cursan de forma continua durante los
-                                    Ciclos XIII y XIV.
-                                  </p>
-                                </div>
-                              );
-                            }
-
-                            if (subjects.length === 0) return null;
-
-                            return (
-                              <div key={cycle.number} className="space-y-3">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <h4 className="text-sm font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300">
-                                    Ciclo {cycle.roman}{" "}
-                                    {cycle.isInternado
-                                      ? "– XIV (Internado Rotatorio)"
-                                      : ""}
-                                  </h4>
-                                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                                    {subjects.length} asignaturas ·{" "}
-                                    {subjects.reduce((sum, s) => sum + s.uv, 0)} UV
-                                  </span>
-                                </div>
-                                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                                  {subjects.map(renderSubjectCard)}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </section>
-                    ))}
+                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {subjects.map(renderSubjectCard)}
                   </div>
                 )}
               </section>

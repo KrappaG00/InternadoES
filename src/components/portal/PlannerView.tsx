@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { MED8ES_CYCLES, MED8ES_STUDY_PLAN, getStageForYear } from "@/data/med8es-pensum";
+import { CAREER_STAGES, getStageForYear } from "@/data/med8es-pensum";
 import { usePortal } from "@/lib/portal/store";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 import { Badge } from "@/components/ui/Badge";
+import type { CareerStageId } from "@/types/portal";
 
 const DAYS_OF_WEEK = [
   "Lunes",
@@ -17,7 +18,7 @@ const DAYS_OF_WEEK = [
   "Domingo",
 ] as const;
 
-type PlanSuggestionType = "ciclo" | "examen" | "internado";
+type PlanSuggestionType = "etapa" | "examen" | "internado";
 
 const INTERNADO_ROTATION_TOPICS = [
   { title: "Rotación Medicina Interna (HTA, DM, Cardiopatía Isquémica, IRC, Neumonía)", hours: 10 },
@@ -31,7 +32,8 @@ export function PlannerView() {
   const {
     state,
     subjectStatuses,
-    uvProgress,
+    subjectProgress,
+    stageProgress,
     internadoUnlocked,
     addPlannerGoal,
     togglePlannerGoal,
@@ -42,13 +44,12 @@ export function PlannerView() {
   const [internadoMode, setInternadoMode] = useState(false);
   const [goalTitle, setGoalTitle] = useState("");
   const [goalSubjectId, setGoalSubjectId] = useState<number>(1);
-  const [goalCycle, setGoalCycle] = useState<number>(1);
   const [goalDate, setGoalDate] = useState<string>(() =>
     new Date().toISOString().slice(0, 10)
   );
   const [goalHours, setGoalHours] = useState<number>(2);
-  const [uvPerCyclePace, setUvPerCyclePace] = useState<number>(22);
-  const [selectedCyclePlan, setSelectedCyclePlan] = useState<number>(1);
+  const [subjectsPerMonthPace, setSubjectsPerMonthPace] = useState<number>(3);
+  const [selectedStagePlan, setSelectedStagePlan] = useState<CareerStageId>("preclinica");
   const [selectedExamType, setSelectedExamType] = useState<string>(
     "Examen de Admisión al Internado (MINSAL)"
   );
@@ -76,27 +77,26 @@ export function PlannerView() {
       .slice(0, 6);
   }, [dueFlashcards, state.subjects]);
 
-  const graduationPrediction = useMemo(() => {
-    const safePace = Math.max(4, Math.min(32, uvPerCyclePace));
-    const remainingUv = uvProgress.remainingUv;
-    const cyclesRemaining = remainingUv === 0 ? 0 : Math.ceil(remainingUv / safePace);
-    const yearsAcademic = Math.round((cyclesRemaining / 2) * 10) / 10;
-    const totalYearsWithSocialService =
-      Math.round((yearsAcademic + MED8ES_STUDY_PLAN.socialServiceYears) * 10) / 10;
-    const estimatedWeeklyHours = remainingUv === 0 ? 0 : Math.round(safePace * 1.5);
+  const studyPrediction = useMemo(() => {
+    const safePace = Math.max(1, Math.min(10, subjectsPerMonthPace));
+    const remainingSubjects = Math.max(
+      0,
+      subjectProgress.totalSubjects - subjectProgress.approvedSubjects
+    );
+    const monthsRemaining =
+      remainingSubjects === 0 ? 0 : Math.ceil(remainingSubjects / safePace);
+    const estimatedWeeklyHours = remainingSubjects === 0 ? 0 : Math.round(safePace * 6);
     return {
-      remainingUv,
-      cyclesRemaining,
-      yearsAcademic,
-      totalYearsWithSocialService,
+      remainingSubjects,
+      monthsRemaining,
       estimatedWeeklyHours,
     };
-  }, [uvProgress.remainingUv, uvPerCyclePace]);
+  }, [subjectProgress.totalSubjects, subjectProgress.approvedSubjects, subjectsPerMonthPace]);
 
   const filteredGoals = useMemo(() => {
     if (!internadoMode) return state.plannerGoals;
     return state.plannerGoals.filter(
-      (g) => g.isInternadoMode || (g.cycle !== undefined && g.cycle >= 13)
+      (g) => g.isInternadoMode || g.stageId === "internado"
     );
   }, [state.plannerGoals, internadoMode]);
 
@@ -110,11 +110,17 @@ export function PlannerView() {
     e.preventDefault();
     const trimmed = goalTitle.trim();
     if (!trimmed) return;
+    const subj = state.subjects.find((s) => s.correlative === goalSubjectId);
+    const stageId = internadoMode
+      ? "internado"
+      : subj
+        ? getStageForYear(subj.year).id
+        : "preclinica";
     addPlannerGoal({
       id: `goal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       title: trimmed,
       subjectId: goalSubjectId,
-      cycle: internadoMode ? 13 : goalCycle,
+      stageId,
       targetDate: goalDate || undefined,
       targetHours: Number.isFinite(goalHours) ? Math.max(0.5, goalHours) : 2,
       completed: false,
@@ -126,21 +132,23 @@ export function PlannerView() {
 
   const handleGenerateSuggestedPlan = (type: PlanSuggestionType) => {
     const today = new Date();
-    if (type === "ciclo") {
-      const cycleSubjects = state.subjects.filter(
-        (s) => s.cycle === selectedCyclePlan
+    if (type === "etapa") {
+      const stageSubjects = state.subjects.filter(
+        (s) => getStageForYear(s.year).id === selectedStagePlan
       );
-      cycleSubjects.slice(0, 4).forEach((s, idx) => {
+      const stageName =
+        CAREER_STAGES.find((st) => st.id === selectedStagePlan)?.name ?? selectedStagePlan;
+      stageSubjects.slice(0, 4).forEach((s, idx) => {
         const d = new Date(today.getTime() + idx * 86_400_000);
         addPlannerGoal({
-          id: `goal-cyc-${s.correlative}-${Date.now()}-${idx}`,
-          title: `Estudio Ciclo ${s.cycleLabel ?? s.cycle}: ${s.name} (${s.code})`,
+          id: `goal-stg-${s.correlative}-${Date.now()}-${idx}`,
+          title: `Estudio ${stageName}: ${s.name} (${s.code})`,
           subjectId: s.correlative,
-          cycle: s.cycle,
+          stageId: selectedStagePlan,
           targetDate: d.toISOString().slice(0, 10),
-          targetHours: Math.max(2, s.uv),
+          targetHours: 4,
           completed: false,
-          isInternadoMode: s.cycle >= 13,
+          isInternadoMode: selectedStagePlan === "internado",
           createdAt: new Date().toISOString(),
         });
       });
@@ -156,7 +164,7 @@ export function PlannerView() {
           id: `goal-ex-${Date.now()}-${idx}`,
           title,
           subjectId: internadoMode ? 50 : goalSubjectId,
-          cycle: internadoMode ? 13 : goalCycle,
+          stageId: internadoMode ? "internado" : undefined,
           targetDate: d.toISOString().slice(0, 10),
           targetHours: 3,
           completed: false,
@@ -192,14 +200,14 @@ export function PlannerView() {
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="teal">Módulo 6 · Planificador</Badge>
               {internadoMode && (
-                <Badge variant="alerta">Modo Internado Activo (Ciclos XIII–XIV)</Badge>
+                <Badge variant="alerta">Modo Internado Activo</Badge>
               )}
             </div>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              Planificador de Estudio y Predicción de Graduación
+              Planificador de Estudio por Etapas
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Organiza tu calendario semanal, metas diarias/semanales, recordatorios de repetición espaciada (SRS) y ruta hacia las {MED8ES_STUDY_PLAN.totalUv} UV.
+              Organiza tu calendario semanal, metas diarias/semanales, recordatorios de repetición espaciada (SRS) y avance por asignaturas.
             </p>
           </div>
 
@@ -214,7 +222,7 @@ export function PlannerView() {
                   : "border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
               }`}
             >
-              {internadoMode ? "✓ Modo Internado (XIII–XIV)" : "Activar Modo Internado"}
+              {internadoMode ? "✓ Modo Internado" : "Activar Modo Internado"}
             </button>
             <Link
               href={simulatorPath}
@@ -226,58 +234,57 @@ export function PlannerView() {
         </div>
       </section>
 
-      {/* Top Metrics: Graduation Prediction + SRS Due Reminders + Goals Summary */}
+      {/* Top Metrics: Study Pace + SRS Due Reminders + Goals Summary */}
       <div className="grid gap-4 lg:grid-cols-3">
-        {/* Graduation Prediction */}
+        {/* Study Pace Prediction */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            Estimación de Tiempo y Graduación ({MED8ES_STUDY_PLAN.totalUv} UV)
+            Estimación de Avance por Asignaturas
           </h2>
           <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
             <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70">
-              <p className="text-xs text-slate-500 dark:text-slate-400">UV aprobadas</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Aprobadas</p>
               <p className="text-xl font-extrabold text-teal-700 dark:text-teal-300">
-                {uvProgress.earnedUv} / {uvProgress.totalUv}
+                {subjectProgress.approvedSubjects} / {subjectProgress.totalSubjects}
               </p>
             </div>
             <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70">
-              <p className="text-xs text-slate-500 dark:text-slate-400">UV restantes</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Pendientes</p>
               <p className="text-xl font-extrabold text-slate-900 dark:text-white">
-                {graduationPrediction.remainingUv} UV
+                {studyPrediction.remainingSubjects} asig.
               </p>
             </div>
           </div>
 
           <label className="mt-3 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-            Ritmo estimado (UV por ciclo): {uvPerCyclePace} UV
+            Ritmo estimado (asignaturas/mes): {subjectsPerMonthPace}
             <input
               type="range"
-              min={8}
-              max={28}
-              step={2}
-              value={uvPerCyclePace}
-              onChange={(e) => setUvPerCyclePace(Number(e.target.value))}
+              min={1}
+              max={8}
+              step={1}
+              value={subjectsPerMonthPace}
+              onChange={(e) => setSubjectsPerMonthPace(Number(e.target.value))}
               className="mt-1 w-full accent-teal-700"
             />
           </label>
 
           <div className="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-300">
             <p>
-              Ciclos académicos restantes:{" "}
+              Tiempo estimado para completar asignaturas:{" "}
               <strong className="text-slate-900 dark:text-white">
-                {graduationPrediction.cyclesRemaining} ciclos
-              </strong>{" "}
-              (~{graduationPrediction.yearsAcademic} años)
+                {studyPrediction.monthsRemaining} mes(es)
+              </strong>
             </p>
             <p>
-              Incluyendo 1 año de Servicio Social:{" "}
+              Etapas habilitadas:{" "}
               <strong className="text-teal-700 dark:text-teal-300">
-                ~{graduationPrediction.totalYearsWithSocialService} años para título
+                {stageProgress.filter((s) => s.unlocked).length} / {stageProgress.length}
               </strong>
             </p>
             <p>
               Carga sugerida:{" "}
-              <strong>{graduationPrediction.estimatedWeeklyHours} h/semana</strong>
+              <strong>{studyPrediction.estimatedWeeklyHours} h/semana</strong>
             </p>
           </div>
         </section>
@@ -348,7 +355,7 @@ export function PlannerView() {
 
           <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-800/60">
             <p className="font-bold text-slate-800 dark:text-slate-100">
-              Internado Rotatorio (Ciclos XIII–XIV):{" "}
+              Internado Rotatorio:{" "}
               {internadoUnlocked ? "Desbloqueado" : "Prerrequisitos pendientes"}
             </p>
             <p className="mt-1 text-slate-600 dark:text-slate-300">
@@ -363,35 +370,35 @@ export function PlannerView() {
       {/* Suggested Study Plans */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-          Planes de Estudio Sugeridos (por Ciclo, Examen o Internado)
+          Planes de Estudio Sugeridos (por Etapa, Examen o Internado)
         </h2>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
-          {/* By Cycle */}
+          {/* By Stage */}
           <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              Plan por Ciclo (I–XIV)
+              Plan por Etapa
             </h3>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-              Genera metas semanales según las asignaturas del ciclo seleccionado.
+              Genera metas semanales según las asignaturas de la etapa seleccionada.
             </p>
             <select
-              aria-label="Seleccionar ciclo para plan"
-              value={selectedCyclePlan}
-              onChange={(e) => setSelectedCyclePlan(Number(e.target.value))}
+              aria-label="Seleccionar etapa para plan"
+              value={selectedStagePlan}
+              onChange={(e) => setSelectedStagePlan(e.target.value as CareerStageId)}
               className="mt-3 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             >
-              {MED8ES_CYCLES.map((c) => (
-                <option key={c.number} value={c.number}>
-                  {getStageForYear(c.year).name} · {c.name}
+              {CAREER_STAGES.filter((st) => st.id !== "servicio_social").map((st) => (
+                <option key={st.id} value={st.id}>
+                  {st.name}
                 </option>
               ))}
             </select>
             <button
               type="button"
-              onClick={() => handleGenerateSuggestedPlan("ciclo")}
+              onClick={() => handleGenerateSuggestedPlan("etapa")}
               className="mt-3 min-h-9 w-full rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-teal-800 dark:bg-teal-600"
             >
-              Generar plan del ciclo
+              Generar plan de etapa
             </button>
           </div>
 
@@ -410,7 +417,7 @@ export function PlannerView() {
               className="mt-3 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             >
               <option>Examen de Admisión al Internado (MINSAL)</option>
-              <option>Parcial de Ciclo</option>
+              <option>Parcial de Etapa</option>
               <option>Examen Final de Asignatura</option>
               <option>Evaluación Clínica OSCE</option>
             </select>
@@ -426,7 +433,7 @@ export function PlannerView() {
           {/* By Internado Rotatorio */}
           <div className="rounded-xl border border-amber-300 bg-amber-50/50 p-4 dark:border-amber-800 dark:bg-amber-950/20">
             <h3 className="text-sm font-bold text-amber-950 dark:text-amber-200">
-              Plan Internado Rotatorio (XIII–XIV)
+              Plan Internado Rotatorio
             </h3>
             <p className="mt-1 text-xs text-amber-900/80 dark:text-amber-300">
               Activa Modo Internado con las 5 áreas del temario oficial MINSAL 2027.
@@ -532,12 +539,7 @@ export function PlannerView() {
                 <select
                   id="planner-goal-subject"
                   value={goalSubjectId}
-                  onChange={(e) => {
-                    const id = Number(e.target.value);
-                    setGoalSubjectId(id);
-                    const subj = state.subjects.find((s) => s.correlative === id);
-                    if (subj) setGoalCycle(subj.cycle);
-                  }}
+                  onChange={(e) => setGoalSubjectId(Number(e.target.value))}
                   className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 >
                   {state.subjects.map((s) => (

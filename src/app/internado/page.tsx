@@ -6,9 +6,9 @@ import { Badge } from "@/components/ui/Badge";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Internado Rotatorio (Ciclos XIII–XIV) y Temario MINSAL 2027 — Med8ES",
+  title: "Internado Rotatorio y Temario MINSAL 2027 — Med8ES",
   description:
-    "Hub del Internado Rotatorio (Ciclos XIII-XIV) y Temario Oficial MINSAL 2027 con 5 áreas clínicas, 25 temas, 50,000+ preguntas y 1,200 casos clínicos.",
+    "Hub del Internado Rotatorio y Temario Oficial MINSAL 2027 con 5 áreas clínicas, 25 temas, 50,000+ preguntas y 1,200 casos clínicos.",
 };
 
 export default function InternadoHubPage() {
@@ -16,7 +16,7 @@ export default function InternadoHubPage() {
 
   return (
     <div>
-      {/* Cycles XIII-XIV Internado Rotatorio Banner */}
+      {/* Internado Rotatorio Banner */}
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
         <section
           aria-labelledby="internado-cycles-banner"
@@ -26,21 +26,21 @@ export default function InternadoHubPage() {
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="border-teal-400/40 bg-teal-950/50 text-teal-100">
-                  Ciclos XIII y XIV · Año 7
+                  Etapa Internado · Doctorado en Medicina
                 </Badge>
                 <Badge className="border-teal-400/40 bg-teal-950/50 text-teal-100">
-                  Plan D00101 Med8ES · MINSAL 2027
+                  Med8ES · MINSAL 2027
                 </Badge>
               </div>
               <h1
                 id="internado-cycles-banner"
                 className="text-xl font-extrabold tracking-tight sm:text-2xl"
               >
-                Internado Rotatorio (Ciclos XIII–XIV) y Temario Oficial MINSAL
+                Internado Rotatorio y Temario Oficial MINSAL
               </h1>
               <p className="max-w-2xl text-xs leading-relaxed text-teal-100 sm:text-sm">
-                Integración oficial de las rotaciones clínicas del Año 7 (asignaturas
-                #50–#55) con el Simulador de Examen de Admisión al Internado MINSAL.
+                Integración de las rotaciones clínicas de Internado con el Simulador de
+                Examen de Admisión al Internado MINSAL.
               </p>
             </div>
 
@@ -55,7 +55,7 @@ export default function InternadoHubPage() {
                 href="/malla"
                 className="inline-flex min-h-11 items-center justify-center rounded-xl border border-teal-300/60 bg-teal-800/60 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800"
               >
-                Ver Ciclos XIII–XIV en Malla
+                Ver asignaturas de Internado
               </Link>
             </div>
           </div>

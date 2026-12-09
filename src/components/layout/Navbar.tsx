@@ -66,7 +66,7 @@ export function Navbar() {
                 Med8ES
               </span>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300">
-                Plan D00101 · 2025
+                Doctorado en Medicina
               </span>
             </span>
           </Link>

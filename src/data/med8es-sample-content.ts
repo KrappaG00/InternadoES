@@ -1,4 +1,4 @@
-import { MED8ES_SUBJECTS } from "@/data/med8es-pensum";
+import { MED8ES_SUBJECTS, getStageForYear } from "@/data/med8es-pensum";
 import type {
   Citation,
   DifficultyLevel,
@@ -296,7 +296,8 @@ function getAreaProfile(subject: Subject): {
 function buildSvgDataUrl(subject: Subject): string {
   const safeCode = subject.code.replace(/[<>&"']/g, "");
   const safeName = subject.name.slice(0, 36).replace(/[<>&"']/g, "");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260"><rect width="640" height="260" fill="#f8fafc" rx="12"/><rect x="20" y="20" width="600" height="220" fill="#ffffff" stroke="#0f766e" stroke-width="2" rx="8"/><text x="40" y="62" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f766e">${safeCode} · Ciclo ${subject.cycleLabel ?? subject.cycle}</text><text x="40" y="96" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a">${safeName}</text><rect x="40" y="124" width="170" height="72" fill="#ccfbf1" rx="6"/><text x="54" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#115e59">1. Fundamento</text><text x="54" y="176" font-family="sans-serif" font-size="12" fill="#134e4a">${subject.uv} UV · Año ${subject.year}</text><rect x="235" y="124" width="170" height="72" fill="#e0f2fe" rx="6"/><text x="249" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#075985">2. Integración</text><text x="249" y="176" font-family="sans-serif" font-size="12" fill="#0c4a6e">Teoría + Práctica</text><rect x="430" y="124" width="170" height="72" fill="#fef3c7" rx="6"/><text x="444" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#92400e">3. Evaluación</text><text x="444" y="176" font-family="sans-serif" font-size="12" fill="#78350f">Nota mín. 6.0</text></svg>`;
+  const stageName = getStageForYear(subject.year).name;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260"><rect width="640" height="260" fill="#f8fafc" rx="12"/><rect x="20" y="20" width="600" height="220" fill="#ffffff" stroke="#0f766e" stroke-width="2" rx="8"/><text x="40" y="62" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f766e">${safeCode} · ${stageName}</text><text x="40" y="96" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a">${safeName}</text><rect x="40" y="124" width="170" height="72" fill="#ccfbf1" rx="6"/><text x="54" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#115e59">1. Fundamento</text><text x="54" y="176" font-family="sans-serif" font-size="12" fill="#134e4a">${stageName}</text><rect x="235" y="124" width="170" height="72" fill="#e0f2fe" rx="6"/><text x="249" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#075985">2. Integración</text><text x="249" y="176" font-family="sans-serif" font-size="12" fill="#0c4a6e">Teoría + Práctica</text><rect x="430" y="124" width="170" height="72" fill="#fef3c7" rx="6"/><text x="444" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#92400e">3. Evaluación</text><text x="444" y="176" font-family="sans-serif" font-size="12" fill="#78350f">Autoevaluación</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
@@ -353,28 +354,29 @@ function buildSubjectSeed(subject: Subject): {
     validated: true,
   };
 
+  const stage = getStageForYear(subject.year);
   const focus =
     spec?.focus ??
     `Fundamentos teóricos, correlación clínica y competencias esenciales de ${subject.name} (${profile.areaLabel})`;
   const keyConcepts = spec?.keyConcepts ?? [
     `Bases conceptuales de ${subject.name}`,
     `Criterios de evaluación y razonamiento en ${subject.code}`,
-    `Integración con el perfil del Doctor(a) en Medicina Med8ES`,
+    `Integración con el perfil de Doctorado en Medicina — Med8ES`,
   ];
   const clinicalNote =
     spec?.clinicalNote ??
-    `Advertencia académica: los contenidos de ${subject.name} complementan el estudio oficial y no sustituyen la práctica clínica supervisada ni las fuentes primarias.`;
+    `Advertencia académica: los contenidos de ${subject.name} complementan el estudio y no sustituyen la práctica clínica supervisada ni las fuentes primarias.`;
 
-  const introduction = `Este capítulo introductorio de ${subject.name} (${subject.code}, ${subject.uv} UV, Ciclo ${subject.cycleLabel ?? subject.cycle}) establece el marco académico inicial dentro del Plan de Estudio D00101 2025 de la Facultad de Medicina, Universidad de El Salvador ${citation.in_text_form}.`;
+  const introduction = `Este capítulo introductorio de ${subject.name} (${subject.code}, etapa ${stage.name}) establece el marco académico inicial dentro del programa de Doctorado en Medicina en Med8ES ${citation.in_text_form}.`;
   const objectives = [
     `Identificar los fundamentos esenciales de ${subject.name} en el contexto de ${profile.areaLabel}.`,
     `Integrar los conceptos clave con el razonamiento médico basado en evidencia.`,
     `Preparar el dominio teórico requerido para las evaluaciones formativas y sumativas.`,
   ];
-  const development = `### 1. Enfoque general\n${focus}.\n\n### 2. Articulación curricular\nLa asignatura ${subject.name} aporta ${subject.uv} Unidades Valorativas en el Año ${subject.year} de la carrera. Su aprobación con nota mínima de 6.0 y el sostenimiento de un CUM >= 7.0 habilitan la progresión hacia los ciclos superiores.\n\n### 3. Síntesis metodológica\nSe recomienda combinar la lectura crítica con preguntas de opción múltiple, flashcards de repetición espaciada y consulta de literatura primaria ${citation.in_text_form}.`;
+  const development = `### 1. Enfoque general\n${focus}.\n\n### 2. Articulación por etapa\nLa asignatura ${subject.name} forma parte de la etapa ${stage.name} del Doctorado en Medicina. Su dominio progresivo y el cumplimiento de prerrequisitos habilitan la transición hacia las asignaturas clínicas y etapas superiores.\n\n### 3. Síntesis metodológica\nSe recomienda combinar la lectura crítica con preguntas de opción múltiple, flashcards de repetición espaciada y consulta de literatura primaria ${citation.in_text_form}.`;
   const summary = `Resumen: ${subject.name} (${subject.code}) consolida competencias nucleares de ${profile.areaLabel}. Este lote inicial sirve como punto de partida para la expansión editorial validada por docentes.`;
   const selfAssessment = [
-    `¿Cuáles son los objetivos centrales de ${subject.name} dentro del Ciclo ${subject.cycleLabel ?? subject.cycle}?`,
+    `¿Cuáles son los objetivos centrales de ${subject.name} dentro de la etapa ${stage.name}?`,
     `¿Cómo se integra ${subject.code} con sus prerrequisitos y asignaturas subsecuentes?`,
   ];
 
@@ -409,7 +411,7 @@ function buildSubjectSeed(subject: Subject): {
     subjectId: subject.correlative,
     chapterId,
     title: `Esquema conceptual de ${subject.name}`,
-    description: `Diagrama de flujo académico con las tres fases de estudio de ${subject.code} (${subject.uv} UV).`,
+    description: `Diagrama de flujo académico con las tres fases de estudio de ${subject.code} (${getStageForYear(subject.year).name}).`,
     alt_text: `Esquema de tres bloques para ${subject.name} (${subject.code}): Fundamento, Integración y Evaluación.`,
     caption: `Figura 1. Mapa de progresión académica sugerido para ${subject.name} (${subject.code}).`,
     file_url: buildSvgDataUrl(subject),
@@ -426,7 +428,7 @@ function buildSubjectSeed(subject: Subject): {
     options: {
       A: `Integrar la teoría de ${subject.name} con casos clínicos, referencias APA 7 y práctica activa espaciada`,
       B: "Memorizar datos aislados sin verificar fuentes primarias ni guías clínicas",
-      C: "Omitir los prerrequisitos curriculares del plan D00101 2025",
+      C: "Omitir los prerrequisitos académicos de la asignatura",
       D: "Sustituir la práctica clínica supervisada por lecturas informales sin revisión",
       E: "Utilizar referencias sin fecha ni autor identificable",
       F: "Evaluar únicamente con un único intento sin retroalimentación",
@@ -437,17 +439,17 @@ function buildSubjectSeed(subject: Subject): {
   };
 
   const q2Spec = spec?.mcq2 ?? {
-    stem: `Según el Plan de Estudio D00101 2025, ¿cuál es el requisito académico mínimo aplicable a ${subject.name} (${subject.code}, ${subject.uv} UV) para su aprobación?`,
+    stem: `¿A qué etapa del Doctorado en Medicina pertenece la asignatura ${subject.name} (${subject.code}) y cómo se habilita su estudio?`,
     options: {
-      A: "Nota mínima de 5.0 sin requisito de CUM",
-      B: "Nota mínima de 6.0 en la asignatura y CUM mínimo de carrera de 7.0",
-      C: "Nota mínima de 8.5 obligatoria en todas las asignaturas básicas",
-      D: "Asistencia únicamente, sin evaluación cuantitativa",
-      E: "Aprobación automática al inscribir el ciclo siguiente",
-      F: "Nota mínima de 4.0 con promedio ponderado de 5.5",
+      A: "Pertenece únicamente al servicio social sin prerrequisitos previos",
+      B: `Pertenece a la etapa ${stage.name} y requiere completar sus prerrequisitos académicos previos`,
+      C: "Es una asignatura optativa sin relación con el resto de la carrera",
+      D: "Se cursa de forma aislada sin vinculación clínica ni teórica",
+      E: "Requiere únicamente inscripción sin evaluación formativa",
+      F: "Corresponde a un curso externo ajeno al Doctorado en Medicina",
     },
     correct: "B" as OptionLetter,
-    explanation: "La normativa oficial del Plan D00101 2025 establece nota mínima de aprobación de 6.0 y CUM mínimo exigible de 7.0.",
+    explanation: `${subject.name} (${subject.code}) forma parte de la etapa ${stage.name} dentro del Doctorado en Medicina y su progresión se rige por su grafo de prerrequisitos.`,
     diff: "intermedia" as DifficultyLevel,
   };
 
@@ -477,7 +479,7 @@ function buildSubjectSeed(subject: Subject): {
       explanation: q2Spec.explanation,
       difficulty: q2Spec.diff,
       cognitiveLevel: "aplicar",
-      source: "Malla Curricular Oficial D00101 2025",
+      source: "Med8ES — Doctorado en Medicina",
       reviewStatus: "borrador_ia",
       author: "Equipo Académico Med8ES",
       createdAt: CREATED_AT,
@@ -487,8 +489,8 @@ function buildSubjectSeed(subject: Subject): {
   const cSpecs = spec?.cards ?? [
     {
       type: "basica" as FlashcardType,
-      front: `¿Cuántas Unidades Valorativas (UV) tiene ${subject.name} (${subject.code}) y en qué ciclo se cursa?`,
-      back: `${subject.uv} UV, Ciclo ${subject.cycleLabel ?? subject.cycle} (Año ${subject.year}).`,
+      front: `¿En qué etapa del Doctorado en Medicina se ubica ${subject.name} (${subject.code})?`,
+      back: `Etapa ${stage.name} (${stage.description}).`,
       diff: "basica" as DifficultyLevel,
     },
     {
@@ -507,7 +509,7 @@ function buildSubjectSeed(subject: Subject): {
     front: c.front,
     back: c.back,
     imageUrl: c.type === "imagen" ? figure.file_url : undefined,
-    tags: [subject.code, `ciclo-${subject.cycle}`],
+    tags: [subject.code, stage.id],
     difficulty: c.diff,
     source: reference.apa_formatted,
     review_status: "borrador_ia",
@@ -524,15 +526,15 @@ function buildSubjectSeed(subject: Subject): {
   const gSpecs = spec?.glossary ?? [
     {
       term: `Competencia nuclear de ${subject.code}`,
-      def: `Conjunto integrado de conocimientos, habilidades y actitudes esperadas al aprobar ${subject.name}.`,
+      def: `Conjunto integrado de conocimientos, habilidades y actitudes esperadas al completar ${subject.name}.`,
       syn: [`Objetivo central de ${subject.name}`],
       abbr: [subject.code],
     },
     {
-      term: `Unidad Valorativa (${subject.code})`,
-      def: `Medida académica oficial del esfuerzo de estudio asignado a ${subject.name}: ${subject.uv} UV en el plan D00101 2025.`,
-      syn: ["Crédito académico Med8ES"],
-      abbr: ["UV"],
+      term: `Etapa ${stage.name} (${subject.code})`,
+      def: `Bloque formativo del Doctorado en Medicina al que pertenece ${subject.name}: ${stage.description}.`,
+      syn: [stage.name],
+      abbr: [subject.code],
     },
   ];
 

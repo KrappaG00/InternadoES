@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { SUBJECT_CONTENT_MINIMUMS, MED8ES_STUDY_PLAN } from "@/data/med8es-pensum";
-import { calculateStageProgress } from "@/lib/portal/prerequisites";
+import { SUBJECT_CONTENT_MINIMUMS, getStageForYear } from "@/data/med8es-pensum";
 import { getInternadoSimulatorPath } from "@/lib/routes";
 import { usePortal } from "@/lib/portal/store";
 import { Badge } from "@/components/ui/Badge";
@@ -13,9 +12,8 @@ export function DashboardView() {
   const {
     state,
     subjectStatuses,
-    uvProgress,
-    cumSummary,
-    cycleProgress,
+    subjectProgress,
+    stageProgress,
     internadoUnlocked,
     getSubjectContentProgress,
     localPersistenceEnabled,
@@ -23,18 +21,6 @@ export function DashboardView() {
   } = usePortal();
 
   const simulatorPath = getInternadoSimulatorPath();
-
-  const completedCycles = useMemo(() => {
-    const cycle13 = cycleProgress.find((c) => c.cycle === 13);
-    const fullCycles = cycleProgress.filter(
-      (c) => c.totalSubjects > 0 && c.approvedSubjects === c.totalSubjects
-    ).length;
-    // Cycle XIII & XIV share Internado Rotatorio subjects (50-55)
-    if (cycle13 && cycle13.approvedSubjects === cycle13.totalSubjects && cycle13.totalSubjects > 0) {
-      return Math.min(14, fullCycles + 1);
-    }
-    return fullCycles;
-  }, [cycleProgress]);
 
   const dueSrsCount = useMemo(() => {
     const now = Date.now();
@@ -86,7 +72,7 @@ export function DashboardView() {
       }
     }
 
-    const totalSubjects = state.subjects.length || 55;
+    const totalSubjects = state.subjects.length || 1;
     const globalTargets = {
       words: SUBJECT_CONTENT_MINIMUMS.theoryWords * totalSubjects,
       questions: SUBJECT_CONTENT_MINIMUMS.questions * totalSubjects,
@@ -107,44 +93,29 @@ export function DashboardView() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Official Med8ES D00101 2025 Header */}
+      {/* Med8ES Header */}
       <section className="rounded-2xl border border-teal-200 bg-gradient-to-br from-white via-teal-50/40 to-sky-50/50 p-6 shadow-xs dark:border-teal-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-teal-950/30 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="teal">
-              {MED8ES_STUDY_PLAN.university} · {MED8ES_STUDY_PLAN.faculty}
-            </Badge>
-            <Badge variant="neutral">
-              Código {MED8ES_STUDY_PLAN.code} · Plan {MED8ES_STUDY_PLAN.planYear}
-            </Badge>
+            <Badge variant="teal">Doctorado en Medicina</Badge>
+            <Badge variant="neutral">Med8ES</Badge>
           </div>
           <PrivacyBadge />
         </div>
 
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-          Med8ES — {MED8ES_STUDY_PLAN.career}
+          Med8ES — Doctorado en Medicina
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-          Plan oficial {MED8ES_STUDY_PLAN.code} ({MED8ES_STUDY_PLAN.planYear}, modalidad{" "}
-          {MED8ES_STUDY_PLAN.modality.toLowerCase()}):{" "}
+          Organiza, estudia y practica las asignaturas de{" "}
           <strong className="text-slate-900 dark:text-white">
-            {MED8ES_STUDY_PLAN.totalSubjects} asignaturas
-          </strong>
-          ,{" "}
-          <strong className="text-slate-900 dark:text-white">
-            {MED8ES_STUDY_PLAN.totalUv} UV
+            Doctorado en Medicina
           </strong>{" "}
-          ({MED8ES_STUDY_PLAN.academicCredits} créditos académicos),{" "}
-          {MED8ES_STUDY_PLAN.totalCycles} ciclos / {MED8ES_STUDY_PLAN.totalYears} años,
-          nota mínima{" "}
+          agrupadas por etapas:{" "}
           <strong className="text-slate-900 dark:text-white">
-            {MED8ES_STUDY_PLAN.minPassingGrade.toFixed(1)}
-          </strong>{" "}
-          y CUM mínimo{" "}
-          <strong className="text-slate-900 dark:text-white">
-            {MED8ES_STUDY_PLAN.minCum.toFixed(1)}
+            Preclínica, Externado, Internado y Servicio social
           </strong>
-          . Título: {MED8ES_STUDY_PLAN.degreeTitle}.
+          .
         </p>
 
         {/* Primary Quick Actions */}
@@ -153,7 +124,7 @@ export function DashboardView() {
             href="/malla"
             className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
           >
-            Explorar Malla Curricular (55 asignaturas)
+            Explorar Asignaturas
           </Link>
           <Link
             href="/flashcards"
@@ -175,46 +146,37 @@ export function DashboardView() {
         <dl className="mt-8 grid grid-cols-2 gap-3 border-t border-teal-200/70 pt-6 dark:border-slate-800 sm:grid-cols-3 lg:grid-cols-6">
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Avance UV
+              Asignaturas
             </dt>
             <dd className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
-              {uvProgress.earnedUv} / {uvProgress.totalUv} UV
+              {subjectProgress.approvedSubjects} / {subjectProgress.totalSubjects}
             </dd>
             <p className="text-[11px] text-slate-600 dark:text-slate-400">
-              {uvProgress.approvedSubjects} / {uvProgress.totalSubjects} aprobadas
+              {subjectProgress.completionPercentage}% aprobadas
             </p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Ciclos
+              Etapas
             </dt>
             <dd className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
-              {completedCycles} / 14
+              {stageProgress.filter((s) => s.unlocked).length} / {stageProgress.length}
             </dd>
             <p className="text-[11px] text-slate-600 dark:text-slate-400">
-              7 años · 1 año serv. social
+              Etapas habilitadas
             </p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              CUM Actual
+              En Curso
             </dt>
-            <dd
-              className={`mt-1 text-lg font-extrabold ${
-                cumSummary.gradedSubjectsCount === 0
-                  ? "text-slate-900 dark:text-white"
-                  : cumSummary.meetsMinCum
-                    ? "text-emerald-700 dark:text-emerald-400"
-                    : "text-amber-700 dark:text-amber-400"
-              }`}
-            >
-              {cumSummary.cum.toFixed(2)}
+            <dd className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
+              {subjectProgress.inProgressSubjects}
             </dd>
             <p className="text-[11px] text-slate-600 dark:text-slate-400">
-              Meta CUM {MED8ES_STUDY_PLAN.minCum.toFixed(1)} · Mín{" "}
-              {MED8ES_STUDY_PLAN.minPassingGrade.toFixed(1)}
+              {subjectProgress.blockedSubjects} bloqueadas
             </p>
           </div>
 
@@ -257,7 +219,7 @@ export function DashboardView() {
 
         {/* Compact 4-Stage Progression Summary */}
         <div className="mt-4 grid grid-cols-2 gap-3 border-t border-teal-200/70 pt-4 dark:border-slate-800 lg:grid-cols-4">
-          {calculateStageProgress(state.subjects, subjectStatuses).map((stage) => {
+          {stageProgress.map((stage) => {
             const yearsLabel =
               stage.years.length > 1
                 ? `Años ${stage.years[0]}–${stage.years[stage.years.length - 1]}`
@@ -282,8 +244,7 @@ export function DashboardView() {
                 ) : (
                   <>
                     <p className="mt-1 text-xs font-bold text-slate-900 dark:text-white">
-                      {stage.approvedSubjects}/{stage.totalSubjects} asig. · {stage.earnedUv}/
-                      {stage.totalUv} UV
+                      {stage.approvedSubjects}/{stage.totalSubjects} asig.
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       {stage.completionPercentage}% completado
@@ -304,7 +265,7 @@ export function DashboardView() {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="teal">Módulo 5.1 · Ciclos XIII–XIV</Badge>
+              <Badge variant="teal">Módulo 5.1 · Etapa Internado</Badge>
               <Badge variant={internadoUnlocked ? "estable" : "alerta"}>
                 {internadoUnlocked
                   ? "Internado Rotatorio desbloqueado"
@@ -324,7 +285,7 @@ export function DashboardView() {
             </p>
             <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
               Este simulador forma parte del mismo proyecto. No sustituye los
-              procesos oficiales de la universidad.
+              procesos oficiales de evaluación.
             </p>
           </div>
 
@@ -358,13 +319,13 @@ export function DashboardView() {
             >
               Alertas de Prerrequisitos y Progresión
             </h2>
-            <Badge variant={uvProgress.blockedSubjects > 0 ? "alerta" : "estable"}>
-              {uvProgress.blockedSubjects} bloqueadas
+            <Badge variant={subjectProgress.blockedSubjects > 0 ? "alerta" : "estable"}>
+              {subjectProgress.blockedSubjects} bloqueadas
             </Badge>
           </div>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
             El sistema bloquea automáticamente asignaturas cuyos prerrequisitos aún
-            no han sido aprobados (nota mínima 6.0).
+            no han sido aprobados.
           </p>
 
           <div className="mt-4 space-y-2.5">
@@ -379,8 +340,8 @@ export function DashboardView() {
                 >
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-teal-800 dark:text-teal-300">
-                      #{subject.correlative} · {subject.code} · Ciclo{" "}
-                      {subject.cycleLabel ?? subject.cycle}
+                      #{subject.correlative} · {subject.code} ·{" "}
+                      {getStageForYear(subject.year).name}
                     </p>
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                       {subject.name}
@@ -403,7 +364,7 @@ export function DashboardView() {
               href="/malla"
               className="text-xs font-bold text-teal-800 underline underline-offset-2 hover:text-teal-900 dark:text-teal-300"
             >
-              Gestionar estados y notas en la Malla →
+              Gestionar progreso en Asignaturas →
             </Link>
           </div>
         </section>

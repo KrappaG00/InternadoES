@@ -14,23 +14,6 @@ export const PORTAL_ROUTES = [
   "/internado",
 ] as const;
 
-export const CYCLE_ROMAN_NUMERALS = [
-  "I",
-  "II",
-  "III",
-  "IV",
-  "V",
-  "VI",
-  "VII",
-  "VIII",
-  "IX",
-  "X",
-  "XI",
-  "XII",
-  "XIII",
-  "XIV",
-] as const;
-
 export const CLINICAL_SUBJECT_IDS = [50, 51, 52, 53, 54, 55] as const;
 
 export const CONTENT_MINIMUMS = {

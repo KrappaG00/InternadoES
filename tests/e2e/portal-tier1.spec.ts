@@ -6,13 +6,12 @@ import {
 } from "./helpers/opaque";
 import {
   CLINICAL_SUBJECT_IDS,
-  CYCLE_ROMAN_NUMERALS,
   openMobileMenuIfPresent,
 } from "./helpers/portal";
 
 test.describe("Med8ES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
   test.describe("Module 1 & 5.1: Student Dashboard (/) & Internado Integration", () => {
-    test("P1-DASH-01: Root / renders Med8ES Doctorado en Medicina D00101 Plan 2025 metrics and minimums", async ({
+    test("P1-DASH-01: Root / renders Med8ES Doctorado en Medicina stages and content minimums", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
@@ -22,10 +21,12 @@ test.describe("Med8ES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
       const bodyText = await page.locator("body").innerText();
       expect(bodyText).toMatch(/Med8ES/);
       expect(bodyText).not.toMatch(/\bUES\b/i);
+      expect(bodyText).not.toMatch(/D00101/i);
       expect(bodyText).toMatch(/Doctorado en Medicina/i);
-      expect(bodyText).toMatch(/D00101/i);
-      expect(bodyText).toMatch(/306/);
-      expect(bodyText).toMatch(/55/);
+      expect(bodyText).toMatch(/Preclínica/);
+      expect(bodyText).toMatch(/Externado/);
+      expect(bodyText).toMatch(/Internado/);
+      expect(bodyText).toMatch(/Servicio\s+social/i);
       expect(bodyText).toMatch(/50[,.]?000/);
       expect(bodyText).toMatch(/3[,.]?000/);
       expect(bodyText).toMatch(/1[,.]?760/);
@@ -75,25 +76,21 @@ test.describe("Med8ES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
     });
   });
 
-  test.describe("Module 2: Interactive Malla Curricular (/malla)", () => {
-    test("P1-MALLA-01: /malla renders 14 cycles (I-XIV), 306 UV, and all 55 subjects", async ({
+  test.describe("Module 2: Interactive Stages & Subjects (/malla)", () => {
+    test("P1-MALLA-01: /malla renders 4 stages (Preclínica, Externado, Internado, Servicio social) and all 55 subjects", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
       await page.goto("/malla");
 
       const mainText = await page.locator("main").innerText();
-      expect(mainText).toMatch(/306/);
-      expect(mainText).toMatch(/55/);
+      expect(mainText).not.toMatch(/D00101/i);
+      expect(mainText).not.toMatch(/\b306\b/);
       expect(mainText).toMatch(/internado\s+rotatorio/i);
       expect(mainText).toMatch(/Preclínica/);
       expect(mainText).toMatch(/Externado/);
       expect(mainText).toMatch(/Internado/);
       expect(mainText).toMatch(/Servicio\s+social/i);
-
-      for (const roman of CYCLE_ROMAN_NUMERALS) {
-        expect(mainText).toMatch(new RegExp(`\\b${roman}\\b`));
-      }
 
       const subjectLinks = page.locator('main a[href*="/asignatura/"]');
       expect(await subjectLinks.count()).toBeGreaterThanOrEqual(55);
@@ -252,7 +249,7 @@ test.describe("Med8ES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
 
       const mainText = await page.locator("main").innerText();
       expect(mainText).toMatch(/planificador|calendario|meta/i);
-      expect(mainText).toMatch(/internado|ciclo|examen/i);
+      expect(mainText).toMatch(/internado|etapa|examen/i);
 
       await assertZeroStorageAndCookies(page);
       guards.assertAllClean();
@@ -260,16 +257,16 @@ test.describe("Med8ES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
   });
 
   test.describe("Module 7: Progress & Analytics (/progreso)", () => {
-    test("P1-PROG-01: /progreso renders grade 6.0 / CUM 7.0 targets and PDF/CSV export triggers", async ({
+    test("P1-PROG-01: /progreso renders stage/subject progress and PDF/CSV export triggers", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
       await page.goto("/progreso");
 
       const mainText = await page.locator("main").innerText();
-      expect(mainText).toMatch(/CUM/i);
-      expect(mainText).toMatch(/7\.0/);
-      expect(mainText).toMatch(/6\.0/);
+      expect(mainText).toMatch(/Asignaturas Aprobadas/i);
+      expect(mainText).toMatch(/Etapas Habilitadas/i);
+      expect(mainText).not.toMatch(/\bCUM\b/i);
 
       await expect(
         page.getByRole("button", { name: /pdf/i }).first()
@@ -304,14 +301,15 @@ test.describe("Med8ES Portal Tier 1 — Feature Coverage (Opaque-Box)", () => {
   });
 
   test.describe("Module 5.1: Internado Hub (/internado)", () => {
-    test("P1-INT-01: /internado renders Cycles XIII-XIV, 25 MINSAL topics, and links to /simulador", async ({
+    test("P1-INT-01: /internado renders Internado Rotatorio, 25 MINSAL topics, and links to /simulador", async ({
       page,
     }) => {
       const guards = attachOpaqueGuards(page);
       await page.goto("/internado");
 
       const mainText = await page.locator("main").innerText();
-      expect(mainText).toMatch(/XIII|XIV|Internado\s+Rotatorio/i);
+      expect(mainText).toMatch(/Internado\s+Rotatorio/i);
+      expect(mainText).not.toMatch(/Ciclos\s+XIII/i);
       for (const topic of CANONICAL_TOPICS.slice(0, 5)) {
         expect(mainText.toLowerCase()).toContain(
           topic.title.toLowerCase().slice(0, 12)

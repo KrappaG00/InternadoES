@@ -540,17 +540,8 @@ export function importCurriculumJsonOrCsv(text: string): CurriculumImportResult 
     }
   });
 
-  if (subjects.length !== 55) {
-    errors.push(
-      `La malla oficial D00101 exige exactamente 55 asignaturas (se recibieron ${subjects.length}).`
-    );
-  }
-
-  const totalUv = subjects.reduce((sum, s) => sum + s.uv, 0);
-  if (totalUv !== 306) {
-    errors.push(
-      `El total de Unidades Valorativas (UV) debe ser exactamente 306 (se calcularon ${totalUv} UV).`
-    );
+  if (subjects.length === 0) {
+    errors.push("El archivo de asignaturas debe incluir al menos una asignatura válida.");
   }
 
   const dagResult = validatePrerequisiteDag(subjects);

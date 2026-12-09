@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { getStageForYear } from "@/data/med8es-pensum";
 import { usePortal } from "@/lib/portal/store";
 
 function normalizeText(value: string): string {
@@ -49,10 +50,10 @@ export function GlobalSearch() {
       .filter((subject) => {
         const codeMatch = normalizeText(subject.code).includes(q);
         const nameMatch = normalizeText(subject.name).includes(q);
-        const cycleText = `ciclo ${subject.cycleLabel ?? subject.cycle} año ${subject.year}`;
-        const cycleMatch = normalizeText(cycleText).includes(q);
+        const stageName = getStageForYear(subject.year).name;
+        const stageMatch = normalizeText(stageName).includes(q);
 
-        if (codeMatch || nameMatch || cycleMatch) return true;
+        if (codeMatch || nameMatch || stageMatch) return true;
 
         const chapterMatch = state.theoryChapters.some(
           (ch) =>
@@ -73,7 +74,7 @@ export function GlobalSearch() {
   return (
     <div ref={containerRef} className="relative w-full sm:w-56 lg:w-64">
       <label htmlFor="global-subject-search" className="sr-only">
-        Ir a asignatura por código, título, ciclo o tema
+        Ir a asignatura por código, título, etapa o tema
       </label>
       <input
         id="global-subject-search"
@@ -103,6 +104,7 @@ export function GlobalSearch() {
             <ul className="space-y-1">
               {results.map((subject) => {
                 const status = subjectStatuses[subject.correlative] ?? "no_iniciada";
+                const stageName = getStageForYear(subject.year).name;
                 return (
                   <li key={subject.correlative}>
                     <Link
@@ -116,8 +118,7 @@ export function GlobalSearch() {
                           #{subject.correlative} · {subject.code}
                         </span>
                         <span className="text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-400">
-                          Ciclo {subject.cycleLabel ?? subject.cycle} · {subject.uv} UV ·{" "}
-                          {status.replace("_", " ")}
+                          {stageName} · {status.replace("_", " ")}
                         </span>
                       </div>
                       <span className="mt-0.5 text-xs font-semibold text-slate-900 dark:text-slate-100">

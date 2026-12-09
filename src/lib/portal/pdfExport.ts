@@ -1,3 +1,4 @@
+import { getStageForYear } from "@/data/med8es-pensum";
 import { sanitizeMedicalTextForPdf } from "@/lib/pdf/exportResult";
 import { formatApa7Reference } from "@/lib/portal/apa7";
 import { numberFiguresInChapter } from "@/lib/portal/images";
@@ -41,10 +42,10 @@ export async function exportTheoryChapterPdf(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
   doc.setTextColor(255, 255, 255);
-  doc.text(clean("UNIVERSIDAD DE EL SALVADOR - FACULTAD DE MEDICINA"), margin, 16);
+  doc.text(clean("MED8ES — DOCTORADO EN MEDICINA"), margin, 16);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.text(clean("Doctorado en Medicina | Plan de Estudio D00101 (2025)"), margin, 24);
+  doc.text(clean("Doctorado en Medicina | Material de Estudio"), margin, 24);
 
   doc.setTextColor(15, 23, 42);
   doc.setFont("helvetica", "bold");
@@ -63,7 +64,7 @@ export async function exportTheoryChapterPdf(
   );
   coverY += 7;
   doc.text(
-    clean(`Ciclo ${subject.cycleLabel ?? subject.cycle} (Año ${subject.year}) | ${subject.uv} UV`),
+    clean(`Etapa: ${getStageForYear(subject.year).name}`),
     margin,
     coverY
   );
@@ -282,7 +283,7 @@ export async function exportGlossaryPdf(
   doc.setFontSize(9);
   doc.setTextColor(71, 85, 105);
   doc.text(
-    clean(`Med8ES — Doctorado en Medicina (D00101 2025) | ${terms.length} término(s)`),
+    clean(`Med8ES — Doctorado en Medicina | ${terms.length} término(s)`),
     14,
     24
   );

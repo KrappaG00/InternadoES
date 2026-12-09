@@ -1,4 +1,4 @@
-import { CAREER_STAGES, MED8ES_STUDY_PLAN } from "@/data/med8es-pensum";
+import { CAREER_STAGES } from "@/data/med8es-pensum";
 import type { CareerStageId, Subject, SubjectStatus } from "@/types/portal";
 
 export interface DagValidationResult {
@@ -6,35 +6,12 @@ export interface DagValidationResult {
   errors: string[];
 }
 
-export interface UvProgressSummary {
-  earnedUv: number;
-  inProgressUv: number;
-  remainingUv: number;
-  totalUv: number;
+export interface SubjectProgressSummary {
   approvedSubjects: number;
   inProgressSubjects: number;
   blockedSubjects: number;
+  notStartedSubjects: number;
   totalSubjects: number;
-  completionPercentage: number;
-}
-
-export interface CumSummary {
-  cum: number;
-  gradedUv: number;
-  gradedSubjectsCount: number;
-  meetsMinCum: boolean;
-  passingCount: number;
-  failingCount: number;
-  minPassingGrade: number;
-  minCum: number;
-}
-
-export interface CycleProgressSummary {
-  cycle: number;
-  totalSubjects: number;
-  approvedSubjects: number;
-  earnedUv: number;
-  totalUv: number;
   completionPercentage: number;
 }
 
@@ -44,8 +21,6 @@ export interface StageProgressSummary {
   years: number[];
   totalSubjects: number;
   approvedSubjects: number;
-  earnedUv: number;
-  totalUv: number;
   completionPercentage: number;
   unlocked: boolean;
 }
@@ -239,145 +214,48 @@ export function computeSubjectStatuses(
 }
 
 /**
- * Calculates earned, in-progress, and remaining UV and subject counts.
+ * Calculates subject completion counts and percentage.
  */
-export function calculateUvProgress(
+export function calculateSubjectProgress(
   subjects: Subject[],
   statuses: Record<number, SubjectStatus>
-): UvProgressSummary {
-  let earnedUv = 0;
-  let inProgressUv = 0;
-  let totalUv = 0;
+): SubjectProgressSummary {
   let approvedSubjects = 0;
   let inProgressSubjects = 0;
   let blockedSubjects = 0;
+  let notStartedSubjects = 0;
 
   for (const subject of subjects) {
-    totalUv += subject.uv;
     const status = statuses[subject.correlative] ?? "no_iniciada";
     if (status === "aprobada") {
-      earnedUv += subject.uv;
       approvedSubjects += 1;
     } else if (status === "en_curso") {
-      inProgressUv += subject.uv;
       inProgressSubjects += 1;
     } else if (status === "bloqueada") {
       blockedSubjects += 1;
+    } else {
+      notStartedSubjects += 1;
     }
   }
 
-  const remainingUv = Math.max(0, totalUv - earnedUv);
+  const totalSubjects = subjects.length;
   const completionPercentage =
-    totalUv > 0 ? Math.round((earnedUv / totalUv) * 10000) / 100 : 0;
+    totalSubjects > 0
+      ? Math.round((approvedSubjects / totalSubjects) * 10000) / 100
+      : 0;
 
   return {
-    earnedUv,
-    inProgressUv,
-    remainingUv,
-    totalUv,
     approvedSubjects,
     inProgressSubjects,
     blockedSubjects,
-    totalSubjects: subjects.length,
+    notStartedSubjects,
+    totalSubjects,
     completionPercentage,
   };
 }
 
 /**
- * Calculates the weighted CUM (Coeficiente de Unidades de Mérito) by UV.
- * Compares against minimum passing grade (6.0) and minimum CUM (7.0).
- * Excludes any subject whose current status is "bloqueada".
- */
-export function calculateCum(
-  subjects: Subject[],
-  statuses: Record<number, SubjectStatus>,
-  grades: Record<number, number>,
-  minPassingGrade: number = MED8ES_STUDY_PLAN.minPassingGrade,
-  minCum: number = MED8ES_STUDY_PLAN.minCum
-): CumSummary {
-  let totalMeritUnits = 0;
-  let gradedUv = 0;
-  let gradedSubjectsCount = 0;
-  let passingCount = 0;
-  let failingCount = 0;
-
-  for (const subject of subjects) {
-    if (statuses[subject.correlative] === "bloqueada") {
-      continue;
-    }
-
-    const grade = grades[subject.correlative];
-    if (typeof grade !== "number" || !Number.isFinite(grade)) {
-      continue;
-    }
-
-    const clampedGrade = Math.max(0, Math.min(10, grade));
-    totalMeritUnits += clampedGrade * subject.uv;
-    gradedUv += subject.uv;
-    gradedSubjectsCount += 1;
-
-    if (clampedGrade >= minPassingGrade) {
-      passingCount += 1;
-    } else {
-      failingCount += 1;
-    }
-  }
-
-  const cum = gradedUv > 0 ? Math.round((totalMeritUnits / gradedUv) * 100) / 100 : 0;
-  const meetsMinCum = gradedUv > 0 && cum >= minCum;
-
-  return {
-    cum,
-    gradedUv,
-    gradedSubjectsCount,
-    meetsMinCum,
-    passingCount,
-    failingCount,
-    minPassingGrade,
-    minCum,
-  };
-}
-
-/**
- * Calculates progress grouped by cycle (1..13/14).
- */
-export function calculateCycleProgress(
-  subjects: Subject[],
-  statuses: Record<number, SubjectStatus>
-): CycleProgressSummary[] {
-  const map = new Map<number, { total: number; approved: number; earnedUv: number; totalUv: number }>();
-
-  for (const subject of subjects) {
-    const entry = map.get(subject.cycle) ?? {
-      total: 0,
-      approved: 0,
-      earnedUv: 0,
-      totalUv: 0,
-    };
-    entry.total += 1;
-    entry.totalUv += subject.uv;
-    if (statuses[subject.correlative] === "aprobada") {
-      entry.approved += 1;
-      entry.earnedUv += subject.uv;
-    }
-    map.set(subject.cycle, entry);
-  }
-
-  return Array.from(map.entries())
-    .sort(([a], [b]) => a - b)
-    .map(([cycle, data]) => ({
-      cycle,
-      totalSubjects: data.total,
-      approvedSubjects: data.approved,
-      earnedUv: data.earnedUv,
-      totalUv: data.totalUv,
-      completionPercentage:
-        data.totalUv > 0 ? Math.round((data.earnedUv / data.totalUv) * 10000) / 100 : 0,
-    }));
-}
-
-/**
- * Checks whether the Internado Rotatorio (subjects 50-55, Ciclos XIII-XIV) is unlocked.
+ * Checks whether the Internado Rotatorio (subjects 50-55) is unlocked.
  * Requires all prerequisites of Internado subjects (46, 47, 48, 49) to be "aprobada".
  */
 export function isInternadoUnlocked(
@@ -425,8 +303,6 @@ export function calculateStageProgress(
         years: stage.years,
         totalSubjects: 0,
         approvedSubjects: 0,
-        earnedUv: 0,
-        totalUv: 0,
         completionPercentage: 0,
         unlocked: servicioSocialUnlocked,
       };
@@ -437,10 +313,6 @@ export function calculateStageProgress(
     const approvedSubjects = stageSubjects.filter(
       (s) => statuses[s.correlative] === "aprobada"
     ).length;
-    const totalUv = stageSubjects.reduce((sum, s) => sum + s.uv, 0);
-    const earnedUv = stageSubjects
-      .filter((s) => statuses[s.correlative] === "aprobada")
-      .reduce((sum, s) => sum + s.uv, 0);
 
     let unlocked = true;
     if (stage.id === "externado") {
@@ -455,10 +327,10 @@ export function calculateStageProgress(
       years: stage.years,
       totalSubjects,
       approvedSubjects,
-      earnedUv,
-      totalUv,
       completionPercentage:
-        totalUv > 0 ? Math.round((earnedUv / totalUv) * 10000) / 100 : 0,
+        totalSubjects > 0
+          ? Math.round((approvedSubjects / totalSubjects) * 10000) / 100
+          : 0,
       unlocked,
     };
   });

@@ -25,15 +25,13 @@ import {
   type DetailedContentProgress,
 } from "@/lib/portal/completeness";
 import {
-  calculateCum,
-  calculateCycleProgress,
-  calculateUvProgress,
+  calculateStageProgress,
+  calculateSubjectProgress,
   computeSubjectStatuses,
   isInternadoUnlocked,
   isSubjectUnlocked,
-  type CumSummary,
-  type CycleProgressSummary,
-  type UvProgressSummary,
+  type StageProgressSummary,
+  type SubjectProgressSummary,
 } from "@/lib/portal/prerequisites";
 import {
   deleteSubjectFromIdb,
@@ -152,9 +150,8 @@ export interface PortalContextValue {
   role: UserRole;
   setRole: (role: UserRole) => void;
   subjectStatuses: Record<number, SubjectStatus>;
-  uvProgress: UvProgressSummary;
-  cumSummary: CumSummary;
-  cycleProgress: CycleProgressSummary[];
+  subjectProgress: SubjectProgressSummary;
+  stageProgress: StageProgressSummary[];
   internadoUnlocked: boolean;
   manifest: PortalManifest | null;
   loadedSubjects: Record<number, boolean>;
@@ -529,18 +526,13 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     [state.subjects, state.rawSubjectStatuses]
   );
 
-  const uvProgress = useMemo(
-    () => calculateUvProgress(state.subjects, subjectStatuses),
+  const subjectProgress = useMemo(
+    () => calculateSubjectProgress(state.subjects, subjectStatuses),
     [state.subjects, subjectStatuses]
   );
 
-  const cumSummary = useMemo(
-    () => calculateCum(state.subjects, subjectStatuses, state.subjectGrades),
-    [state.subjects, subjectStatuses, state.subjectGrades]
-  );
-
-  const cycleProgress = useMemo(
-    () => calculateCycleProgress(state.subjects, subjectStatuses),
+  const stageProgress = useMemo(
+    () => calculateStageProgress(state.subjects, subjectStatuses),
     [state.subjects, subjectStatuses]
   );
 
@@ -1188,9 +1180,8 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       role,
       setRole,
       subjectStatuses,
-      uvProgress,
-      cumSummary,
-      cycleProgress,
+      subjectProgress,
+      stageProgress,
       internadoUnlocked,
       manifest,
       loadedSubjects,
@@ -1227,9 +1218,8 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       role,
       setRole,
       subjectStatuses,
-      uvProgress,
-      cumSummary,
-      cycleProgress,
+      subjectProgress,
+      stageProgress,
       internadoUnlocked,
       manifest,
       loadedSubjects,

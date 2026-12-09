@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { SUBJECT_CONTENT_MINIMUMS } from "@/data/med8es-pensum";
+import { SUBJECT_CONTENT_MINIMUMS, getStageForYear } from "@/data/med8es-pensum";
 import { isValidDoiFormat, validateApa7Chapter } from "@/lib/portal/apa7";
 import {
   getCompletenessBlockers,
@@ -290,7 +290,7 @@ export function AdminView() {
       setImportFeedback({
         ok: res.valid,
         message: res.valid
-          ? `Malla curricular válida: ${res.subjects.length} asignaturas y 306 UV verificadas.`
+          ? `Malla de asignaturas válida: ${res.subjects.length} asignaturas verificadas.`
           : `Esquema de malla inválido (${res.errors.length} error(es)).`,
         details: res.errors,
       });
@@ -535,7 +535,7 @@ export function AdminView() {
               Panel de Administración, Importadores y Control de Completitud
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Gestión de malla D00101, importadores (CSV, JSON, Markdown, HTML, DOCX, PDF), validador APA 7, licencias de imágenes y bloqueo de contenido completo.
+              Gestión de asignaturas, importadores (CSV, JSON, Markdown, HTML, DOCX, PDF), validador APA 7, licencias de imágenes y bloqueo de contenido completo.
             </p>
           </div>
 
@@ -633,7 +633,7 @@ export function AdminView() {
             Importadores con Pre-validación (CSV, JSON, Markdown, HTML, DOCX, PDF)
           </h2>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-            Procesamiento 100% local en el navegador: valida 6 opciones (A–F), duplicados de flashcards/preguntas, estructura de capítulos y esquema oficial de 55 asignaturas.
+            Procesamiento 100% local en el navegador: valida 6 opciones (A–F), duplicados de flashcards/preguntas, estructura de capítulos y grafo DAG de asignaturas.
           </p>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -657,7 +657,7 @@ export function AdminView() {
                 <option value="teoria_md">Teoría (Markdown # / ## / ###)</option>
                 <option value="teoria_html">Teoría (HTML)</option>
                 <option value="teoria_pdf">Teoría (Texto extraído de PDF)</option>
-                <option value="malla">Malla Curricular (55 asignaturas / 306 UV)</option>
+                <option value="malla">Malla de Asignaturas (CSV / JSON)</option>
               </select>
             </div>
 
@@ -1014,7 +1014,7 @@ export function AdminView() {
       {activeTab === "malla" && (
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            Malla Curricular D00101 (55 asignaturas · 306 UV)
+            Asignaturas — Doctorado en Medicina
           </h2>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
             Control de estado por asignatura respetando el grafo acíclico de prerrequisitos.
@@ -1026,7 +1026,7 @@ export function AdminView() {
                   <th className="px-3 py-2">#</th>
                   <th className="px-3 py-2">Código</th>
                   <th className="px-3 py-2">Asignatura</th>
-                  <th className="px-3 py-2">UV</th>
+                  <th className="px-3 py-2">Etapa</th>
                   <th className="px-3 py-2">Estado</th>
                 </tr>
               </thead>
@@ -1038,7 +1038,7 @@ export function AdminView() {
                       <td className="px-3 py-2 font-bold">{s.correlative}</td>
                       <td className="px-3 py-2">{s.code}</td>
                       <td className="px-3 py-2">{s.name}</td>
-                      <td className="px-3 py-2">{s.uv}</td>
+                      <td className="px-3 py-2">{getStageForYear(s.year).name}</td>
                       <td className="px-3 py-2">
                         <select
                           aria-label={`Estado ${s.name}`}

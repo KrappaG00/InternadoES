@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   SUBJECT_CONTENT_MINIMUMS,
-  MED8ES_STUDY_PLAN,
   getStageForYear,
 } from "@/data/med8es-pensum";
 import { sanitizeMedicalTextForPdf } from "@/lib/pdf/exportResult";
@@ -26,13 +25,8 @@ interface SubjectAnalyticsRow {
   correlative: number;
   code: string;
   name: string;
-  cycle: number;
-  cycleLabel: string;
   stageName: string;
-  uv: number;
   status: SubjectStatus;
-  grade: number | undefined;
-  meetsMinGrade: boolean | null;
   theoryWords: number;
   flashcardsTotal: number;
   flashcardsMastered: number;
@@ -44,7 +38,7 @@ interface SubjectAnalyticsRow {
 }
 
 export function AnalyticsView() {
-  const { state, subjectStatuses, uvProgress, cumSummary } = usePortal();
+  const { state, subjectStatuses, subjectProgress, stageProgress } = usePortal();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -53,11 +47,6 @@ export function AnalyticsView() {
   const subjectRows = useMemo<SubjectAnalyticsRow[]>(() => {
     return state.subjects.map((subj) => {
       const status = subjectStatuses[subj.correlative] ?? "no_iniciada";
-      const grade = state.subjectGrades[subj.correlative];
-      const meetsMinGrade =
-        typeof grade === "number"
-          ? grade >= MED8ES_STUDY_PLAN.minPassingGrade
-          : null;
 
       const content = computeSubjectContentProgress(subj.correlative, state);
       const subjCards = state.flashcards.filter(
@@ -88,13 +77,8 @@ export function AnalyticsView() {
         correlative: subj.correlative,
         code: subj.code,
         name: subj.name,
-        cycle: subj.cycle,
-        cycleLabel: subj.cycleLabel ?? String(subj.cycle),
         stageName: getStageForYear(subj.year).name,
-        uv: subj.uv,
         status,
-        grade,
-        meetsMinGrade,
         theoryWords: content.theoryWordCount,
         flashcardsTotal: subjCards.length,
         flashcardsMastered: mastered,
@@ -162,13 +146,6 @@ export function AnalyticsView() {
       }
     }
 
-    const lowGradeSubjects = subjectRows
-      .filter((r) => typeof r.grade === "number" && r.grade < MED8ES_STUDY_PLAN.minPassingGrade)
-      .map((r) => ({
-        label: `#${r.correlative} ${r.name} (nota ${r.grade?.toFixed(2)} < 6.0)`,
-        href: `/asignatura/${r.correlative}`,
-      }));
-
     const weakTopicRecs = Array.from(topicCounts.entries())
       .sort((a, b) => b[1] - a[1])
       .slice(0, 5)
@@ -177,8 +154,8 @@ export function AnalyticsView() {
         href: "/simuladores",
       }));
 
-    return [...lowGradeSubjects, ...weakTopicRecs];
-  }, [state.simulatorAttempts, subjectRows]);
+    return weakTopicRecs;
+  }, [state.simulatorAttempts]);
 
   const handleExportCsv = () => {
     const escapeCell = (val: string) => {
@@ -194,10 +171,7 @@ export function AnalyticsView() {
       "Codigo",
       "Asignatura",
       "Etapa",
-      "Ciclo",
-      "UV",
       "Estado",
-      "Nota (Min 6.0)",
       "Palabras Teoria",
       "Flashcards Dominadas",
       "Precision Simulador (%)",
@@ -212,10 +186,7 @@ export function AnalyticsView() {
         escapeCell(r.code),
         escapeCell(r.name),
         escapeCell(r.stageName),
-        escapeCell(r.cycleLabel),
-        String(r.uv),
         escapeCell(STATUS_LABELS[r.status]),
-        r.grade !== undefined ? r.grade.toFixed(2) : "-",
         String(r.theoryWords),
         `${r.flashcardsMastered}/${r.flashcardsTotal}`,
         r.avgAccuracy !== null ? `${r.avgAccuracy}%` : "-",
@@ -259,7 +230,7 @@ export function AnalyticsView() {
       doc.setFontSize(9);
       doc.text(
         clean(
-          `Plan D00101 (2025) | CUM: ${cumSummary.cum.toFixed(2)} (Mínimo 7.0) | Nota mínima: 6.0 | UV aprobadas: ${uvProgress.earnedUv}/${uvProgress.totalUv}`
+          `Doctorado en Medicina | Asignaturas aprobadas: ${subjectProgress.approvedSubjects}/${subjectProgress.totalSubjects} (${subjectProgress.completionPercentage}%)`
         ),
         14,
         18
@@ -273,10 +244,7 @@ export function AnalyticsView() {
             "Código",
             "Asignatura",
             "Etapa",
-            "Ciclo",
-            "UV",
             "Estado",
-            "Nota",
             "Teoría (pal.)",
             "Cards Dom.",
             "Simulador",
@@ -287,10 +255,7 @@ export function AnalyticsView() {
           clean(r.code),
           clean(r.name),
           clean(r.stageName),
-          clean(r.cycleLabel),
-          String(r.uv),
           clean(STATUS_LABELS[r.status]),
-          r.grade !== undefined ? r.grade.toFixed(2) : "-",
           String(r.theoryWords),
           `${r.flashcardsMastered}/${r.flashcardsTotal}`,
           r.avgAccuracy !== null ? `${r.avgAccuracy}%` : "-",
@@ -319,7 +284,7 @@ export function AnalyticsView() {
               Progreso Académico y Analítica Detallada
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Comparación contra nota mínima ({MED8ES_STUDY_PLAN.minPassingGrade.toFixed(1)}), CUM mínimo ({MED8ES_STUDY_PLAN.minCum.toFixed(1)}), evolución de simuladores y mínimos de contenido.
+              Seguimiento por etapas de Doctorado en Medicina, evolución de simuladores y mínimos de contenido.
             </p>
           </div>
 
@@ -347,30 +312,25 @@ export function AnalyticsView() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            CUM Ponderado (Mín. 7.0)
+            Asignaturas Aprobadas
           </p>
           <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
-            {cumSummary.cum.toFixed(2)}
+            {subjectProgress.approvedSubjects} / {subjectProgress.totalSubjects}
           </p>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-            {cumSummary.gradedSubjectsCount === 0
-              ? "Sin notas registradas · Meta: ≥ 7.0"
-              : cumSummary.meetsMinCum
-                ? "✓ Cumple CUM mínimo 7.0"
-                : "⚠ Por debajo de CUM 7.0"}
+            {subjectProgress.completionPercentage}% completado
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Nota Mínima Aprobación (6.0)
+            Etapas Habilitadas
           </p>
           <p className="mt-2 text-3xl font-extrabold text-teal-700 dark:text-teal-300">
-            {cumSummary.passingCount} / {cumSummary.gradedSubjectsCount}
+            {stageProgress.filter((s) => s.unlocked).length} / {stageProgress.length}
           </p>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-            Reprobadas (&lt; 6.0): {cumSummary.failingCount} · UV aprobadas:{" "}
-            {uvProgress.earnedUv}/{uvProgress.totalUv}
+            Preclínica · Externado · Internado · Servicio social
           </p>
         </div>
 
@@ -394,7 +354,7 @@ export function AnalyticsView() {
             {globalMetrics.masteredCards} / {globalMetrics.totalFlashcards}
           </p>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-            Asignaturas aprobadas: {uvProgress.approvedSubjects}/{uvProgress.totalSubjects}
+            En curso: {subjectProgress.inProgressSubjects} · Bloqueadas: {subjectProgress.blockedSubjects}
           </p>
         </div>
       </div>
@@ -494,7 +454,7 @@ export function AnalyticsView() {
           </h2>
           {errorRecommendations.length === 0 ? (
             <p className="mt-3 rounded-xl bg-emerald-50 p-4 text-xs text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
-              Sin alertas de rendimiento por debajo de 6.0 ni temas débiles registrados.
+              Sin temas débiles registrados en simuladores.
             </p>
           ) : (
             <ul className="mt-3 space-y-2 text-xs">
@@ -523,7 +483,7 @@ export function AnalyticsView() {
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            Analítica por Asignatura (55 asignaturas · D00101)
+            Analítica por Asignatura
           </h2>
           <div className="flex flex-wrap gap-2">
             <input
@@ -555,10 +515,7 @@ export function AnalyticsView() {
                 <th className="px-3 py-2 font-bold">#</th>
                 <th className="px-3 py-2 font-bold">Asignatura</th>
                 <th className="px-3 py-2 font-bold">Etapa</th>
-                <th className="px-3 py-2 font-bold">Ciclo</th>
-                <th className="px-3 py-2 font-bold">UV</th>
                 <th className="px-3 py-2 font-bold">Estado</th>
-                <th className="px-3 py-2 font-bold">Nota (≥6.0)</th>
                 <th className="px-3 py-2 font-bold">Teoría</th>
                 <th className="px-3 py-2 font-bold">Cards Dom.</th>
                 <th className="px-3 py-2 font-bold">Simulador</th>
@@ -588,24 +545,7 @@ export function AnalyticsView() {
                   <td className="px-3 py-2 font-medium text-teal-800 dark:text-teal-300">
                     {row.stageName}
                   </td>
-                  <td className="px-3 py-2">{row.cycleLabel}</td>
-                  <td className="px-3 py-2 font-semibold">{row.uv}</td>
                   <td className="px-3 py-2">{STATUS_LABELS[row.status]}</td>
-                  <td className="px-3 py-2 font-semibold">
-                    {row.grade !== undefined ? (
-                      <span
-                        className={
-                          row.meetsMinGrade
-                            ? "text-emerald-700 dark:text-emerald-300"
-                            : "text-rose-700 dark:text-rose-300"
-                        }
-                      >
-                        {row.grade.toFixed(2)}
-                      </span>
-                    ) : (
-                      "-"
-                    )}
-                  </td>
                   <td className="px-3 py-2">
                     {row.theoryWords.toLocaleString("es-ES")} pal.
                   </td>
