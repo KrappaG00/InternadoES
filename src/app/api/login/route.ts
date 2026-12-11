@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { authenticate } from "@/lib/auth/users.server";
 import { LoginRateLimiter } from "@/lib/auth/rateLimit";
 import { shouldUseSecureCookie, roleHome } from "@/lib/auth/policy";
-import { SESSION_COOKIE, SESSION_TTL_SECONDS, getSessionSecret, signSession } from "@/lib/auth/session";
+import { SESSION_COOKIE, SESSION_TTL_SECONDS, tryGetSessionSecret, signSession } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +26,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const secret = tryGetSessionSecret();
+  if (!secret) {
+    return NextResponse.json(
+      { error: "Falta configurar SESSION_SECRET (mínimo 16 caracteres) en las variables de entorno de Vercel." },
+      { status: 503, headers: NO_STORE },
+    );
+  }
+
   let body: unknown = null;
   try {
     body = await req.json();
@@ -45,7 +53,7 @@ export async function POST(req: NextRequest) {
   }
 
   limiter.recordSuccess(key);
-  const token = await signSession({ role: result.role, id: result.id }, getSessionSecret());
+  const token = await signSession({ role: result.role, id: result.id }, secret);
   const res = NextResponse.json({ ok: true, redirect: roleHome(result.role) }, { headers: NO_STORE });
   res.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,

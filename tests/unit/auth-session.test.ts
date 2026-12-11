@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getSessionSecret, signSession, verifySession, SESSION_TTL_SECONDS } from "@/lib/auth/session";
+import { getSessionSecret, tryGetSessionSecret, signSession, verifySession, SESSION_TTL_SECONDS } from "@/lib/auth/session";
 import { LoginRateLimiter } from "@/lib/auth/rateLimit";
 
 const SECRET = "unit-test-secret-0123456789";
@@ -42,6 +42,8 @@ describe("session tokens", () => {
   it("requires SESSION_SECRET in production but has a dev default otherwise", () => {
     expect(() => getSessionSecret({ NODE_ENV: "production" })).toThrow();
     expect(() => getSessionSecret({ NODE_ENV: "production", SESSION_SECRET: "short" })).toThrow();
+    expect(tryGetSessionSecret({ NODE_ENV: "production" })).toBeNull();
+    expect(tryGetSessionSecret({ NODE_ENV: "production", SESSION_SECRET: "short" })).toBeNull();
     expect(getSessionSecret({ NODE_ENV: "production", SESSION_SECRET: "x".repeat(32) })).toBe("x".repeat(32));
     expect(getSessionSecret({ NODE_ENV: "development" }).length).toBeGreaterThan(16);
   });

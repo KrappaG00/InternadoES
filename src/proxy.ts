@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { decideAccess, LOGIN_PATH } from "@/lib/auth/policy";
-import { SESSION_COOKIE, getSessionSecret, verifySession } from "@/lib/auth/session";
+import { SESSION_COOKIE, tryGetSessionSecret, verifySession } from "@/lib/auth/session";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const session = await verifySession(
-    request.cookies.get(SESSION_COOKIE)?.value,
-    getSessionSecret(),
-  );
+  const secret = tryGetSessionSecret();
+  const session = secret
+    ? await verifySession(request.cookies.get(SESSION_COOKIE)?.value, secret)
+    : null;
   const decision = decideAccess(pathname, session?.r ?? null);
 
   let response: NextResponse;

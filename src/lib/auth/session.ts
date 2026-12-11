@@ -30,6 +30,14 @@ export function getSessionSecret(env: Record<string, string | undefined> = proce
   return DEV_SECRET;
 }
 
+export function tryGetSessionSecret(env: Record<string, string | undefined> = process.env): string | null {
+  try {
+    return getSessionSecret(env);
+  } catch {
+    return null;
+  }
+}
+
 function toB64Url(bytes: Uint8Array): string {
   let bin = "";
   for (const b of bytes) bin += String.fromCharCode(b);

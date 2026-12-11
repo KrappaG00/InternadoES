@@ -29,7 +29,9 @@ export function LoginForm() {
       setError(
         res.status === 429
           ? "Demasiados intentos. Inténtalo de nuevo más tarde."
-          : "Usuario o contraseña incorrectos.",
+          : res.status === 503
+            ? "Falta configurar SESSION_SECRET en las variables de entorno del servidor (Vercel)."
+            : "Usuario o contraseña incorrectos.",
       );
     } catch {
       setError("No se pudo iniciar sesión. Revisa tu conexión e inténtalo de nuevo.");
