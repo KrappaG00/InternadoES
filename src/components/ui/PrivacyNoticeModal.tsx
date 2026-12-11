@@ -37,11 +37,15 @@ export function PrivacyNoticeModal({ open, onClose }: PrivacyNoticeModalProps) {
             Garantía Técnica Verificable
           </h2>
           <p className="mt-1 text-slate-600">
-            Esta aplicación es 100% estática y se ejecuta íntegramente en tu
-            navegador: cero uso de <code className="font-mono">localStorage</code>,
-            cero <code className="font-mono">document.cookie</code>, cero
-            telemetría y cero solicitudes de red hacia servidores de analítica o
-            bases de datos externas.
+            Los contenidos y tu progreso se procesan en tu navegador:
+            cero uso de <code className="font-mono">localStorage</code> por
+            defecto, cero telemetría y cero solicitudes de red hacia servicios
+            de analítica o bases de datos externas. El servidor solo verifica
+            tu usuario y contraseña y emite una cookie de sesión estrictamente
+            necesaria, <code className="font-mono">HttpOnly</code> y firmada,
+            que no contiene datos personales (solo rol e identificador opaco) y
+            expira en 8 horas o al cerrar sesión. No se almacenan ni se
+            registran datos de las personas usuarias.
           </p>
         </div>
 

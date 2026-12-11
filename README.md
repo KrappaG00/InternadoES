@@ -1,6 +1,6 @@
 # Med8ES — Doctorado en Medicina
 
-Aplicación web responsive tipo PWA construida con **Next.js (App Router, `output: "export"`)**, **React 19**, **TypeScript (`strict: true`)** y **Tailwind CSS v4** para estudiantes, docentes y administradores del **Doctorado en Medicina**.
+Aplicación web responsive tipo PWA construida con **Next.js (App Router, servidor con login y proxy)**, **React 19**, **TypeScript (`strict: true`)** y **Tailwind CSS v4** para estudiantes, docentes y administradores del **Doctorado en Medicina**.
 
 Integra de forma nativa el **Simulador de Examen de Admisión al Internado Rotatorio MINSAL 2027 (ENAI)** sin duplicar lógica ni depender de servidores externos.
 
@@ -47,7 +47,7 @@ npm run typecheck
 # Pruebas unitarias (Vitest)
 npm test
 
-# Exportación estática (Next.js output: "export" -> out/)
+# Build de producción (servidor Next.js; ya NO es exportación estática)
 npm run build
 ```
 
@@ -71,7 +71,7 @@ El **Simulador de Examen de Admisión al Internado** ya forma parte del mismo re
   3. Enlace **"Simulador de Internado"** en la barra de navegación principal (`Navbar.tsx`).
 
 ### Cómo ejecutarlo junto al portal
-Al iniciar `npm run dev` (o servir `out/` tras `npm run build`), el simulador queda disponible directamente en `/simulador` dentro del mismo despliegue.
+Al iniciar `npm run dev` (o ejecutar `npm run build && npm start`), el simulador queda disponible directamente en `/simulador` dentro del mismo despliegue.
 
 ### Cómo cambiar la ruta mediante variable de entorno
 Si deseas apuntar a una ruta personalizada, define `NEXT_PUBLIC_INTERNADO_SIMULATOR_PATH` en `.env.local` o en tu proveedor de despliegue (por ejemplo Vercel):
@@ -125,3 +125,28 @@ Cada asignatura completa de **Doctorado en Medicina** exige **50,000 palabras** 
   - `npm run generate:portal -- --subjects 1`: genera fragmentos compactos y actualiza `manifest.json`.
   - `npm run validate:portal`: valida esquemas, mínimos oficiales (50k/3k/1,760/150), balance A–F, APA 7, licencias de figuras y presupuesto `< 100 MB` de Vercel Hobby.
 
+
+
+## Autenticación (login en servidor)
+
+El portal exige inicio de sesión real: sin sesión, toda ruta (páginas, `/data/*`, `/api/*` privadas) redirige a `/login`.
+
+- **Proxy** (`src/proxy.ts`, antes `middleware`): verifica la cookie y aplica la política de roles (`src/lib/auth/policy.ts`, módulo puro y probado).
+- **Cookie de sesión** `med8es_session`: `HttpOnly`, `SameSite=Strict`, `Secure` en producción (se permite sin `Secure` solo en `http://localhost` para desarrollo/pruebas), firmada con HMAC-SHA256 (Web Crypto), expira en 8 h. Contiene únicamente rol, id opaco (`admin`/`tester`) y expiración; ningún dato personal.
+- **Contraseñas**: solo hashes salados `scrypt` en `src/lib/auth/users.server.ts` (módulo `server-only`), comparación en tiempo constante y hash ficticio para usuarios desconocidos. Nunca hay contraseñas en texto plano en el repositorio.
+- `POST /api/login` (JSON `{username, password}`), `POST /api/logout` (borra la cookie y la caché del navegador). Límite de intentos en memoria por IP (best-effort) y retardo constante en fallos; mensajes de error genéricos.
+- **Roles**: `admin` ve todo. `tester` solo `/internado`, `/simulador`, `/casos`, `/glosario`, `/teoria/*` y sus datos (`/data/mcqs`, `/data/cases`, `/data/theory`, `/data/glossary*`, `/data/manifest.json`); lo demás redirige a `/internado` (o 403 para datos/API).
+- **Service worker**: network-only; no guarda páginas ni datos y purga cualquier caché previa.
+
+### Variables de entorno
+
+| Variable | Descripción |
+|---|---|
+| `SESSION_SECRET` | **Obligatoria en producción** (≥16 caracteres, recomendado 48 bytes aleatorios: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`). Si falta en producción, el servidor lanza error. En desarrollo se usa un valor por defecto inseguro. Configúrala en Vercel → Settings → Environment Variables. Ver `.env.example`. |
+
+Para pruebas, define las credenciales en el archivo ignorado por git `.env.test.local` (`E2E_ADMIN_USER`, `E2E_ADMIN_PASSWORD`, `E2E_TESTER_USER`, `E2E_TESTER_PASSWORD`, …). Nunca las subas al repositorio.
+
+Para generar un nuevo hash: usa `crypto.scryptSync(password, salt16, 32, {N:16384,r:8,p:1})` y guarda `scrypt$16384$8$1$<salt b64url>$<hash b64url>` (ver `src/lib/auth/password.ts`).
+
+### Privacidad
+Solo se usa una cookie de sesión estrictamente necesaria; no se almacenan ni registran datos personales (minimización, Ley para la Protección de Datos Personales de El Salvador). El aviso de privacidad de la app lo refleja.

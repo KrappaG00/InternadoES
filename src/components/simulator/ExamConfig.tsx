@@ -332,7 +332,8 @@ export function ExamConfig({
             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
               Por defecto tu progreso vive únicamente en memoria temporal (se
               borra al recargar o cerrar la pestaña). Nunca usamos{" "}
-              <code className="font-mono">localStorage</code> ni cookies.
+              <code className="font-mono">localStorage</code>; la única cookie es
+              la de inicio de sesión, estrictamente necesaria.
             </p>
 
             <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3">

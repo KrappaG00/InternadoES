@@ -8,6 +8,8 @@ import { usePortal } from "@/lib/portal/store";
 import type { UserRole } from "@/types/portal";
 import { GlobalSearch } from "./GlobalSearch";
 import { ThemeToggle } from "./ThemeToggle";
+import { LogoutButton } from "./LogoutButton";
+import { isLinkVisibleForRole, roleHome, type Role } from "@/lib/auth/policy";
 
 const ROLE_LABELS: Record<UserRole, string> = {
   estudiante: "Estudiante",
@@ -16,14 +18,14 @@ const ROLE_LABELS: Record<UserRole, string> = {
   invitado: "Invitado",
 };
 
-export function Navbar() {
+export function Navbar({ authRole = null }: { authRole?: Role | null }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { role, setRole } = usePortal();
 
   const internadoSimPath = getInternadoSimulatorPath();
 
-  const primaryNavLinks: ReadonlyArray<{
+  const allNavLinks: ReadonlyArray<{
     href: string;
     label: string;
     prefetch?: boolean;
@@ -40,11 +42,17 @@ export function Navbar() {
     { href: "/casos", label: "Casos" },
     { href: "/glosario", label: "Glosario" },
   ];
+  const primaryNavLinks = allNavLinks.filter((item) =>
+    isLinkVisibleForRole(item.href, authRole),
+  );
+  const isAdmin = authRole === "admin";
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
+
+  if (pathname === "/login") return null;
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/95">
@@ -52,7 +60,7 @@ export function Navbar() {
         {/* Top bar: Brand + Global Search + Role Badge + Theme Toggle + Mobile Menu */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/"
+            href={authRole ? roleHome(authRole) : "/"}
             className="flex items-center gap-2.5 rounded-lg py-1 pr-2 text-slate-900 dark:text-slate-100"
           >
             <span
@@ -72,9 +80,9 @@ export function Navbar() {
           </Link>
 
           <div className="hidden flex-1 justify-end md:flex md:items-center md:gap-2.5">
-            <GlobalSearch />
+            {isAdmin && <GlobalSearch />}
 
-            <button
+            {isAdmin && <button
               type="button"
               id="navbar-role-select"
               aria-label="Cambiar rol activo"
@@ -89,9 +97,10 @@ export function Navbar() {
                 Rol:
               </span>
               <span>{ROLE_LABELS[role]}</span>
-            </button>
+            </button>}
 
             <ThemeToggle />
+            {authRole && <LogoutButton />}
           </div>
 
           {/* Mobile controls */}
@@ -149,9 +158,9 @@ export function Navbar() {
           aria-label="Navegación móvil"
           className="space-y-3 border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900 md:hidden"
         >
-          <GlobalSearch />
+          {isAdmin && <GlobalSearch />}
 
-          <button
+          {isAdmin && <button
             type="button"
             id="mobile-role-select"
             aria-label="Cambiar rol activo"
@@ -166,7 +175,7 @@ export function Navbar() {
               Rol activo
             </span>
             <span>{ROLE_LABELS[role]}</span>
-          </button>
+          </button>}
 
           <ul className="grid grid-cols-2 gap-1.5">
             {primaryNavLinks.map((item) => {
@@ -190,6 +199,11 @@ export function Navbar() {
               );
             })}
           </ul>
+          {authRole && (
+            <div className="border-t border-slate-200 pt-2 dark:border-slate-800">
+              <LogoutButton />
+            </div>
+          )}
         </nav>
       )}
     </header>

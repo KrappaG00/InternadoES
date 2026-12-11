@@ -1,4 +1,21 @@
+import fs from "node:fs";
 import { defineConfig } from "@playwright/test";
+
+// Load E2E_* credentials from the gitignored .env.test.local (never committed).
+try {
+  for (const line of fs.readFileSync(".env.test.local", "utf-8").split(/\r?\n/)) {
+    const m = /^\s*(E2E_[A-Z0-9_]+)\s*=\s*(.*)\s*$/.exec(line);
+    if (m && process.env[m[1]!] === undefined) {
+      process.env[m[1]!] = m[2]!.replace(/^(['"])(.*)\1$/, "$2");
+    }
+  }
+} catch {
+  // file absent: credentials must come from the environment
+}
+
+// Non-secret random placeholder, only for the local test server.
+const TEST_SESSION_SECRET =
+  process.env.SESSION_SECRET ?? "e2e-test-only-secret-7f3a9c1d5b8e2a4f6c0d9e1b";
 
 const BASE_URL = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const CHROME_PATH = process.env.PLAYWRIGHT_CHROME_PATH ?? "/usr/bin/google-chrome";
@@ -6,6 +23,7 @@ const CHROME_PATH = process.env.PLAYWRIGHT_CHROME_PATH ?? "/usr/bin/google-chrom
 export default defineConfig({
   testDir: "./tests/e2e",
   testMatch: "**/*.spec.ts",
+  globalSetup: "./tests/e2e/global-setup.ts",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
@@ -24,6 +42,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
     video: "retain-on-failure",
     acceptDownloads: true,
+    storageState: "test-results/.auth/admin.json",
     launchOptions: {
       executablePath: CHROME_PATH,
       headless: true,
@@ -55,9 +74,11 @@ export default defineConfig({
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        command: "node tests/e2e/helpers/static-server.mjs",
-        url: BASE_URL,
-        reuseExistingServer: !process.env.CI,
-        timeout: 30_000,
+        // Requires `npm run build` first. Real Next server (login + proxy).
+        command: "npx next start -H 127.0.0.1 -p 3000",
+        url: `${BASE_URL}/login`,
+        reuseExistingServer: false,
+        timeout: 60_000,
+        env: { SESSION_SECRET: TEST_SESSION_SECRET },
       },
 });

@@ -3,6 +3,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { PwaRegister } from "@/components/layout/PwaRegister";
+import { cookies } from "next/headers";
+import { SESSION_COOKIE, getSessionSecret, verifySession } from "@/lib/auth/session";
 import { PortalProvider } from "@/lib/portal/store";
 import "./globals.css";
 
@@ -13,11 +15,14 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const session = await verifySession(token, getSessionSecret());
+
   return (
     <html lang="es">
       <head>
@@ -31,7 +36,7 @@ export default function RootLayout({
             <a href="#main-content" className="skip-link visually-hidden">
               Saltar al contenido principal
             </a>
-            <Navbar />
+            <Navbar authRole={session?.r ?? null} />
             <main id="main-content" className="flex-1">
               {children}
             </main>

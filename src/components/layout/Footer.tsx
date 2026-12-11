@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { clearSession, PRIVACY_NOTICE_SUMMARY } from "@/lib/privacy/session";
 import { usePortal } from "@/lib/portal/store";
 import { PrivacyNoticeModal } from "@/components/ui/PrivacyNoticeModal";
@@ -9,6 +10,7 @@ export function Footer() {
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [clearedMsg, setClearedMsg] = useState<string | null>(null);
   const { clearLocalData } = usePortal();
+  const pathname = usePathname();
 
   const handleClearSession = () => {
     clearSession();
@@ -16,6 +18,8 @@ export function Footer() {
     setClearedMsg("Sesión temporal y datos locales borrados correctamente de este navegador.");
     setTimeout(() => setClearedMsg(null), 5000);
   };
+
+  if (pathname === "/login") return null;
 
   return (
     <footer className="border-t border-slate-200 bg-slate-900 text-slate-200 dark:border-slate-800 dark:bg-slate-950">
@@ -26,10 +30,11 @@ export function Footer() {
               {PRIVACY_NOTICE_SUMMARY.title}
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
-              {PRIVACY_NOTICE_SUMMARY.legalBasis} Esta plataforma funciona 100%
-              en tu navegador: sin registro, sin{" "}
+              {PRIVACY_NOTICE_SUMMARY.legalBasis} Tu progreso
+              vive en tu navegador, sin{" "}
               <code className="font-mono text-slate-100">localStorage</code> por
-              defecto, sin cookies ni analítica externa.
+              defecto. Solo usamos una cookie de sesión estrictamente
+              necesaria (sin datos personales) y ninguna analítica externa.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <button

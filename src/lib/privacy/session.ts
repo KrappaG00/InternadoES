@@ -5,7 +5,8 @@
  *
  * - Default: 100% ephemeral in-memory state (lost on reload/tab close).
  * - Optional: Opt-in sessionStorage persistence (OFF by default, cleared on tab close).
- * - Strictly ZERO localStorage, ZERO cookies, ZERO server transmission.
+ * - ZERO localStorage and ZERO client-side cookies; the only cookie is the
+ *   strictly necessary HttpOnly signed login-session cookie set by the server.
  */
 
 const STORAGE_PREFIX = "internadoes_session_";
@@ -133,8 +134,8 @@ export const PRIVACY_NOTICE_SUMMARY = {
   legalBasis:
     "Cumplimiento estricto del Art. 2 de la Constitución de la República de El Salvador y la Ley para la Protección de Datos Personales (Decreto Legislativo N.° 144).",
   principles: [
-    "No solicitamos registro, nombre, DUI, correo electrónico ni credenciales.",
-    "No utilizamos cookies, analítica de terceros, píxeles ni bases de datos en servidor.",
+    "El acceso requiere usuario y contraseña de una cuenta asignada; no solicitamos nombre, DUI ni correo electrónico, y no almacenamos datos personales de las personas usuarias.",
+    "Usamos una única cookie de sesión estrictamente necesaria (HttpOnly, SameSite=Strict, firmada, 8 horas como máximo, sin datos personales: solo un rol y un identificador opaco) para mantener el inicio de sesión; se elimina al cerrar sesión. No usamos cookies de analítica ni de terceros, píxeles ni bases de datos de usuarios.",
     "Tu progreso vive únicamente en memoria temporal del navegador (o en sessionStorage si activas explícitamente la opción local) y se elimina al cerrar la pestaña o pulsar «Borrar sesión».",
     "La exportación a PDF se genera 100% en tu dispositivo sin enviar información por la red.",
   ],
